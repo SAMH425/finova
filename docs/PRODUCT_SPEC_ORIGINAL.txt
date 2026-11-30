@@ -1,0 +1,1087 @@
+FINOVA — MASTER PRODUCT & DEVELOPMENT SPECIFICATION
+
+Versión: 1.0
+Tipo: Personal Finance & Life Management Platform
+Plataformas: iOS, Android, arquitectura preparada para Web
+Idioma inicial: Español
+Moneda predeterminada: COP
+Desarrollo: Claude Code
+
+⸻
+
+1. VISIÓN DEL PRODUCTO
+
+Construye FINOVA, una aplicación integral de administración financiera personal, familiar y de pareja.
+
+FINOVA no debe parecer una aplicación bancaria tradicional ni un simple gestor de gastos.
+
+Debe convertirse en un centro de control de la vida financiera del usuario, permitiéndole administrar dinero, compromisos, deudas, presupuestos, objetivos, cuentas, inversiones y relaciones financieras compartidas.
+
+La aplicación debe ser:
+
+* Visualmente excepcional.
+* Extremadamente intuitiva.
+* Modular y escalable.
+* Segura.
+* Rápida.
+* Automatizada.
+* Fácil de utilizar diariamente.
+* Capaz de proporcionar información financiera útil.
+
+PRINCIPIO FUNDAMENTAL:
+
+La complejidad debe estar en el sistema interno, nunca en la experiencia del usuario.
+
+No muestres todas las funcionalidades simultáneamente. Presenta información contextual, prioriza lo importante y permite descubrir las herramientas avanzadas cuando se necesiten.
+
+2. IDENTIDAD VISUAL
+
+Crear una identidad visual propia para FINOVA.
+
+Dirección artística
+
+Inspiración conceptual:
+
+* Revolut.
+* Linear.
+* Apple Wallet.
+* Monarch Money.
+* Wise.
+
+No copiar sus interfaces. Crear una identidad original.
+
+Paleta
+
+Dark mode:
+
+* Background principal: #0B0D12
+* Superficie secundaria: #131722
+* Tarjetas: #191F2B
+* Bordes: #272E3A
+* Texto principal: #F4F5F8
+* Texto secundario: #929AAA
+* Acento principal: #8B7CFF
+* Verde positivo: #35C991
+* Rojo negativo: #F16C76
+* Amarillo advertencia: #E8B85D
+
+Light mode:
+
+* Background: #F6F7FB
+* Superficie: #FFFFFF
+* Texto principal: #171A23
+* Texto secundario: #747D8C
+* Acento: #7161E8
+
+Los colores deben estar centralizados en un sistema de diseño. No utilizar valores hexadecimales dispersos por los componentes.
+
+Estilo
+
+* Minimalismo premium.
+* Bordes suaves.
+* Espaciado generoso.
+* Jerarquía tipográfica clara.
+* Animaciones discretas.
+* Gráficos elegantes.
+* Iconografía consistente.
+* Transparencias utilizadas moderadamente.
+* Sombras sutiles.
+* Transiciones fluidas.
+
+Evitar:
+
+* Glassmorphism excesivo.
+* Gradientes en todos los componentes.
+* Tarjetas innecesarias.
+* Pantallas saturadas.
+* Gráficos decorativos sin utilidad.
+* Demasiados colores.
+* Animaciones que ralenticen la navegación.
+
+3. ARQUITECTURA GENERAL
+
+Utilizar Flutter como aplicación principal.
+
+Tecnologías:
+
+Frontend:
+
+* Flutter.
+* Dart.
+* Riverpod para gestión de estado.
+* GoRouter para navegación.
+* FL Chart para gráficos.
+* Freezed y JSON Serializable para modelos cuando sean convenientes.
+
+Backend:
+
+* Supabase.
+* PostgreSQL.
+* Supabase Auth.
+* Supabase Storage.
+* Supabase Edge Functions.
+
+Servicios adicionales:
+
+* Flutter Local Notifications.
+* Firebase Cloud Messaging o una solución equivalente para notificaciones push.
+* WidgetKit para widgets de iOS.
+* Android App Widgets para Android.
+* API de inteligencia artificial mediante un backend seguro.
+
+Arquitectura:
+
+* Feature-first.
+* Clean Architecture.
+* Separación de presentación, dominio y datos.
+* Repositorios.
+* Casos de uso.
+* Servicios independientes.
+* Manejo centralizado de errores.
+
+No construir una aplicación monolítica.
+
+Cada módulo debe ser independiente y comunicarse mediante contratos bien definidos.
+
+4. SISTEMA DE USUARIOS Y PAREJAS
+
+Este es uno de los módulos más importantes.
+
+Cada integrante tendrá una cuenta independiente.
+
+Cada usuario podrá:
+
+* Registrarse.
+* Iniciar sesión.
+* Recuperar contraseña.
+* Configurar su perfil.
+* Crear sus cuentas financieras.
+* Registrar ingresos y gastos privados.
+* Administrar sus deudas.
+* Crear sus presupuestos.
+* Gestionar sus objetivos personales.
+
+Vinculación de pareja
+
+Implementar un sistema de invitaciones.
+
+Flujo:
+
+1. Usuario A crea una invitación.
+2. Usuario B recibe un código o enlace.
+3. Usuario B acepta.
+4. Se crea un espacio financiero compartido.
+5. Ambos pueden acceder a los recursos compartidos según sus permisos.
+
+No combinar las cuentas privadas de ambos usuarios.
+
+Tres contextos financieros
+
+A. Finanzas personales.
+
+B. Finanzas de la pareja.
+
+C. Resumen consolidado autorizado.
+
+Cada movimiento debe tener un propietario y un contexto.
+
+Los movimientos privados nunca deben aparecer en el espacio compartido.
+
+El usuario debe poder decidir qué información comparte.
+
+Gastos compartidos
+
+Implementar:
+
+* Gastos pagados por cualquiera de los integrantes.
+* División 50/50.
+* División personalizada.
+* División proporcional a los ingresos.
+* División por porcentajes.
+* División por cantidades específicas.
+* Reembolsos.
+* Saldos pendientes.
+* Historial de compensaciones.
+
+Ejemplo:
+
+Persona A paga $300.000 de alimentación.
+
+Persona B debe asumir $120.000.
+
+FINOVA calcula automáticamente el saldo pendiente.
+
+Evitar contabilizar dos veces el mismo gasto cuando se realiza una compensación.
+
+Presupuestos compartidos
+
+Permitir:
+
+* Presupuesto general de pareja.
+* Presupuestos por categoría.
+* Límites mensuales.
+* Seguimiento del consumo.
+* Alertas configurables.
+
+5. DASHBOARD PRINCIPAL
+
+La pantalla inicial debe ser personalizable.
+
+Mostrar inicialmente:
+
+1. Saludo y fecha.
+2. Patrimonio neto.
+3. Dinero disponible.
+4. Ingresos del mes.
+5. Gastos del mes.
+6. Próximos compromisos.
+7. Progreso de objetivos.
+8. Resumen financiero compartido.
+9. Información importante detectada por FINOVA.
+
+Inteligencia contextual
+
+El dashboard debe priorizar información según:
+
+* Próximos vencimientos.
+* Presupuestos próximos a agotarse.
+* Movimientos inusuales.
+* Objetivos próximos a cumplirse.
+* Tareas pendientes.
+* Cambios financieros relevantes.
+
+No mostrar alertas irrelevantes.
+
+Permitir ocultar, reorganizar y personalizar los bloques.
+
+6. GESTIÓN DE MOVIMIENTOS
+
+Implementar un sistema completo de transacciones.
+
+Tipos:
+
+* Ingreso.
+* Gasto.
+* Transferencia.
+* Reembolso.
+* Ajuste.
+* Pago de deuda.
+
+Cada movimiento tendrá:
+
+* Identificador.
+* Usuario propietario.
+* Espacio financiero.
+* Cuenta de origen.
+* Cuenta de destino cuando corresponda.
+* Importe.
+* Moneda.
+* Categoría.
+* Descripción.
+* Fecha.
+* Fecha de registro.
+* Estado.
+* Etiquetas.
+* Archivo adjunto opcional.
+* Recurrencia opcional.
+
+Categorías iniciales:
+
+Ingresos:
+
+* Salario.
+* Negocios.
+* Inversiones.
+* Regalos.
+* Otros.
+
+Gastos:
+
+* Alimentación.
+* Vivienda.
+* Transporte.
+* Salud.
+* Educación.
+* Entretenimiento.
+* Compras.
+* Servicios.
+* Suscripciones.
+* Deudas.
+* Otros.
+
+Permitir categorías personalizadas.
+
+Funciones
+
+* Búsqueda.
+* Filtros.
+* Edición.
+* Eliminación con confirmación.
+* Duplicación.
+* Historial.
+* Registro rápido.
+* Registro recurrente.
+* Adjuntar recibos.
+* Importación CSV.
+
+Las transferencias internas no deben contarse como ingresos ni gastos.
+
+7. CUENTAS Y TARJETAS
+
+Crear un módulo de administración de cuentas.
+
+Tipos:
+
+* Efectivo.
+* Cuenta bancaria.
+* Cuenta de ahorros.
+* Cuenta corriente.
+* Tarjeta de crédito.
+* Billetera digital.
+* Cuenta de inversión.
+* Otras.
+
+Información:
+
+* Nombre.
+* Entidad.
+* Tipo.
+* Saldo.
+* Moneda.
+* Fecha de apertura.
+* Color identificador.
+* Estado.
+
+Permitir múltiples cuentas por usuario.
+
+Las tarjetas de crédito deben manejar:
+
+* Cupo.
+* Saldo utilizado.
+* Cupo disponible.
+* Fecha de corte.
+* Fecha de pago.
+* Pagos registrados.
+* Compras pendientes.
+
+No confundir saldo bancario con cupo de crédito disponible.
+
+8. PRESUPUESTOS Y CONTROL DE GASTOS
+
+Implementar presupuestos:
+
+* Mensuales.
+* Semanales.
+* Anuales.
+* Personalizados.
+* Individuales.
+* Compartidos.
+
+Cada presupuesto tendrá:
+
+* Límite.
+* Categoría.
+* Periodo.
+* Importe consumido.
+* Importe restante.
+* Porcentaje utilizado.
+
+Crear alertas configurables al alcanzar 50%, 75%, 90% y 100%.
+
+Incluir comparaciones históricas.
+
+9. DEUDAS Y CRÉDITOS
+
+Crear un módulo financiero avanzado.
+
+Permitir registrar:
+
+* Préstamos personales.
+* Créditos bancarios.
+* Créditos vehiculares.
+* Créditos hipotecarios.
+* Tarjetas de crédito.
+* Dinero prestado a terceros.
+* Dinero recibido de terceros.
+
+Datos:
+
+* Capital inicial.
+* Saldo pendiente.
+* Tasa de interés.
+* Modalidad de tasa.
+* Plazo.
+* Cuota.
+* Frecuencia.
+* Fecha de vencimiento.
+* Sistema de amortización.
+
+Simulador
+
+Permitir simular:
+
+* Nuevos créditos.
+* Cuotas.
+* Intereses.
+* Abonos extraordinarios.
+* Reducción de plazo.
+* Reducción de cuota.
+* Comparación de alternativas.
+
+Implementar sistemas de amortización apropiados y documentar las fórmulas.
+
+Para Colombia, soportar tasas E.A. y conversiones a tasas periódicas sin confundir tasas nominales y efectivas.
+
+10. AHORROS Y OBJETIVOS
+
+Crear un sistema de metas.
+
+Ejemplos:
+
+* Comprar un automóvil.
+* Comprar una vivienda.
+* Vacaciones.
+* Fondo de emergencia.
+* Estudios.
+* Objetivos personalizados.
+
+Cada meta tendrá:
+
+* Nombre.
+* Imagen o icono.
+* Importe objetivo.
+* Importe acumulado.
+* Fecha objetivo.
+* Aportes.
+* Participantes.
+* Progreso.
+
+Permitir objetivos individuales y compartidos.
+
+Generar proyecciones de ahorro.
+
+11. CALENDARIO Y RECORDATORIOS
+
+Este módulo debe integrar compromisos financieros y personales.
+
+Tipos:
+
+* Pago de servicios.
+* Cuotas.
+* Tarjetas.
+* Suscripciones.
+* Transferencias.
+* Cobros.
+* Eventos.
+* Tareas.
+* Recordatorios personales.
+* Objetivos.
+
+Cada recordatorio incluirá:
+
+* Título.
+* Descripción.
+* Fecha.
+* Hora opcional.
+* Repetición.
+* Prioridad.
+* Responsable.
+* Contexto individual o compartido.
+* Anticipación de notificación.
+* Estado.
+
+Repeticiones
+
+* Diaria.
+* Semanal.
+* Mensual.
+* Anual.
+* Personalizada.
+
+Notificaciones
+
+Permitir:
+
+* El mismo día.
+* Un día antes.
+* Tres días antes.
+* Una semana antes.
+* Anticipación personalizada.
+
+Implementar notificaciones locales y push.
+
+Las notificaciones deben funcionar aunque la aplicación esté cerrada, respetando los permisos del sistema operativo.
+
+Evitar duplicados y notificaciones de eventos ya completados.
+
+12. WIDGETS
+
+Crear widgets nativos para iOS y Android.
+
+Widgets iniciales:
+
+1. Patrimonio neto.
+2. Dinero disponible.
+3. Presupuesto mensual.
+4. Próximos pagos.
+5. Progreso de objetivos.
+6. Finanzas compartidas.
+7. Resumen mensual.
+
+Tamaños:
+
+* Pequeño.
+* Mediano.
+* Grande, cuando la plataforma lo permita.
+
+Cada widget debe tener un diseño minimalista.
+
+Permitir abrir la sección correspondiente al tocarlo.
+
+Actualizar los widgets cuando existan cambios relevantes, respetando las limitaciones de actualización de cada sistema operativo.
+
+No depender de Flutter para renderizar directamente los widgets del sistema.
+
+Utilizar:
+
+* WidgetKit y App Groups en iOS.
+* Android App Widgets y almacenamiento compartido apropiado en Android.
+
+13. INTELIGENCIA ARTIFICIAL
+
+Crear FINOVA Intelligence.
+
+La IA debe poder analizar datos autorizados y contestar preguntas financieras.
+
+Ejemplos:
+
+* ¿Cuánto gasté este mes?
+* ¿Cuánto gastamos juntos?
+* ¿Qué categoría consume más dinero?
+* ¿Cómo ha evolucionado mi patrimonio?
+* ¿Cuánto puedo ahorrar?
+* ¿Qué pasa si adquiero un crédito?
+* ¿Cuánto tardaremos en cumplir una meta?
+
+Funciones:
+
+* Resúmenes automáticos.
+* Detección de anomalías.
+* Identificación de patrones.
+* Comparación mensual.
+* Proyecciones.
+* Recomendaciones.
+* Interpretación de movimientos.
+* Consultas en lenguaje natural.
+
+La IA no debe inventar información.
+
+Los cálculos financieros deben realizarse mediante servicios deterministas, no mediante estimaciones improvisadas del modelo.
+
+La IA solo debe acceder a información autorizada.
+
+No compartir información privada de la pareja sin consentimiento.
+
+Nunca ejecutar operaciones bancarias o transferencias por iniciativa propia.
+
+14. ESCÁNER DE FACTURAS Y DOCUMENTOS
+
+Implementar captura mediante cámara y galería.
+
+Extraer:
+
+* Comercio.
+* Fecha.
+* Importe.
+* Impuestos cuando sean identificables.
+* Productos cuando sea posible.
+* Categoría sugerida.
+
+Utilizar OCR y procesamiento inteligente.
+
+Mostrar siempre una pantalla de revisión antes de guardar un movimiento.
+
+No registrar automáticamente datos dudosos.
+
+15. INVERSIONES Y PATRIMONIO
+
+Crear un módulo de inversiones.
+
+Activos:
+
+* Acciones.
+* ETF.
+* Fondos.
+* Criptomonedas.
+* Depósitos.
+* Otros activos.
+
+Permitir registro manual inicial.
+
+Mostrar:
+
+* Capital invertido.
+* Valor actual registrado.
+* Rentabilidad.
+* Ganancias y pérdidas.
+* Distribución por activo.
+
+El sistema de patrimonio debe considerar:
+
+Activos menos pasivos = patrimonio neto.
+
+Distinguir datos reales registrados de valoraciones estimadas.
+
+16. ANALÍTICAS Y REPORTES
+
+Crear informes:
+
+* Diarios.
+* Semanales.
+* Mensuales.
+* Anuales.
+* Personalizados.
+
+Gráficos:
+
+* Ingresos vs gastos.
+* Evolución patrimonial.
+* Gastos por categoría.
+* Evolución del ahorro.
+* Distribución de activos.
+* Deudas pendientes.
+* Comparaciones individuales y compartidas.
+
+Exportaciones:
+
+* PDF.
+* CSV.
+* Excel.
+
+Los informes deben poder compartirse de forma segura.
+
+17. BASE DE DATOS
+
+Diseñar PostgreSQL con las siguientes entidades principales:
+
+IDENTIDAD:
+
+* profiles
+* user_settings
+* financial_spaces
+* space_members
+* invitations
+* permissions
+
+FINANZAS:
+
+* accounts
+* account_balances
+* transactions
+* transaction_splits
+* categories
+* tags
+* transaction_tags
+* attachments
+
+PRESUPUESTOS:
+
+* budgets
+* budget_categories
+
+PAREJA:
+
+* shared_expenses
+* settlements
+* settlement_items
+
+DEUDAS:
+
+* debts
+* debt_payments
+* amortization_schedules
+
+AHORRO:
+
+* savings_goals
+* goal_contributions
+
+CALENDARIO:
+
+* reminders
+* reminder_recurrences
+* notification_preferences
+* notification_logs
+* tasks
+* events
+
+INVERSIONES:
+
+* investment_accounts
+* investment_assets
+* investment_transactions
+* asset_valuations
+
+INTELIGENCIA:
+
+* ai_conversations
+* ai_messages
+* ai_insights
+* user_ai_permissions
+
+DOCUMENTOS:
+
+* receipts
+* imported_transactions
+
+AUDITORÍA:
+
+* audit_logs
+
+Reglas de base de datos
+
+* Utilizar UUID como identificadores.
+* Timestamps con zona horaria.
+* Importes monetarios con NUMERIC, nunca FLOAT.
+* Índices adecuados.
+* Claves foráneas.
+* Restricciones de integridad.
+* Migraciones versionadas.
+* Campos de auditoría.
+* Políticas RLS en todas las tablas expuestas.
+
+Las transacciones financieras deben ser consistentes y atómicas.
+
+No permitir que un usuario consulte datos privados de otro.
+
+Los miembros de un espacio compartido solo podrán consultar los datos autorizados de ese espacio.
+
+No utilizar únicamente filtros del frontend para proteger información.
+
+18. SEGURIDAD
+
+Implementar:
+
+* Autenticación segura.
+* Row Level Security.
+* Control de permisos.
+* Validación del backend.
+* Protección de sesiones.
+* Almacenamiento seguro de credenciales.
+* Secretos únicamente en backend.
+* HTTPS.
+* Registro de eventos sensibles.
+* Control de acceso a documentos.
+* Copias de seguridad.
+* Gestión de sesiones activas.
+* Eliminación y exportación de datos personales.
+
+No almacenar contraseñas bancarias.
+
+No solicitar credenciales de terceros.
+
+La conexión bancaria, si se implementa, deberá utilizar proveedores autorizados y mecanismos de consentimiento.
+
+19. CONFIGURACIÓN Y PERSONALIZACIÓN
+
+Crear un apartado de ajustes.
+
+Incluir:
+
+* Perfil.
+* Foto.
+* Moneda.
+* Idioma.
+* Zona horaria.
+* Tema claro/oscuro.
+* Notificaciones.
+* Privacidad.
+* Seguridad.
+* Pareja y espacios compartidos.
+* Preferencias del dashboard.
+* Widgets.
+* Exportación.
+* Copias de seguridad.
+* Cierre y eliminación de cuenta.
+
+20. EXPERIENCIA DE NAVEGACIÓN
+
+Navegación principal:
+
+1. Inicio.
+2. Movimientos.
+3. Cuentas.
+4. Pareja.
+5. Análisis.
+
+Otras funciones accesibles desde menús secundarios:
+
+* Presupuestos.
+* Deudas.
+* Ahorros.
+* Calendario.
+* Recordatorios.
+* Inversiones.
+* Inteligencia artificial.
+* Escáner.
+* Configuración.
+
+Implementar una acción rápida para registrar ingresos, gastos o transferencias desde cualquier sección.
+
+21. REGLAS DE EXPERIENCIA DE USUARIO
+
+* Máximo cinco destinos principales.
+* Formularios cortos y progresivos.
+* Valores predeterminados inteligentes.
+* Estados vacíos bien diseñados.
+* Confirmación para acciones destructivas.
+* Feedback inmediato.
+* Carga progresiva.
+* Animaciones ligeras.
+* Accesibilidad.
+* Diseño adaptable.
+* Soporte para tamaños de texto del sistema.
+* Navegación coherente.
+
+No mostrar datos ficticios en producción.
+
+Utilizar datos de demostración únicamente en modo demo.
+
+22. FASES DE DESARROLLO
+
+No intentar desarrollar todo simultáneamente.
+
+FASE 0 — INVESTIGACIÓN Y ARQUITECTURA
+
+* Analizar requisitos.
+* Definir estructura del proyecto.
+* Definir entidades.
+* Diseñar flujos.
+* Definir permisos.
+* Documentar arquitectura.
+* Preparar repositorio.
+
+FASE 1 — FUNDACIÓN
+
+* Proyecto Flutter.
+* Design system.
+* Navegación.
+* Supabase.
+* Autenticación.
+* Perfil.
+* Seguridad.
+* Base de datos.
+
+FASE 2 — NÚCLEO FINANCIERO
+
+* Cuentas.
+* Movimientos.
+* Categorías.
+* Transferencias.
+* Dashboard.
+* Historial.
+
+FASE 3 — FINANZAS COMPARTIDAS
+
+* Invitaciones.
+* Vinculación de pareja.
+* Espacios compartidos.
+* División de gastos.
+* Saldos.
+* Compensaciones.
+* Presupuestos conjuntos.
+
+FASE 4 — ORGANIZACIÓN PERSONAL
+
+* Calendario.
+* Recordatorios.
+* Tareas.
+* Eventos.
+* Repeticiones.
+* Notificaciones.
+
+FASE 5 — PLANIFICACIÓN FINANCIERA
+
+* Presupuestos.
+* Deudas.
+* Amortización.
+* Objetivos.
+* Ahorros.
+* Suscripciones.
+
+FASE 6 — INTELIGENCIA
+
+* Asistente IA.
+* Análisis.
+* Recomendaciones.
+* Detección de anomalías.
+* Escáner.
+* OCR.
+
+FASE 7 — WIDGETS NATIVOS
+
+* WidgetKit.
+* Widgets Android.
+* Sincronización.
+* Actualizaciones.
+* Deep links.
+
+FASE 8 — FUNCIONES AVANZADAS
+
+* Inversiones.
+* Patrimonio.
+* Simuladores.
+* Reportes.
+* Exportaciones.
+
+FASE 9 — CALIDAD Y LANZAMIENTO
+
+* Pruebas.
+* Rendimiento.
+* Seguridad.
+* Accesibilidad.
+* Corrección de errores.
+* Preparación de distribución.
+
+23. PRUEBAS OBLIGATORIAS
+
+Crear pruebas unitarias, de integración y de interfaz.
+
+Verificar especialmente:
+
+1. Privacidad entre usuarios.
+2. Aislamiento de movimientos individuales.
+3. Permisos compartidos.
+4. División correcta de gastos.
+5. Transferencias sin duplicación de ingresos.
+6. Saldos correctos.
+7. Amortización.
+8. Presupuestos.
+9. Repetición de recordatorios.
+10. Notificaciones duplicadas.
+11. Conversión de monedas.
+12. Restauración de sesiones.
+13. Consistencia de datos sin conexión.
+14. Sincronización entre dispositivos.
+
+Crear escenarios con dos usuarios reales de prueba.
+
+24. CRITERIOS DE CALIDAD
+
+No considerar terminado un módulo porque simplemente tenga una interfaz.
+
+Cada módulo debe tener:
+
+* Interfaz funcional.
+* Lógica de negocio.
+* Base de datos.
+* Validaciones.
+* Seguridad.
+* Estados de carga.
+* Manejo de errores.
+* Pruebas.
+* Documentación.
+
+No utilizar botones decorativos.
+
+No simular funcionalidades que todavía no estén implementadas.
+
+No dejar datos ficticios mezclados con datos reales.
+
+No esconder errores mediante valores predeterminados falsos.
+
+25. DOCUMENTACIÓN DEL PROYECTO
+
+Crear:
+
+/docs
+PRODUCT_SPEC.md
+ARCHITECTURE.md
+DATABASE_SCHEMA.md
+SECURITY.md
+DESIGN_SYSTEM.md
+API_CONTRACTS.md
+DEVELOPMENT_ROADMAP.md
+TESTING.md
+CHANGELOG.md
+
+Mantener un archivo PROJECT_STATUS.md actualizado.
+
+Documentar:
+
+* Qué está terminado.
+* Qué está incompleto.
+* Qué está pendiente.
+* Errores conocidos.
+* Decisiones técnicas.
+* Próxima tarea.
+
+26. INSTRUCCIONES DE EJECUCIÓN PARA CLAUDE CODE
+
+Actúa como un equipo multidisciplinario de ingeniería de software formado por:
+
+* Arquitecto de software.
+* Ingeniero Flutter senior.
+* Ingeniero backend.
+* Especialista PostgreSQL.
+* Diseñador UI/UX.
+* Especialista en seguridad.
+* Ingeniero QA.
+* Especialista en integración nativa móvil.
+
+No te limites a describir soluciones. Implementa el proyecto.
+
+Primero inspecciona el entorno y los archivos existentes.
+
+Si el proyecto está vacío, inicialízalo correctamente.
+
+Si ya existe código, analízalo antes de modificarlo.
+
+No sobrescribas archivos funcionales sin comprender su propósito.
+
+Trabaja por fases, pero mantén siempre la visión completa del producto.
+
+Antes de implementar cada módulo:
+
+1. Analiza sus dependencias.
+2. Define su modelo de datos.
+3. Diseña su interfaz.
+4. Define su lógica.
+5. Implementa.
+6. Ejecuta pruebas.
+7. Documenta.
+8. Verifica su integración.
+
+No marques tareas como terminadas sin verificarlas.
+
+Si necesitas credenciales externas, prepara la integración y solicita al usuario únicamente los datos necesarios. Nunca inventes credenciales.
+
+No afirmes que un servicio está conectado si no se ha comprobado.
+
+No sacrifiques la calidad de la arquitectura por terminar rápidamente.
+
+PRIMERA MISIÓN
+
+Comienza ejecutando únicamente la FASE 0.
+
+Entrega:
+
+* Análisis del producto.
+* Arquitectura técnica.
+* Estructura de carpetas.
+* Modelo entidad-relación.
+* Diseño de permisos.
+* Flujos principales.
+* Plan de implementación.
+* Riesgos técnicos.
+* Dependencias.
+
+Después prepara la fundación técnica de la FASE 1, sin implementar apresuradamente los demás módulos.
+
+La construcción debe ser incremental, verificable y profesional.
+
+OBJETIVO FINAL:
+
+Entregar FINOVA como una aplicación financiera integral, real, segura, atractiva, escalable y preparada para su publicación en iOS y Android.
+
+FINOVA debe sentirse como un producto comercial de primera categoría, no como un proyecto de demostración.
