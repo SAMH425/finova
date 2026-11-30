@@ -1,15 +1,19 @@
 # FINOVA
 
-Finanzas personales en Flutter. Los datos viven solo en el celular (SQLite).
+Finanzas personales en Flutter para Android y Windows. Los datos viven solo en el dispositivo (SQLite).
 
 ```
-app/        Aplicación Flutter (Android, iOS, Web)
+app/        Aplicación Flutter (Android, Windows; iOS y Web preparados)
 supabase/   Diseño SQL + pruebas de privacidad para la futura sincronización de pareja
 docs/       Especificación, arquitectura, BD, seguridad, design system
 ```
 
 ## Instalar
-Descarga `finova.apk` desde https://github.com/SAMH425/finova/releases/latest e instálalo en Android. Cada cambio en `main` publica una versión nueva.
+Desde https://github.com/SAMH425/finova/releases/latest:
+- **Android**: `finova.apk`.
+- **PC (Windows)**: descomprime `finova-windows.zip` y abre `finova.exe`.
+
+Cada cambio en `main` publica una versión nueva.
 
 ## Desarrollar
 ```bash

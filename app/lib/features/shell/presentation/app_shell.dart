@@ -1,48 +1,85 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/design_system.dart';
 import '../../finance/presentation/transaction_sheet.dart';
 
+/// Ancho a partir del cual se usa la barra lateral (tablet horizontal / PC).
+const wideLayoutBreakpoint = 840.0;
+
 /// Contenedor de las 5 secciones principales (spec §20) con acción rápida global de registro.
+/// Celular: barra inferior + botón flotante. PC/tablet: barra lateral + contenido centrado.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
-  static const destinations = [
-    NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Inicio'),
-    NavigationDestination(icon: Icon(Icons.swap_vert_rounded), label: 'Movimientos'),
-    NavigationDestination(
-      icon: Icon(Icons.account_balance_wallet_outlined),
-      selectedIcon: Icon(Icons.account_balance_wallet_rounded),
-      label: 'Cuentas',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.favorite_outline_rounded),
-      selectedIcon: Icon(Icons.favorite_rounded),
-      label: 'Pareja',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.insights_outlined),
-      selectedIcon: Icon(Icons.insights_rounded),
-      label: 'Análisis',
-    ),
+  static const _items = [
+    (Icons.home_outlined, Icons.home_rounded, 'Inicio'),
+    (Icons.swap_vert_rounded, Icons.swap_vert_rounded, 'Movimientos'),
+    (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet_rounded, 'Cuentas'),
+    (Icons.favorite_outline_rounded, Icons.favorite_rounded, 'Pareja'),
+    (Icons.insights_outlined, Icons.insights_rounded, 'Análisis'),
   ];
+
+  void _go(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
 
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= wideLayoutBreakpoint;
+    if (!wide) {
+      return Scaffold(
+        body: shell,
+        floatingActionButton: FloatingActionButton(
+          key: const Key('quickAdd'),
+          tooltip: 'Registrar movimiento',
+          onPressed: () => openTransactionSheet(context),
+          child: const Icon(Icons.add_rounded),
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          destinations: [
+            for (final (icon, selected, label) in _items)
+              NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
+          ],
+          onDestinationSelected: _go,
+        ),
+      );
+    }
+
+    final p = context.palette;
     return Scaffold(
-      body: shell,
-      floatingActionButton: FloatingActionButton(
-        key: const Key('quickAdd'),
-        tooltip: 'Registrar movimiento',
-        onPressed: () => openTransactionSheet(context),
-        child: const Icon(Icons.add_rounded),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        destinations: destinations,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+      body: Row(
+        children: [
+          NavigationRail(
+            backgroundColor: p.surface,
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: _go,
+            labelType: NavigationRailLabelType.all,
+            indicatorColor: p.accent.withValues(alpha: 0.16),
+            leading: Padding(
+              padding: const EdgeInsets.symmetric(vertical: FinovaSpacing.md),
+              child: FloatingActionButton(
+                key: const Key('quickAdd'),
+                elevation: 0,
+                tooltip: 'Registrar movimiento',
+                onPressed: () => openTransactionSheet(context),
+                child: const Icon(Icons.add_rounded),
+              ),
+            ),
+            destinations: [
+              for (final (icon, selected, label) in _items)
+                NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
+            ],
+          ),
+          VerticalDivider(width: 1, color: p.border),
+          Expanded(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 960), child: shell),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -60,21 +97,7 @@ class PendingSectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 40),
-              const SizedBox(height: 16),
-              Text('Módulo en desarrollo', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Text(message, textAlign: TextAlign.center),
-            ],
-          ),
-        ),
-      ),
+      body: FinovaEmptyState(icon: icon, title: 'Módulo en desarrollo', message: message),
     );
   }
 }

@@ -14,13 +14,15 @@ El diseño de Supabase (`supabase/`, 44 pruebas de privacidad) se conserva como 
 - Inicio: patrimonio neto, dinero disponible (sin cupo de tarjetas), ingresos y gastos del mes, top de categorías, últimos movimientos.
 - Ajustes: nombre, tema claro/oscuro/sistema, borrar todos los datos.
 - Reglas iguales a las del diseño SQL: transferencias no cuentan como ingreso/gasto, moneda de la cuenta, categoría compatible, transferencias entre monedas exigen importe de destino.
-- Pruebas: 38/38 (`flutter test`), `flutter analyze` limpio. CI en GitHub Actions genera el APK.
+- Versión para PC (Windows) con barra lateral y contenido centrado en pantallas anchas.
+- Pruebas: 39/39 (`flutter test`), `flutter analyze` limpio. CI en GitHub Actions publica APK y ZIP de Windows en la release `latest`.
 
 ## Incompleto
 - Conversión de monedas: cuentas en otra moneda se muestran pero no suman al patrimonio (se avisa en pantalla).
 - Etiquetas, adjuntos, categorías personalizadas en la UI (la lógica de categorías ya existe), importación CSV.
 - Bloqueo de la app con PIN/huella.
 - Copia de seguridad: si se desinstala la app se pierden los datos (pendiente exportar/importar).
+- Celular y PC no comparten datos entre sí (cada uno tiene su propia base); llega con la sincronización.
 - Pestañas Pareja y Análisis: "Módulo en desarrollo".
 
 ## Errores conocidos

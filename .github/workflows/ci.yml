@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  app:
+  android:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -29,19 +29,33 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk finova.apk
       - uses: actions/upload-artifact@v5
         with:
-          name: finova-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
-      - name: Publicar APK en la versión "latest"
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp build/app/outputs/flutter-apk/app-release.apk finova.apk
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest finova.apk --title "FINOVA (última versión)" \
-            --notes "APK generado automáticamente desde ${GITHUB_SHA::7}. Instálalo en Android." --latest
+          name: finova-android
+          path: app/finova.apk
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter build windows --release
+      - name: Empaquetar
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath finova-windows.zip
+      - uses: actions/upload-artifact@v5
+        with:
+          name: finova-windows
+          path: app/finova-windows.zip
 
   sql:
     runs-on: ubuntu-latest
@@ -51,3 +65,24 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null
           PG_BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" bash supabase/tests/run_local.sh
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [android, windows, sql]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publicar versión "latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/finova.apk dist/finova-windows.zip \
+            --title "FINOVA (última versión)" --latest \
+            --notes "Generado automáticamente desde ${GITHUB_SHA::7}.
+          - Android: instala finova.apk.
+          - PC (Windows): descomprime finova-windows.zip y abre finova.exe."

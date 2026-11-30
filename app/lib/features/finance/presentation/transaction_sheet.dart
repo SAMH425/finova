@@ -19,6 +19,7 @@ Future<void> openTransactionSheet(BuildContext context, {FinTransaction? existin
     useSafeArea: true,
     showDragHandle: true,
     backgroundColor: context.palette.surface,
+    constraints: const BoxConstraints(maxWidth: 560), // en PC no ocupa todo el ancho
     builder: (_) => TransactionSheet(existing: existing, duplicateOf: duplicateOf),
   );
 }

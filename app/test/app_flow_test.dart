@@ -11,7 +11,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pruebas de flujo completo contra una base SQLite real en memoria (sin fakes).
-Future<FinovaDatabase> pumpApp(WidgetTester tester) async {
+Future<FinovaDatabase> pumpApp(WidgetTester tester, {Size size = const Size(430, 1000)}) async {
   final db = FinovaDatabase(NativeDatabase.memory());
   // No se cierra la BD en memoria: en el reloj falso de las pruebas de widgets, close() espera
   // a temporizadores de Drift que nunca avanzan. Se libera al terminar el proceso de pruebas.
@@ -19,7 +19,10 @@ Future<FinovaDatabase> pumpApp(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5)); // vacía temporizadores de Drift y SnackBars
   });
-  await tester.binding.setSurfaceSize(const Size(430, 1000));
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -133,6 +136,16 @@ void main() {
     await tester.tap(find.byKey(const Key('confirm.destructive')));
     await settle(tester);
     expect(find.text('Bienvenido a FINOVA'), findsOneWidget);
+  });
+
+  testWidgets('en PC usa barra lateral y el registro rápido funciona igual', (tester) async {
+    await pumpApp(tester, size: const Size(1280, 800));
+    await onboard(tester);
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    expect(find.text('Primero crea una cuenta'), findsOneWidget);
   });
 
   test('redirección', () {
