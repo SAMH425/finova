@@ -17,7 +17,7 @@ El repositorio es público para que la app pueda descargar sus actualizaciones; 
 - **Actualizaciones dentro de la app**: busca al abrir (configurable) y desde Ajustes; Android abre el instalador; Windows descarga, se cierra, reemplaza archivos y se reabre.
 - Migración de base de datos v1 → v2 verificada con el verificador oficial de Drift (los datos de la 0.2 se conservan).
 - Android, Windows y iPhone (IPA sin firmar) compilados por CI y publicados en Releases.
-- Pruebas: 61 (`flutter test`), `flutter analyze` limpio.
+- Pruebas: 58 (`flutter test`), `flutter analyze` limpio.
 
 ## Incompleto
 - iPhone: IPA sin firmar (AltStore/Sideloadly, se renueva cada 7 días con Apple ID gratis); no se actualiza solo (Apple no lo permite fuera de la App Store).
