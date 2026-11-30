@@ -42,4 +42,7 @@ abstract interface class FinanceRepository {
   Future<Result<void>> restoreTransaction(String id);
 
   Stream<MonthSummary> watchMonthSummary(DateTime month, String baseCurrency);
+
+  /// Últimos [months] meses hasta [until] (incluido), del más antiguo al más reciente.
+  Stream<List<MonthPoint>> watchMonthlySeries(DateTime until, String baseCurrency, {int months = 12});
 }

@@ -15,6 +15,12 @@ abstract final class Routes {
   static const settings = '/settings';
   static const categories = '/settings/categories';
   static const budgets = '/budgets';
+  static const calendar = '/calendar';
+  static const subscriptions = '/subscriptions';
+  static const debts = '/debts';
+  static String debt(String id) => '/debts/$id';
+  static const simulator = '/simulator';
+  static const goals = '/goals';
 }
 
 /// Redirección pura (testeable). [onboarded] null = el perfil aún se está cargando.

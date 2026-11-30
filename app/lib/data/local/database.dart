@@ -155,6 +155,150 @@ class Budgets extends Table {
   List<String> get customConstraints => ['CHECK (limit_minor > 0)', "CHECK (period IN ('week', 'month', 'year'))"];
 }
 
+/// Recordatorio o compromiso (pago, suscripción, evento, tarea...). Si se repite, `due_at`
+/// es siempre la próxima ocurrencia pendiente; completar la avanza (sin duplicar notificaciones).
+@DataClassName('ReminderRow')
+class Reminders extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get title => text().withLength(min: 1, max: 80)();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get kind => text()();
+  IntColumn get amountMinor => integer().nullable()();
+  TextColumn get currency => text().nullable()();
+  TextColumn get accountId => text().nullable().references(Accounts, #id)();
+  TextColumn get categoryId => text().nullable().references(Categories, #id)();
+  DateTimeColumn get dueAt => dateTime()();
+  BoolColumn get allDay => boolean().withDefault(const Constant(true))();
+  TextColumn get repeat => text().withDefault(const Constant('none'))();
+  IntColumn get repeatInterval => integer().withDefault(const Constant(1))();
+  TextColumn get notifyOffsets => text().withDefault(const Constant('1440'))();
+  TextColumn get priority => text().withDefault(const Constant('normal'))();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
+  TextColumn get debtId => text().nullable()();
+  TextColumn get goalId => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (repeat IN ('none', 'daily', 'weekly', 'monthly', 'yearly'))",
+    'CHECK (repeat_interval BETWEEN 1 AND 365)',
+    "CHECK (status IN ('pending', 'done', 'cancelled'))",
+    'CHECK (amount_minor IS NULL OR amount_minor > 0)',
+  ];
+}
+
+/// Historial de ocurrencias completadas.
+@DataClassName('ReminderCompletionRow')
+class ReminderCompletions extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get reminderId => text().references(Reminders, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get occurrenceAt => dateTime()();
+  DateTimeColumn get completedAt => dateTime().withDefault(currentDateAndTime)();
+  TextColumn get transactionId => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DataClassName('DebtRow')
+class Debts extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get kind => text()();
+  TextColumn get direction => text()(); // owe (yo debo) | owed (me deben)
+  TextColumn get counterparty => text().nullable()();
+  IntColumn get principalMinor => integer()();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  TextColumn get rateEa => text().withDefault(const Constant('0'))(); // decimal: 0.2468 = 24,68 % E.A.
+  IntColumn get termMonths => integer().nullable()();
+  TextColumn get system => text().withDefault(const Constant('french'))();
+  DateTimeColumn get startDate => dateTime()();
+  TextColumn get accountId => text().nullable().references(Accounts, #id)();
+  TextColumn get status => text().withDefault(const Constant('active'))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (principal_minor > 0)',
+    "CHECK (direction IN ('owe', 'owed'))",
+    "CHECK (system IN ('french', 'german', 'none'))",
+    'CHECK (term_months IS NULL OR term_months BETWEEN 1 AND 600)',
+  ];
+}
+
+@DataClassName('DebtPaymentRow')
+class DebtPayments extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get debtId => text().references(Debts, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get paidAt => dateTime()();
+  IntColumn get amountMinor => integer()();
+  IntColumn get principalMinor => integer()();
+  IntColumn get interestMinor => integer().withDefault(const Constant(0))();
+  BoolColumn get extra => boolean().withDefault(const Constant(false))();
+  TextColumn get transactionId => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (amount_minor > 0 AND principal_minor >= 0 AND interest_minor >= 0)',
+    'CHECK (principal_minor + interest_minor = amount_minor)',
+  ];
+}
+
+@DataClassName('GoalRow')
+class SavingsGoals extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get icon => text().withDefault(const Constant('flag'))();
+  IntColumn get targetMinor => integer()();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  DateTimeColumn get targetDate => dateTime().nullable()();
+  TextColumn get status => text().withDefault(const Constant('active'))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (target_minor > 0)'];
+}
+
+@DataClassName('GoalContributionRow')
+class GoalContributions extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get goalId => text().references(SavingsGoals, #id, onDelete: KeyAction.cascade)();
+  IntColumn get amountMinor => integer()(); // negativo = retiro
+  DateTimeColumn get contributedAt => dateTime()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (amount_minor <> 0)'];
+}
+
+/// Claves de notificaciones ya enviadas (evita duplicados, spec §11).
+@DataClassName('NotificationLogRow')
+class NotificationLogs extends Table {
+  TextColumn get key => text()();
+  DateTimeColumn get sentAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 /// Categorías del sistema (spec §6). Datos de configuración, no datos ficticios.
 const systemCategories = <(String key, String kind, String name, String icon)>[
   ('income.salary', 'income', 'Salario', 'briefcase'),
@@ -176,13 +320,29 @@ const systemCategories = <(String key, String kind, String name, String icon)>[
 ];
 
 @DriftDatabase(
-  tables: [LocalProfile, FinancialSpaces, Accounts, Categories, Transactions, Tags, TransactionTags, Budgets],
+  tables: [
+    LocalProfile,
+    FinancialSpaces,
+    Accounts,
+    Categories,
+    Transactions,
+    Tags,
+    TransactionTags,
+    Budgets,
+    Reminders,
+    ReminderCompletions,
+    Debts,
+    DebtPayments,
+    SavingsGoals,
+    GoalContributions,
+    NotificationLogs,
+  ],
 )
 class FinovaDatabase extends _$FinovaDatabase {
   FinovaDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'finova'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -194,6 +354,7 @@ class FinovaDatabase extends _$FinovaDatabase {
       await m.database.customStatement('CREATE INDEX idx_tx_account ON transactions(account_id)');
       await m.database.customStatement('CREATE INDEX idx_tx_dest ON transactions(destination_account_id)');
       await _createV2Indexes(m);
+      await _createV3Indexes(m);
       await into(localProfile).insert(const LocalProfileCompanion());
       await into(
         financialSpaces,
@@ -218,6 +379,20 @@ class FinovaDatabase extends _$FinovaDatabase {
         await m.createTable(budgets);
         await _createV2Indexes(m);
       }
+      if (from < 3) {
+        for (final t in <TableInfo<Table, dynamic>>[
+          reminders,
+          reminderCompletions,
+          debts,
+          debtPayments,
+          savingsGoals,
+          goalContributions,
+          notificationLogs,
+        ]) {
+          await m.createTable(t);
+        }
+        await _createV3Indexes(m);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -229,6 +404,14 @@ class FinovaDatabase extends _$FinovaDatabase {
     await m.database.customStatement(
       "CREATE UNIQUE INDEX uq_budget_category ON budgets(space_id, coalesce(category_id, ''), period) WHERE archived = 0",
     );
+  }
+
+  Future<void> _createV3Indexes(Migrator m) async {
+    await m.database.customStatement(
+      "CREATE INDEX idx_reminders_due ON reminders(space_id, due_at) WHERE status = 'pending'",
+    );
+    await m.database.customStatement('CREATE INDEX idx_debt_payments ON debt_payments(debt_id)');
+    await m.database.customStatement('CREATE INDEX idx_goal_contrib ON goal_contributions(goal_id)');
   }
 
   /// Id fijo del espacio personal local; facilita la futura sincronización (se remapea al subir).

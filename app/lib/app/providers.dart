@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/notifications/notification_service.dart';
 import '../core/update/update_service.dart';
+import '../data/local/local_planning_repository.dart';
+import '../features/planning/domain/planning_models.dart';
 import '../data/local/backup_service.dart';
 import '../data/local/database.dart';
 import '../data/local/local_finance_repository.dart';
@@ -75,3 +78,21 @@ final tagNamesProvider = StreamProvider<List<String>>((ref) => ref.watch(finance
 final backupServiceProvider = Provider<BackupService>((ref) => BackupService(ref.watch(databaseProvider)));
 
 final updateServiceProvider = Provider<UpdateService>((ref) => UpdateService());
+
+// ─────────────────── Planificación (Fases 4 y 5) ───────────────────
+
+final planningRepositoryProvider = Provider<LocalPlanningRepository>(
+  (ref) => LocalPlanningRepository(ref.watch(databaseProvider), ref.watch(financeRepositoryProvider)),
+);
+
+final pendingRemindersProvider = StreamProvider<List<Reminder>>(
+  (ref) => ref.watch(planningRepositoryProvider).watchPending(),
+);
+
+final debtsProvider = StreamProvider<List<Debt>>((ref) => ref.watch(planningRepositoryProvider).watchDebts());
+
+final goalsProvider = StreamProvider<List<Goal>>(
+  (ref) => ref.watch(planningRepositoryProvider).watchGoals(ref.watch(clockProvider)()),
+);
+
+final notificationServiceProvider = Provider<NotificationService>((ref) => NotificationService());

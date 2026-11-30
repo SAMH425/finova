@@ -8,7 +8,11 @@ import '../../features/finance/presentation/categories_screen.dart';
 import '../../features/finance/presentation/accounts_screen.dart';
 import '../../features/finance/presentation/home_screen.dart';
 import '../../features/finance/presentation/transactions_screen.dart';
+import '../../features/analytics/analytics_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/planning/presentation/calendar_screen.dart';
+import '../../features/planning/presentation/debts_screen.dart';
+import '../../features/planning/presentation/goals_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
 import '../providers.dart';
@@ -35,6 +39,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
       GoRoute(path: Routes.categories, builder: (_, _) => const CategoriesScreen()),
       GoRoute(path: Routes.budgets, builder: (_, _) => const BudgetsScreen()),
+      GoRoute(path: Routes.calendar, builder: (_, _) => const CalendarScreen()),
+      GoRoute(path: Routes.subscriptions, builder: (_, _) => const SubscriptionsScreen()),
+      GoRoute(path: Routes.debts, builder: (_, _) => const DebtsScreen()),
+      GoRoute(path: Routes.simulator, builder: (_, _) => const SimulatorScreen()),
+      GoRoute(
+        path: '/debts/:id',
+        builder: (_, s) => DebtDetailScreen(debtId: s.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen()),
       GoRoute(path: Routes.accountNew, builder: (_, _) => const AccountFormScreen()),
       GoRoute(
         path: '/accounts/:id',
@@ -66,16 +79,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.analytics,
-                builder: (_, _) => const PendingSectionScreen(
-                  title: 'Análisis',
-                  icon: Icons.insights_outlined,
-                  message: 'Reportes y gráficos detallados llegan en la Fase 8. Tu resumen del mes ya está en Inicio.',
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: Routes.analytics, builder: (_, _) => const AnalyticsScreen())],
           ),
         ],
       ),

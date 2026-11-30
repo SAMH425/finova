@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/design_system.dart';
+import '../features/planning/presentation/planning_services.dart';
 import '../features/profile/domain/profile.dart';
 import '../features/security/app_lock.dart';
 import '../features/update/update_ui.dart';
@@ -30,7 +31,9 @@ class FinovaApp extends ConsumerWidget {
       supportedLocales: const [Locale('es', 'CO'), Locale('es'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => AppLockGate(
-        child: UpdateOnLaunch(navigatorKey: rootNavigatorKey, child: child ?? const SizedBox.shrink()),
+        child: PlanningServices(
+          child: UpdateOnLaunch(navigatorKey: rootNavigatorKey, child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

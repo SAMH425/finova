@@ -111,6 +111,13 @@ class LocalProfileRepository implements ProfileRepository {
   Future<Result<void>> eraseAll() async {
     try {
       await _db.transaction(() async {
+        await _db.delete(_db.goalContributions).go();
+        await _db.delete(_db.savingsGoals).go();
+        await _db.delete(_db.debtPayments).go();
+        await _db.delete(_db.debts).go();
+        await _db.delete(_db.reminderCompletions).go();
+        await _db.delete(_db.reminders).go();
+        await _db.delete(_db.notificationLogs).go();
         await _db.delete(_db.transactionTags).go();
         await _db.delete(_db.tags).go();
         await _db.delete(_db.budgets).go();

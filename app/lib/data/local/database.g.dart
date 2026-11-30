@@ -3491,6 +3491,3299 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
   }
 }
 
+class $RemindersTable extends Reminders with TableInfo<$RemindersTable, ReminderRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RemindersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _spaceIdMeta = const VerificationMeta('spaceId');
+  @override
+  late final GeneratedColumn<String> spaceId = GeneratedColumn<String>(
+    'space_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES financial_spaces (id)'),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta('amountMinor');
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta('accountId');
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES accounts (id)'),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta('categoryId');
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES categories (id)'),
+  );
+  static const VerificationMeta _dueAtMeta = const VerificationMeta('dueAt');
+  @override
+  late final GeneratedColumn<DateTime> dueAt = GeneratedColumn<DateTime>(
+    'due_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _allDayMeta = const VerificationMeta('allDay');
+  @override
+  late final GeneratedColumn<bool> allDay = GeneratedColumn<bool>(
+    'all_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("all_day" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _repeatMeta = const VerificationMeta('repeat');
+  @override
+  late final GeneratedColumn<String> repeat = GeneratedColumn<String>(
+    'repeat',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
+  static const VerificationMeta _repeatIntervalMeta = const VerificationMeta('repeatInterval');
+  @override
+  late final GeneratedColumn<int> repeatInterval = GeneratedColumn<int>(
+    'repeat_interval',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _notifyOffsetsMeta = const VerificationMeta('notifyOffsets');
+  @override
+  late final GeneratedColumn<String> notifyOffsets = GeneratedColumn<String>(
+    'notify_offsets',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('1440'),
+  );
+  static const VerificationMeta _priorityMeta = const VerificationMeta('priority');
+  @override
+  late final GeneratedColumn<String> priority = GeneratedColumn<String>(
+    'priority',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('normal'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _debtIdMeta = const VerificationMeta('debtId');
+  @override
+  late final GeneratedColumn<String> debtId = GeneratedColumn<String>(
+    'debt_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _goalIdMeta = const VerificationMeta('goalId');
+  @override
+  late final GeneratedColumn<String> goalId = GeneratedColumn<String>(
+    'goal_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    spaceId,
+    title,
+    description,
+    kind,
+    amountMinor,
+    currency,
+    accountId,
+    categoryId,
+    dueAt,
+    allDay,
+    repeat,
+    repeatInterval,
+    notifyOffsets,
+    priority,
+    status,
+    debtId,
+    goalId,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminders';
+  @override
+  VerificationContext validateIntegrity(Insertable<ReminderRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('space_id')) {
+      context.handle(_spaceIdMeta, spaceId.isAcceptableOrUnknown(data['space_id']!, _spaceIdMeta));
+    } else if (isInserting) {
+      context.missing(_spaceIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(_amountMinorMeta, amountMinor.isAcceptableOrUnknown(data['amount_minor']!, _amountMinorMeta));
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta, currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(_accountIdMeta, accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta));
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(_categoryIdMeta, categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta));
+    }
+    if (data.containsKey('due_at')) {
+      context.handle(_dueAtMeta, dueAt.isAcceptableOrUnknown(data['due_at']!, _dueAtMeta));
+    } else if (isInserting) {
+      context.missing(_dueAtMeta);
+    }
+    if (data.containsKey('all_day')) {
+      context.handle(_allDayMeta, allDay.isAcceptableOrUnknown(data['all_day']!, _allDayMeta));
+    }
+    if (data.containsKey('repeat')) {
+      context.handle(_repeatMeta, repeat.isAcceptableOrUnknown(data['repeat']!, _repeatMeta));
+    }
+    if (data.containsKey('repeat_interval')) {
+      context.handle(
+        _repeatIntervalMeta,
+        repeatInterval.isAcceptableOrUnknown(data['repeat_interval']!, _repeatIntervalMeta),
+      );
+    }
+    if (data.containsKey('notify_offsets')) {
+      context.handle(
+        _notifyOffsetsMeta,
+        notifyOffsets.isAcceptableOrUnknown(data['notify_offsets']!, _notifyOffsetsMeta),
+      );
+    }
+    if (data.containsKey('priority')) {
+      context.handle(_priorityMeta, priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('debt_id')) {
+      context.handle(_debtIdMeta, debtId.isAcceptableOrUnknown(data['debt_id']!, _debtIdMeta));
+    }
+    if (data.containsKey('goal_id')) {
+      context.handle(_goalIdMeta, goalId.isAcceptableOrUnknown(data['goal_id']!, _goalIdMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      spaceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}space_id'])!,
+      title: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description'])!,
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      amountMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}amount_minor']),
+      currency: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}currency']),
+      accountId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}account_id']),
+      categoryId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}category_id']),
+      dueAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}due_at'])!,
+      allDay: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}all_day'])!,
+      repeat: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}repeat'])!,
+      repeatInterval: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}repeat_interval'])!,
+      notifyOffsets: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}notify_offsets'])!,
+      priority: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}priority'])!,
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      debtId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}debt_id']),
+      goalId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}goal_id']),
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $RemindersTable createAlias(String alias) {
+    return $RemindersTable(attachedDatabase, alias);
+  }
+}
+
+class ReminderRow extends DataClass implements Insertable<ReminderRow> {
+  final String id;
+  final String spaceId;
+  final String title;
+  final String description;
+  final String kind;
+  final int? amountMinor;
+  final String? currency;
+  final String? accountId;
+  final String? categoryId;
+  final DateTime dueAt;
+  final bool allDay;
+  final String repeat;
+  final int repeatInterval;
+  final String notifyOffsets;
+  final String priority;
+  final String status;
+  final String? debtId;
+  final String? goalId;
+  final DateTime createdAt;
+  const ReminderRow({
+    required this.id,
+    required this.spaceId,
+    required this.title,
+    required this.description,
+    required this.kind,
+    this.amountMinor,
+    this.currency,
+    this.accountId,
+    this.categoryId,
+    required this.dueAt,
+    required this.allDay,
+    required this.repeat,
+    required this.repeatInterval,
+    required this.notifyOffsets,
+    required this.priority,
+    required this.status,
+    this.debtId,
+    this.goalId,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['space_id'] = Variable<String>(spaceId);
+    map['title'] = Variable<String>(title);
+    map['description'] = Variable<String>(description);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || amountMinor != null) {
+      map['amount_minor'] = Variable<int>(amountMinor);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
+    }
+    map['due_at'] = Variable<DateTime>(dueAt);
+    map['all_day'] = Variable<bool>(allDay);
+    map['repeat'] = Variable<String>(repeat);
+    map['repeat_interval'] = Variable<int>(repeatInterval);
+    map['notify_offsets'] = Variable<String>(notifyOffsets);
+    map['priority'] = Variable<String>(priority);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || debtId != null) {
+      map['debt_id'] = Variable<String>(debtId);
+    }
+    if (!nullToAbsent || goalId != null) {
+      map['goal_id'] = Variable<String>(goalId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  RemindersCompanion toCompanion(bool nullToAbsent) {
+    return RemindersCompanion(
+      id: Value(id),
+      spaceId: Value(spaceId),
+      title: Value(title),
+      description: Value(description),
+      kind: Value(kind),
+      amountMinor: amountMinor == null && nullToAbsent ? const Value.absent() : Value(amountMinor),
+      currency: currency == null && nullToAbsent ? const Value.absent() : Value(currency),
+      accountId: accountId == null && nullToAbsent ? const Value.absent() : Value(accountId),
+      categoryId: categoryId == null && nullToAbsent ? const Value.absent() : Value(categoryId),
+      dueAt: Value(dueAt),
+      allDay: Value(allDay),
+      repeat: Value(repeat),
+      repeatInterval: Value(repeatInterval),
+      notifyOffsets: Value(notifyOffsets),
+      priority: Value(priority),
+      status: Value(status),
+      debtId: debtId == null && nullToAbsent ? const Value.absent() : Value(debtId),
+      goalId: goalId == null && nullToAbsent ? const Value.absent() : Value(goalId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ReminderRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderRow(
+      id: serializer.fromJson<String>(json['id']),
+      spaceId: serializer.fromJson<String>(json['spaceId']),
+      title: serializer.fromJson<String>(json['title']),
+      description: serializer.fromJson<String>(json['description']),
+      kind: serializer.fromJson<String>(json['kind']),
+      amountMinor: serializer.fromJson<int?>(json['amountMinor']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      dueAt: serializer.fromJson<DateTime>(json['dueAt']),
+      allDay: serializer.fromJson<bool>(json['allDay']),
+      repeat: serializer.fromJson<String>(json['repeat']),
+      repeatInterval: serializer.fromJson<int>(json['repeatInterval']),
+      notifyOffsets: serializer.fromJson<String>(json['notifyOffsets']),
+      priority: serializer.fromJson<String>(json['priority']),
+      status: serializer.fromJson<String>(json['status']),
+      debtId: serializer.fromJson<String?>(json['debtId']),
+      goalId: serializer.fromJson<String?>(json['goalId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'spaceId': serializer.toJson<String>(spaceId),
+      'title': serializer.toJson<String>(title),
+      'description': serializer.toJson<String>(description),
+      'kind': serializer.toJson<String>(kind),
+      'amountMinor': serializer.toJson<int?>(amountMinor),
+      'currency': serializer.toJson<String?>(currency),
+      'accountId': serializer.toJson<String?>(accountId),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'dueAt': serializer.toJson<DateTime>(dueAt),
+      'allDay': serializer.toJson<bool>(allDay),
+      'repeat': serializer.toJson<String>(repeat),
+      'repeatInterval': serializer.toJson<int>(repeatInterval),
+      'notifyOffsets': serializer.toJson<String>(notifyOffsets),
+      'priority': serializer.toJson<String>(priority),
+      'status': serializer.toJson<String>(status),
+      'debtId': serializer.toJson<String?>(debtId),
+      'goalId': serializer.toJson<String?>(goalId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ReminderRow copyWith({
+    String? id,
+    String? spaceId,
+    String? title,
+    String? description,
+    String? kind,
+    Value<int?> amountMinor = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<String?> accountId = const Value.absent(),
+    Value<String?> categoryId = const Value.absent(),
+    DateTime? dueAt,
+    bool? allDay,
+    String? repeat,
+    int? repeatInterval,
+    String? notifyOffsets,
+    String? priority,
+    String? status,
+    Value<String?> debtId = const Value.absent(),
+    Value<String?> goalId = const Value.absent(),
+    DateTime? createdAt,
+  }) => ReminderRow(
+    id: id ?? this.id,
+    spaceId: spaceId ?? this.spaceId,
+    title: title ?? this.title,
+    description: description ?? this.description,
+    kind: kind ?? this.kind,
+    amountMinor: amountMinor.present ? amountMinor.value : this.amountMinor,
+    currency: currency.present ? currency.value : this.currency,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
+    dueAt: dueAt ?? this.dueAt,
+    allDay: allDay ?? this.allDay,
+    repeat: repeat ?? this.repeat,
+    repeatInterval: repeatInterval ?? this.repeatInterval,
+    notifyOffsets: notifyOffsets ?? this.notifyOffsets,
+    priority: priority ?? this.priority,
+    status: status ?? this.status,
+    debtId: debtId.present ? debtId.value : this.debtId,
+    goalId: goalId.present ? goalId.value : this.goalId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ReminderRow copyWithCompanion(RemindersCompanion data) {
+    return ReminderRow(
+      id: data.id.present ? data.id.value : this.id,
+      spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
+      title: data.title.present ? data.title.value : this.title,
+      description: data.description.present ? data.description.value : this.description,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      amountMinor: data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      categoryId: data.categoryId.present ? data.categoryId.value : this.categoryId,
+      dueAt: data.dueAt.present ? data.dueAt.value : this.dueAt,
+      allDay: data.allDay.present ? data.allDay.value : this.allDay,
+      repeat: data.repeat.present ? data.repeat.value : this.repeat,
+      repeatInterval: data.repeatInterval.present ? data.repeatInterval.value : this.repeatInterval,
+      notifyOffsets: data.notifyOffsets.present ? data.notifyOffsets.value : this.notifyOffsets,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      status: data.status.present ? data.status.value : this.status,
+      debtId: data.debtId.present ? data.debtId.value : this.debtId,
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderRow(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('kind: $kind, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('accountId: $accountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('allDay: $allDay, ')
+          ..write('repeat: $repeat, ')
+          ..write('repeatInterval: $repeatInterval, ')
+          ..write('notifyOffsets: $notifyOffsets, ')
+          ..write('priority: $priority, ')
+          ..write('status: $status, ')
+          ..write('debtId: $debtId, ')
+          ..write('goalId: $goalId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    spaceId,
+    title,
+    description,
+    kind,
+    amountMinor,
+    currency,
+    accountId,
+    categoryId,
+    dueAt,
+    allDay,
+    repeat,
+    repeatInterval,
+    notifyOffsets,
+    priority,
+    status,
+    debtId,
+    goalId,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderRow &&
+          other.id == this.id &&
+          other.spaceId == this.spaceId &&
+          other.title == this.title &&
+          other.description == this.description &&
+          other.kind == this.kind &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.accountId == this.accountId &&
+          other.categoryId == this.categoryId &&
+          other.dueAt == this.dueAt &&
+          other.allDay == this.allDay &&
+          other.repeat == this.repeat &&
+          other.repeatInterval == this.repeatInterval &&
+          other.notifyOffsets == this.notifyOffsets &&
+          other.priority == this.priority &&
+          other.status == this.status &&
+          other.debtId == this.debtId &&
+          other.goalId == this.goalId &&
+          other.createdAt == this.createdAt);
+}
+
+class RemindersCompanion extends UpdateCompanion<ReminderRow> {
+  final Value<String> id;
+  final Value<String> spaceId;
+  final Value<String> title;
+  final Value<String> description;
+  final Value<String> kind;
+  final Value<int?> amountMinor;
+  final Value<String?> currency;
+  final Value<String?> accountId;
+  final Value<String?> categoryId;
+  final Value<DateTime> dueAt;
+  final Value<bool> allDay;
+  final Value<String> repeat;
+  final Value<int> repeatInterval;
+  final Value<String> notifyOffsets;
+  final Value<String> priority;
+  final Value<String> status;
+  final Value<String?> debtId;
+  final Value<String?> goalId;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const RemindersCompanion({
+    this.id = const Value.absent(),
+    this.spaceId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.description = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.allDay = const Value.absent(),
+    this.repeat = const Value.absent(),
+    this.repeatInterval = const Value.absent(),
+    this.notifyOffsets = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.status = const Value.absent(),
+    this.debtId = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RemindersCompanion.insert({
+    this.id = const Value.absent(),
+    required String spaceId,
+    required String title,
+    this.description = const Value.absent(),
+    required String kind,
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    required DateTime dueAt,
+    this.allDay = const Value.absent(),
+    this.repeat = const Value.absent(),
+    this.repeatInterval = const Value.absent(),
+    this.notifyOffsets = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.status = const Value.absent(),
+    this.debtId = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : spaceId = Value(spaceId),
+       title = Value(title),
+       kind = Value(kind),
+       dueAt = Value(dueAt);
+  static Insertable<ReminderRow> custom({
+    Expression<String>? id,
+    Expression<String>? spaceId,
+    Expression<String>? title,
+    Expression<String>? description,
+    Expression<String>? kind,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<String>? accountId,
+    Expression<String>? categoryId,
+    Expression<DateTime>? dueAt,
+    Expression<bool>? allDay,
+    Expression<String>? repeat,
+    Expression<int>? repeatInterval,
+    Expression<String>? notifyOffsets,
+    Expression<String>? priority,
+    Expression<String>? status,
+    Expression<String>? debtId,
+    Expression<String>? goalId,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (spaceId != null) 'space_id': spaceId,
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+      if (kind != null) 'kind': kind,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (accountId != null) 'account_id': accountId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (dueAt != null) 'due_at': dueAt,
+      if (allDay != null) 'all_day': allDay,
+      if (repeat != null) 'repeat': repeat,
+      if (repeatInterval != null) 'repeat_interval': repeatInterval,
+      if (notifyOffsets != null) 'notify_offsets': notifyOffsets,
+      if (priority != null) 'priority': priority,
+      if (status != null) 'status': status,
+      if (debtId != null) 'debt_id': debtId,
+      if (goalId != null) 'goal_id': goalId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RemindersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? spaceId,
+    Value<String>? title,
+    Value<String>? description,
+    Value<String>? kind,
+    Value<int?>? amountMinor,
+    Value<String?>? currency,
+    Value<String?>? accountId,
+    Value<String?>? categoryId,
+    Value<DateTime>? dueAt,
+    Value<bool>? allDay,
+    Value<String>? repeat,
+    Value<int>? repeatInterval,
+    Value<String>? notifyOffsets,
+    Value<String>? priority,
+    Value<String>? status,
+    Value<String?>? debtId,
+    Value<String?>? goalId,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RemindersCompanion(
+      id: id ?? this.id,
+      spaceId: spaceId ?? this.spaceId,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      kind: kind ?? this.kind,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      accountId: accountId ?? this.accountId,
+      categoryId: categoryId ?? this.categoryId,
+      dueAt: dueAt ?? this.dueAt,
+      allDay: allDay ?? this.allDay,
+      repeat: repeat ?? this.repeat,
+      repeatInterval: repeatInterval ?? this.repeatInterval,
+      notifyOffsets: notifyOffsets ?? this.notifyOffsets,
+      priority: priority ?? this.priority,
+      status: status ?? this.status,
+      debtId: debtId ?? this.debtId,
+      goalId: goalId ?? this.goalId,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (spaceId.present) {
+      map['space_id'] = Variable<String>(spaceId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (dueAt.present) {
+      map['due_at'] = Variable<DateTime>(dueAt.value);
+    }
+    if (allDay.present) {
+      map['all_day'] = Variable<bool>(allDay.value);
+    }
+    if (repeat.present) {
+      map['repeat'] = Variable<String>(repeat.value);
+    }
+    if (repeatInterval.present) {
+      map['repeat_interval'] = Variable<int>(repeatInterval.value);
+    }
+    if (notifyOffsets.present) {
+      map['notify_offsets'] = Variable<String>(notifyOffsets.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<String>(priority.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (debtId.present) {
+      map['debt_id'] = Variable<String>(debtId.value);
+    }
+    if (goalId.present) {
+      map['goal_id'] = Variable<String>(goalId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemindersCompanion(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('kind: $kind, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('accountId: $accountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('allDay: $allDay, ')
+          ..write('repeat: $repeat, ')
+          ..write('repeatInterval: $repeatInterval, ')
+          ..write('notifyOffsets: $notifyOffsets, ')
+          ..write('priority: $priority, ')
+          ..write('status: $status, ')
+          ..write('debtId: $debtId, ')
+          ..write('goalId: $goalId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReminderCompletionsTable extends ReminderCompletions
+    with TableInfo<$ReminderCompletionsTable, ReminderCompletionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReminderCompletionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _reminderIdMeta = const VerificationMeta('reminderId');
+  @override
+  late final GeneratedColumn<String> reminderId = GeneratedColumn<String>(
+    'reminder_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES reminders (id) ON DELETE CASCADE'),
+  );
+  static const VerificationMeta _occurrenceAtMeta = const VerificationMeta('occurrenceAt');
+  @override
+  late final GeneratedColumn<DateTime> occurrenceAt = GeneratedColumn<DateTime>(
+    'occurrence_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta('completedAt');
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta('transactionId');
+  @override
+  late final GeneratedColumn<String> transactionId = GeneratedColumn<String>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, reminderId, occurrenceAt, completedAt, transactionId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminder_completions';
+  @override
+  VerificationContext validateIntegrity(Insertable<ReminderCompletionRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('reminder_id')) {
+      context.handle(_reminderIdMeta, reminderId.isAcceptableOrUnknown(data['reminder_id']!, _reminderIdMeta));
+    } else if (isInserting) {
+      context.missing(_reminderIdMeta);
+    }
+    if (data.containsKey('occurrence_at')) {
+      context.handle(_occurrenceAtMeta, occurrenceAt.isAcceptableOrUnknown(data['occurrence_at']!, _occurrenceAtMeta));
+    } else if (isInserting) {
+      context.missing(_occurrenceAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(_completedAtMeta, completedAt.isAcceptableOrUnknown(data['completed_at']!, _completedAtMeta));
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(data['transaction_id']!, _transactionIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderCompletionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderCompletionRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      reminderId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}reminder_id'])!,
+      occurrenceAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}occurrence_at'])!,
+      completedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}completed_at'])!,
+      transactionId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}transaction_id']),
+    );
+  }
+
+  @override
+  $ReminderCompletionsTable createAlias(String alias) {
+    return $ReminderCompletionsTable(attachedDatabase, alias);
+  }
+}
+
+class ReminderCompletionRow extends DataClass implements Insertable<ReminderCompletionRow> {
+  final String id;
+  final String reminderId;
+  final DateTime occurrenceAt;
+  final DateTime completedAt;
+  final String? transactionId;
+  const ReminderCompletionRow({
+    required this.id,
+    required this.reminderId,
+    required this.occurrenceAt,
+    required this.completedAt,
+    this.transactionId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['reminder_id'] = Variable<String>(reminderId);
+    map['occurrence_at'] = Variable<DateTime>(occurrenceAt);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<String>(transactionId);
+    }
+    return map;
+  }
+
+  ReminderCompletionsCompanion toCompanion(bool nullToAbsent) {
+    return ReminderCompletionsCompanion(
+      id: Value(id),
+      reminderId: Value(reminderId),
+      occurrenceAt: Value(occurrenceAt),
+      completedAt: Value(completedAt),
+      transactionId: transactionId == null && nullToAbsent ? const Value.absent() : Value(transactionId),
+    );
+  }
+
+  factory ReminderCompletionRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderCompletionRow(
+      id: serializer.fromJson<String>(json['id']),
+      reminderId: serializer.fromJson<String>(json['reminderId']),
+      occurrenceAt: serializer.fromJson<DateTime>(json['occurrenceAt']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+      transactionId: serializer.fromJson<String?>(json['transactionId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'reminderId': serializer.toJson<String>(reminderId),
+      'occurrenceAt': serializer.toJson<DateTime>(occurrenceAt),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+      'transactionId': serializer.toJson<String?>(transactionId),
+    };
+  }
+
+  ReminderCompletionRow copyWith({
+    String? id,
+    String? reminderId,
+    DateTime? occurrenceAt,
+    DateTime? completedAt,
+    Value<String?> transactionId = const Value.absent(),
+  }) => ReminderCompletionRow(
+    id: id ?? this.id,
+    reminderId: reminderId ?? this.reminderId,
+    occurrenceAt: occurrenceAt ?? this.occurrenceAt,
+    completedAt: completedAt ?? this.completedAt,
+    transactionId: transactionId.present ? transactionId.value : this.transactionId,
+  );
+  ReminderCompletionRow copyWithCompanion(ReminderCompletionsCompanion data) {
+    return ReminderCompletionRow(
+      id: data.id.present ? data.id.value : this.id,
+      reminderId: data.reminderId.present ? data.reminderId.value : this.reminderId,
+      occurrenceAt: data.occurrenceAt.present ? data.occurrenceAt.value : this.occurrenceAt,
+      completedAt: data.completedAt.present ? data.completedAt.value : this.completedAt,
+      transactionId: data.transactionId.present ? data.transactionId.value : this.transactionId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderCompletionRow(')
+          ..write('id: $id, ')
+          ..write('reminderId: $reminderId, ')
+          ..write('occurrenceAt: $occurrenceAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('transactionId: $transactionId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, reminderId, occurrenceAt, completedAt, transactionId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderCompletionRow &&
+          other.id == this.id &&
+          other.reminderId == this.reminderId &&
+          other.occurrenceAt == this.occurrenceAt &&
+          other.completedAt == this.completedAt &&
+          other.transactionId == this.transactionId);
+}
+
+class ReminderCompletionsCompanion extends UpdateCompanion<ReminderCompletionRow> {
+  final Value<String> id;
+  final Value<String> reminderId;
+  final Value<DateTime> occurrenceAt;
+  final Value<DateTime> completedAt;
+  final Value<String?> transactionId;
+  final Value<int> rowid;
+  const ReminderCompletionsCompanion({
+    this.id = const Value.absent(),
+    this.reminderId = const Value.absent(),
+    this.occurrenceAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReminderCompletionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String reminderId,
+    required DateTime occurrenceAt,
+    this.completedAt = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : reminderId = Value(reminderId),
+       occurrenceAt = Value(occurrenceAt);
+  static Insertable<ReminderCompletionRow> custom({
+    Expression<String>? id,
+    Expression<String>? reminderId,
+    Expression<DateTime>? occurrenceAt,
+    Expression<DateTime>? completedAt,
+    Expression<String>? transactionId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (reminderId != null) 'reminder_id': reminderId,
+      if (occurrenceAt != null) 'occurrence_at': occurrenceAt,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReminderCompletionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? reminderId,
+    Value<DateTime>? occurrenceAt,
+    Value<DateTime>? completedAt,
+    Value<String?>? transactionId,
+    Value<int>? rowid,
+  }) {
+    return ReminderCompletionsCompanion(
+      id: id ?? this.id,
+      reminderId: reminderId ?? this.reminderId,
+      occurrenceAt: occurrenceAt ?? this.occurrenceAt,
+      completedAt: completedAt ?? this.completedAt,
+      transactionId: transactionId ?? this.transactionId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (reminderId.present) {
+      map['reminder_id'] = Variable<String>(reminderId.value);
+    }
+    if (occurrenceAt.present) {
+      map['occurrence_at'] = Variable<DateTime>(occurrenceAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<String>(transactionId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderCompletionsCompanion(')
+          ..write('id: $id, ')
+          ..write('reminderId: $reminderId, ')
+          ..write('occurrenceAt: $occurrenceAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DebtsTable extends Debts with TableInfo<$DebtsTable, DebtRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DebtsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _spaceIdMeta = const VerificationMeta('spaceId');
+  @override
+  late final GeneratedColumn<String> spaceId = GeneratedColumn<String>(
+    'space_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES financial_spaces (id)'),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _directionMeta = const VerificationMeta('direction');
+  @override
+  late final GeneratedColumn<String> direction = GeneratedColumn<String>(
+    'direction',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _counterpartyMeta = const VerificationMeta('counterparty');
+  @override
+  late final GeneratedColumn<String> counterparty = GeneratedColumn<String>(
+    'counterparty',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _principalMinorMeta = const VerificationMeta('principalMinor');
+  @override
+  late final GeneratedColumn<int> principalMinor = GeneratedColumn<int>(
+    'principal_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 3, maxTextLength: 3),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rateEaMeta = const VerificationMeta('rateEa');
+  @override
+  late final GeneratedColumn<String> rateEa = GeneratedColumn<String>(
+    'rate_ea',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0'),
+  );
+  static const VerificationMeta _termMonthsMeta = const VerificationMeta('termMonths');
+  @override
+  late final GeneratedColumn<int> termMonths = GeneratedColumn<int>(
+    'term_months',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _systemMeta = const VerificationMeta('system');
+  @override
+  late final GeneratedColumn<String> system = GeneratedColumn<String>(
+    'system',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('french'),
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta('startDate');
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta('accountId');
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES accounts (id)'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    spaceId,
+    name,
+    kind,
+    direction,
+    counterparty,
+    principalMinor,
+    currency,
+    rateEa,
+    termMonths,
+    system,
+    startDate,
+    accountId,
+    status,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'debts';
+  @override
+  VerificationContext validateIntegrity(Insertable<DebtRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('space_id')) {
+      context.handle(_spaceIdMeta, spaceId.isAcceptableOrUnknown(data['space_id']!, _spaceIdMeta));
+    } else if (isInserting) {
+      context.missing(_spaceIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('direction')) {
+      context.handle(_directionMeta, direction.isAcceptableOrUnknown(data['direction']!, _directionMeta));
+    } else if (isInserting) {
+      context.missing(_directionMeta);
+    }
+    if (data.containsKey('counterparty')) {
+      context.handle(_counterpartyMeta, counterparty.isAcceptableOrUnknown(data['counterparty']!, _counterpartyMeta));
+    }
+    if (data.containsKey('principal_minor')) {
+      context.handle(
+        _principalMinorMeta,
+        principalMinor.isAcceptableOrUnknown(data['principal_minor']!, _principalMinorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_principalMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta, currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('rate_ea')) {
+      context.handle(_rateEaMeta, rateEa.isAcceptableOrUnknown(data['rate_ea']!, _rateEaMeta));
+    }
+    if (data.containsKey('term_months')) {
+      context.handle(_termMonthsMeta, termMonths.isAcceptableOrUnknown(data['term_months']!, _termMonthsMeta));
+    }
+    if (data.containsKey('system')) {
+      context.handle(_systemMeta, system.isAcceptableOrUnknown(data['system']!, _systemMeta));
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(_startDateMeta, startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta));
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(_accountIdMeta, accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DebtRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DebtRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      spaceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}space_id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      direction: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}direction'])!,
+      counterparty: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}counterparty']),
+      principalMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}principal_minor'])!,
+      currency: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      rateEa: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}rate_ea'])!,
+      termMonths: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}term_months']),
+      system: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}system'])!,
+      startDate: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}start_date'])!,
+      accountId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}account_id']),
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $DebtsTable createAlias(String alias) {
+    return $DebtsTable(attachedDatabase, alias);
+  }
+}
+
+class DebtRow extends DataClass implements Insertable<DebtRow> {
+  final String id;
+  final String spaceId;
+  final String name;
+  final String kind;
+  final String direction;
+  final String? counterparty;
+  final int principalMinor;
+  final String currency;
+  final String rateEa;
+  final int? termMonths;
+  final String system;
+  final DateTime startDate;
+  final String? accountId;
+  final String status;
+  final DateTime createdAt;
+  const DebtRow({
+    required this.id,
+    required this.spaceId,
+    required this.name,
+    required this.kind,
+    required this.direction,
+    this.counterparty,
+    required this.principalMinor,
+    required this.currency,
+    required this.rateEa,
+    this.termMonths,
+    required this.system,
+    required this.startDate,
+    this.accountId,
+    required this.status,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['space_id'] = Variable<String>(spaceId);
+    map['name'] = Variable<String>(name);
+    map['kind'] = Variable<String>(kind);
+    map['direction'] = Variable<String>(direction);
+    if (!nullToAbsent || counterparty != null) {
+      map['counterparty'] = Variable<String>(counterparty);
+    }
+    map['principal_minor'] = Variable<int>(principalMinor);
+    map['currency'] = Variable<String>(currency);
+    map['rate_ea'] = Variable<String>(rateEa);
+    if (!nullToAbsent || termMonths != null) {
+      map['term_months'] = Variable<int>(termMonths);
+    }
+    map['system'] = Variable<String>(system);
+    map['start_date'] = Variable<DateTime>(startDate);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    map['status'] = Variable<String>(status);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  DebtsCompanion toCompanion(bool nullToAbsent) {
+    return DebtsCompanion(
+      id: Value(id),
+      spaceId: Value(spaceId),
+      name: Value(name),
+      kind: Value(kind),
+      direction: Value(direction),
+      counterparty: counterparty == null && nullToAbsent ? const Value.absent() : Value(counterparty),
+      principalMinor: Value(principalMinor),
+      currency: Value(currency),
+      rateEa: Value(rateEa),
+      termMonths: termMonths == null && nullToAbsent ? const Value.absent() : Value(termMonths),
+      system: Value(system),
+      startDate: Value(startDate),
+      accountId: accountId == null && nullToAbsent ? const Value.absent() : Value(accountId),
+      status: Value(status),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory DebtRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DebtRow(
+      id: serializer.fromJson<String>(json['id']),
+      spaceId: serializer.fromJson<String>(json['spaceId']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: serializer.fromJson<String>(json['kind']),
+      direction: serializer.fromJson<String>(json['direction']),
+      counterparty: serializer.fromJson<String?>(json['counterparty']),
+      principalMinor: serializer.fromJson<int>(json['principalMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      rateEa: serializer.fromJson<String>(json['rateEa']),
+      termMonths: serializer.fromJson<int?>(json['termMonths']),
+      system: serializer.fromJson<String>(json['system']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'spaceId': serializer.toJson<String>(spaceId),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(kind),
+      'direction': serializer.toJson<String>(direction),
+      'counterparty': serializer.toJson<String?>(counterparty),
+      'principalMinor': serializer.toJson<int>(principalMinor),
+      'currency': serializer.toJson<String>(currency),
+      'rateEa': serializer.toJson<String>(rateEa),
+      'termMonths': serializer.toJson<int?>(termMonths),
+      'system': serializer.toJson<String>(system),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'accountId': serializer.toJson<String?>(accountId),
+      'status': serializer.toJson<String>(status),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  DebtRow copyWith({
+    String? id,
+    String? spaceId,
+    String? name,
+    String? kind,
+    String? direction,
+    Value<String?> counterparty = const Value.absent(),
+    int? principalMinor,
+    String? currency,
+    String? rateEa,
+    Value<int?> termMonths = const Value.absent(),
+    String? system,
+    DateTime? startDate,
+    Value<String?> accountId = const Value.absent(),
+    String? status,
+    DateTime? createdAt,
+  }) => DebtRow(
+    id: id ?? this.id,
+    spaceId: spaceId ?? this.spaceId,
+    name: name ?? this.name,
+    kind: kind ?? this.kind,
+    direction: direction ?? this.direction,
+    counterparty: counterparty.present ? counterparty.value : this.counterparty,
+    principalMinor: principalMinor ?? this.principalMinor,
+    currency: currency ?? this.currency,
+    rateEa: rateEa ?? this.rateEa,
+    termMonths: termMonths.present ? termMonths.value : this.termMonths,
+    system: system ?? this.system,
+    startDate: startDate ?? this.startDate,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    status: status ?? this.status,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  DebtRow copyWithCompanion(DebtsCompanion data) {
+    return DebtRow(
+      id: data.id.present ? data.id.value : this.id,
+      spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      direction: data.direction.present ? data.direction.value : this.direction,
+      counterparty: data.counterparty.present ? data.counterparty.value : this.counterparty,
+      principalMinor: data.principalMinor.present ? data.principalMinor.value : this.principalMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      rateEa: data.rateEa.present ? data.rateEa.value : this.rateEa,
+      termMonths: data.termMonths.present ? data.termMonths.value : this.termMonths,
+      system: data.system.present ? data.system.value : this.system,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      status: data.status.present ? data.status.value : this.status,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DebtRow(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('direction: $direction, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('principalMinor: $principalMinor, ')
+          ..write('currency: $currency, ')
+          ..write('rateEa: $rateEa, ')
+          ..write('termMonths: $termMonths, ')
+          ..write('system: $system, ')
+          ..write('startDate: $startDate, ')
+          ..write('accountId: $accountId, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    spaceId,
+    name,
+    kind,
+    direction,
+    counterparty,
+    principalMinor,
+    currency,
+    rateEa,
+    termMonths,
+    system,
+    startDate,
+    accountId,
+    status,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DebtRow &&
+          other.id == this.id &&
+          other.spaceId == this.spaceId &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.direction == this.direction &&
+          other.counterparty == this.counterparty &&
+          other.principalMinor == this.principalMinor &&
+          other.currency == this.currency &&
+          other.rateEa == this.rateEa &&
+          other.termMonths == this.termMonths &&
+          other.system == this.system &&
+          other.startDate == this.startDate &&
+          other.accountId == this.accountId &&
+          other.status == this.status &&
+          other.createdAt == this.createdAt);
+}
+
+class DebtsCompanion extends UpdateCompanion<DebtRow> {
+  final Value<String> id;
+  final Value<String> spaceId;
+  final Value<String> name;
+  final Value<String> kind;
+  final Value<String> direction;
+  final Value<String?> counterparty;
+  final Value<int> principalMinor;
+  final Value<String> currency;
+  final Value<String> rateEa;
+  final Value<int?> termMonths;
+  final Value<String> system;
+  final Value<DateTime> startDate;
+  final Value<String?> accountId;
+  final Value<String> status;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const DebtsCompanion({
+    this.id = const Value.absent(),
+    this.spaceId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.direction = const Value.absent(),
+    this.counterparty = const Value.absent(),
+    this.principalMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.rateEa = const Value.absent(),
+    this.termMonths = const Value.absent(),
+    this.system = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DebtsCompanion.insert({
+    this.id = const Value.absent(),
+    required String spaceId,
+    required String name,
+    required String kind,
+    required String direction,
+    this.counterparty = const Value.absent(),
+    required int principalMinor,
+    required String currency,
+    this.rateEa = const Value.absent(),
+    this.termMonths = const Value.absent(),
+    this.system = const Value.absent(),
+    required DateTime startDate,
+    this.accountId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : spaceId = Value(spaceId),
+       name = Value(name),
+       kind = Value(kind),
+       direction = Value(direction),
+       principalMinor = Value(principalMinor),
+       currency = Value(currency),
+       startDate = Value(startDate);
+  static Insertable<DebtRow> custom({
+    Expression<String>? id,
+    Expression<String>? spaceId,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? direction,
+    Expression<String>? counterparty,
+    Expression<int>? principalMinor,
+    Expression<String>? currency,
+    Expression<String>? rateEa,
+    Expression<int>? termMonths,
+    Expression<String>? system,
+    Expression<DateTime>? startDate,
+    Expression<String>? accountId,
+    Expression<String>? status,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (spaceId != null) 'space_id': spaceId,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (direction != null) 'direction': direction,
+      if (counterparty != null) 'counterparty': counterparty,
+      if (principalMinor != null) 'principal_minor': principalMinor,
+      if (currency != null) 'currency': currency,
+      if (rateEa != null) 'rate_ea': rateEa,
+      if (termMonths != null) 'term_months': termMonths,
+      if (system != null) 'system': system,
+      if (startDate != null) 'start_date': startDate,
+      if (accountId != null) 'account_id': accountId,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DebtsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? spaceId,
+    Value<String>? name,
+    Value<String>? kind,
+    Value<String>? direction,
+    Value<String?>? counterparty,
+    Value<int>? principalMinor,
+    Value<String>? currency,
+    Value<String>? rateEa,
+    Value<int?>? termMonths,
+    Value<String>? system,
+    Value<DateTime>? startDate,
+    Value<String?>? accountId,
+    Value<String>? status,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return DebtsCompanion(
+      id: id ?? this.id,
+      spaceId: spaceId ?? this.spaceId,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      direction: direction ?? this.direction,
+      counterparty: counterparty ?? this.counterparty,
+      principalMinor: principalMinor ?? this.principalMinor,
+      currency: currency ?? this.currency,
+      rateEa: rateEa ?? this.rateEa,
+      termMonths: termMonths ?? this.termMonths,
+      system: system ?? this.system,
+      startDate: startDate ?? this.startDate,
+      accountId: accountId ?? this.accountId,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (spaceId.present) {
+      map['space_id'] = Variable<String>(spaceId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (direction.present) {
+      map['direction'] = Variable<String>(direction.value);
+    }
+    if (counterparty.present) {
+      map['counterparty'] = Variable<String>(counterparty.value);
+    }
+    if (principalMinor.present) {
+      map['principal_minor'] = Variable<int>(principalMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (rateEa.present) {
+      map['rate_ea'] = Variable<String>(rateEa.value);
+    }
+    if (termMonths.present) {
+      map['term_months'] = Variable<int>(termMonths.value);
+    }
+    if (system.present) {
+      map['system'] = Variable<String>(system.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DebtsCompanion(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('direction: $direction, ')
+          ..write('counterparty: $counterparty, ')
+          ..write('principalMinor: $principalMinor, ')
+          ..write('currency: $currency, ')
+          ..write('rateEa: $rateEa, ')
+          ..write('termMonths: $termMonths, ')
+          ..write('system: $system, ')
+          ..write('startDate: $startDate, ')
+          ..write('accountId: $accountId, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DebtPaymentsTable extends DebtPayments with TableInfo<$DebtPaymentsTable, DebtPaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DebtPaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _debtIdMeta = const VerificationMeta('debtId');
+  @override
+  late final GeneratedColumn<String> debtId = GeneratedColumn<String>(
+    'debt_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES debts (id) ON DELETE CASCADE'),
+  );
+  static const VerificationMeta _paidAtMeta = const VerificationMeta('paidAt');
+  @override
+  late final GeneratedColumn<DateTime> paidAt = GeneratedColumn<DateTime>(
+    'paid_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta('amountMinor');
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _principalMinorMeta = const VerificationMeta('principalMinor');
+  @override
+  late final GeneratedColumn<int> principalMinor = GeneratedColumn<int>(
+    'principal_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _interestMinorMeta = const VerificationMeta('interestMinor');
+  @override
+  late final GeneratedColumn<int> interestMinor = GeneratedColumn<int>(
+    'interest_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _extraMeta = const VerificationMeta('extra');
+  @override
+  late final GeneratedColumn<bool> extra = GeneratedColumn<bool>(
+    'extra',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("extra" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta('transactionId');
+  @override
+  late final GeneratedColumn<String> transactionId = GeneratedColumn<String>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    debtId,
+    paidAt,
+    amountMinor,
+    principalMinor,
+    interestMinor,
+    extra,
+    transactionId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'debt_payments';
+  @override
+  VerificationContext validateIntegrity(Insertable<DebtPaymentRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('debt_id')) {
+      context.handle(_debtIdMeta, debtId.isAcceptableOrUnknown(data['debt_id']!, _debtIdMeta));
+    } else if (isInserting) {
+      context.missing(_debtIdMeta);
+    }
+    if (data.containsKey('paid_at')) {
+      context.handle(_paidAtMeta, paidAt.isAcceptableOrUnknown(data['paid_at']!, _paidAtMeta));
+    } else if (isInserting) {
+      context.missing(_paidAtMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(_amountMinorMeta, amountMinor.isAcceptableOrUnknown(data['amount_minor']!, _amountMinorMeta));
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('principal_minor')) {
+      context.handle(
+        _principalMinorMeta,
+        principalMinor.isAcceptableOrUnknown(data['principal_minor']!, _principalMinorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_principalMinorMeta);
+    }
+    if (data.containsKey('interest_minor')) {
+      context.handle(
+        _interestMinorMeta,
+        interestMinor.isAcceptableOrUnknown(data['interest_minor']!, _interestMinorMeta),
+      );
+    }
+    if (data.containsKey('extra')) {
+      context.handle(_extraMeta, extra.isAcceptableOrUnknown(data['extra']!, _extraMeta));
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(data['transaction_id']!, _transactionIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DebtPaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DebtPaymentRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      debtId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}debt_id'])!,
+      paidAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}paid_at'])!,
+      amountMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}amount_minor'])!,
+      principalMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}principal_minor'])!,
+      interestMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}interest_minor'])!,
+      extra: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}extra'])!,
+      transactionId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}transaction_id']),
+    );
+  }
+
+  @override
+  $DebtPaymentsTable createAlias(String alias) {
+    return $DebtPaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class DebtPaymentRow extends DataClass implements Insertable<DebtPaymentRow> {
+  final String id;
+  final String debtId;
+  final DateTime paidAt;
+  final int amountMinor;
+  final int principalMinor;
+  final int interestMinor;
+  final bool extra;
+  final String? transactionId;
+  const DebtPaymentRow({
+    required this.id,
+    required this.debtId,
+    required this.paidAt,
+    required this.amountMinor,
+    required this.principalMinor,
+    required this.interestMinor,
+    required this.extra,
+    this.transactionId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['debt_id'] = Variable<String>(debtId);
+    map['paid_at'] = Variable<DateTime>(paidAt);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['principal_minor'] = Variable<int>(principalMinor);
+    map['interest_minor'] = Variable<int>(interestMinor);
+    map['extra'] = Variable<bool>(extra);
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<String>(transactionId);
+    }
+    return map;
+  }
+
+  DebtPaymentsCompanion toCompanion(bool nullToAbsent) {
+    return DebtPaymentsCompanion(
+      id: Value(id),
+      debtId: Value(debtId),
+      paidAt: Value(paidAt),
+      amountMinor: Value(amountMinor),
+      principalMinor: Value(principalMinor),
+      interestMinor: Value(interestMinor),
+      extra: Value(extra),
+      transactionId: transactionId == null && nullToAbsent ? const Value.absent() : Value(transactionId),
+    );
+  }
+
+  factory DebtPaymentRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DebtPaymentRow(
+      id: serializer.fromJson<String>(json['id']),
+      debtId: serializer.fromJson<String>(json['debtId']),
+      paidAt: serializer.fromJson<DateTime>(json['paidAt']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      principalMinor: serializer.fromJson<int>(json['principalMinor']),
+      interestMinor: serializer.fromJson<int>(json['interestMinor']),
+      extra: serializer.fromJson<bool>(json['extra']),
+      transactionId: serializer.fromJson<String?>(json['transactionId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'debtId': serializer.toJson<String>(debtId),
+      'paidAt': serializer.toJson<DateTime>(paidAt),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'principalMinor': serializer.toJson<int>(principalMinor),
+      'interestMinor': serializer.toJson<int>(interestMinor),
+      'extra': serializer.toJson<bool>(extra),
+      'transactionId': serializer.toJson<String?>(transactionId),
+    };
+  }
+
+  DebtPaymentRow copyWith({
+    String? id,
+    String? debtId,
+    DateTime? paidAt,
+    int? amountMinor,
+    int? principalMinor,
+    int? interestMinor,
+    bool? extra,
+    Value<String?> transactionId = const Value.absent(),
+  }) => DebtPaymentRow(
+    id: id ?? this.id,
+    debtId: debtId ?? this.debtId,
+    paidAt: paidAt ?? this.paidAt,
+    amountMinor: amountMinor ?? this.amountMinor,
+    principalMinor: principalMinor ?? this.principalMinor,
+    interestMinor: interestMinor ?? this.interestMinor,
+    extra: extra ?? this.extra,
+    transactionId: transactionId.present ? transactionId.value : this.transactionId,
+  );
+  DebtPaymentRow copyWithCompanion(DebtPaymentsCompanion data) {
+    return DebtPaymentRow(
+      id: data.id.present ? data.id.value : this.id,
+      debtId: data.debtId.present ? data.debtId.value : this.debtId,
+      paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
+      amountMinor: data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
+      principalMinor: data.principalMinor.present ? data.principalMinor.value : this.principalMinor,
+      interestMinor: data.interestMinor.present ? data.interestMinor.value : this.interestMinor,
+      extra: data.extra.present ? data.extra.value : this.extra,
+      transactionId: data.transactionId.present ? data.transactionId.value : this.transactionId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DebtPaymentRow(')
+          ..write('id: $id, ')
+          ..write('debtId: $debtId, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('principalMinor: $principalMinor, ')
+          ..write('interestMinor: $interestMinor, ')
+          ..write('extra: $extra, ')
+          ..write('transactionId: $transactionId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, debtId, paidAt, amountMinor, principalMinor, interestMinor, extra, transactionId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DebtPaymentRow &&
+          other.id == this.id &&
+          other.debtId == this.debtId &&
+          other.paidAt == this.paidAt &&
+          other.amountMinor == this.amountMinor &&
+          other.principalMinor == this.principalMinor &&
+          other.interestMinor == this.interestMinor &&
+          other.extra == this.extra &&
+          other.transactionId == this.transactionId);
+}
+
+class DebtPaymentsCompanion extends UpdateCompanion<DebtPaymentRow> {
+  final Value<String> id;
+  final Value<String> debtId;
+  final Value<DateTime> paidAt;
+  final Value<int> amountMinor;
+  final Value<int> principalMinor;
+  final Value<int> interestMinor;
+  final Value<bool> extra;
+  final Value<String?> transactionId;
+  final Value<int> rowid;
+  const DebtPaymentsCompanion({
+    this.id = const Value.absent(),
+    this.debtId = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.principalMinor = const Value.absent(),
+    this.interestMinor = const Value.absent(),
+    this.extra = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DebtPaymentsCompanion.insert({
+    this.id = const Value.absent(),
+    required String debtId,
+    required DateTime paidAt,
+    required int amountMinor,
+    required int principalMinor,
+    this.interestMinor = const Value.absent(),
+    this.extra = const Value.absent(),
+    this.transactionId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : debtId = Value(debtId),
+       paidAt = Value(paidAt),
+       amountMinor = Value(amountMinor),
+       principalMinor = Value(principalMinor);
+  static Insertable<DebtPaymentRow> custom({
+    Expression<String>? id,
+    Expression<String>? debtId,
+    Expression<DateTime>? paidAt,
+    Expression<int>? amountMinor,
+    Expression<int>? principalMinor,
+    Expression<int>? interestMinor,
+    Expression<bool>? extra,
+    Expression<String>? transactionId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (debtId != null) 'debt_id': debtId,
+      if (paidAt != null) 'paid_at': paidAt,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (principalMinor != null) 'principal_minor': principalMinor,
+      if (interestMinor != null) 'interest_minor': interestMinor,
+      if (extra != null) 'extra': extra,
+      if (transactionId != null) 'transaction_id': transactionId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DebtPaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? debtId,
+    Value<DateTime>? paidAt,
+    Value<int>? amountMinor,
+    Value<int>? principalMinor,
+    Value<int>? interestMinor,
+    Value<bool>? extra,
+    Value<String?>? transactionId,
+    Value<int>? rowid,
+  }) {
+    return DebtPaymentsCompanion(
+      id: id ?? this.id,
+      debtId: debtId ?? this.debtId,
+      paidAt: paidAt ?? this.paidAt,
+      amountMinor: amountMinor ?? this.amountMinor,
+      principalMinor: principalMinor ?? this.principalMinor,
+      interestMinor: interestMinor ?? this.interestMinor,
+      extra: extra ?? this.extra,
+      transactionId: transactionId ?? this.transactionId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (debtId.present) {
+      map['debt_id'] = Variable<String>(debtId.value);
+    }
+    if (paidAt.present) {
+      map['paid_at'] = Variable<DateTime>(paidAt.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (principalMinor.present) {
+      map['principal_minor'] = Variable<int>(principalMinor.value);
+    }
+    if (interestMinor.present) {
+      map['interest_minor'] = Variable<int>(interestMinor.value);
+    }
+    if (extra.present) {
+      map['extra'] = Variable<bool>(extra.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<String>(transactionId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DebtPaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('debtId: $debtId, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('principalMinor: $principalMinor, ')
+          ..write('interestMinor: $interestMinor, ')
+          ..write('extra: $extra, ')
+          ..write('transactionId: $transactionId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SavingsGoalsTable extends SavingsGoals with TableInfo<$SavingsGoalsTable, GoalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavingsGoalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _spaceIdMeta = const VerificationMeta('spaceId');
+  @override
+  late final GeneratedColumn<String> spaceId = GeneratedColumn<String>(
+    'space_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES financial_spaces (id)'),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('flag'),
+  );
+  static const VerificationMeta _targetMinorMeta = const VerificationMeta('targetMinor');
+  @override
+  late final GeneratedColumn<int> targetMinor = GeneratedColumn<int>(
+    'target_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 3, maxTextLength: 3),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetDateMeta = const VerificationMeta('targetDate');
+  @override
+  late final GeneratedColumn<DateTime> targetDate = GeneratedColumn<DateTime>(
+    'target_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, spaceId, name, icon, targetMinor, currency, targetDate, status, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'savings_goals';
+  @override
+  VerificationContext validateIntegrity(Insertable<GoalRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('space_id')) {
+      context.handle(_spaceIdMeta, spaceId.isAcceptableOrUnknown(data['space_id']!, _spaceIdMeta));
+    } else if (isInserting) {
+      context.missing(_spaceIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('icon')) {
+      context.handle(_iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
+    }
+    if (data.containsKey('target_minor')) {
+      context.handle(_targetMinorMeta, targetMinor.isAcceptableOrUnknown(data['target_minor']!, _targetMinorMeta));
+    } else if (isInserting) {
+      context.missing(_targetMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta, currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('target_date')) {
+      context.handle(_targetDateMeta, targetDate.isAcceptableOrUnknown(data['target_date']!, _targetDateMeta));
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GoalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      spaceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}space_id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      icon: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}icon'])!,
+      targetMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}target_minor'])!,
+      currency: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      targetDate: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}target_date']),
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $SavingsGoalsTable createAlias(String alias) {
+    return $SavingsGoalsTable(attachedDatabase, alias);
+  }
+}
+
+class GoalRow extends DataClass implements Insertable<GoalRow> {
+  final String id;
+  final String spaceId;
+  final String name;
+  final String icon;
+  final int targetMinor;
+  final String currency;
+  final DateTime? targetDate;
+  final String status;
+  final DateTime createdAt;
+  const GoalRow({
+    required this.id,
+    required this.spaceId,
+    required this.name,
+    required this.icon,
+    required this.targetMinor,
+    required this.currency,
+    this.targetDate,
+    required this.status,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['space_id'] = Variable<String>(spaceId);
+    map['name'] = Variable<String>(name);
+    map['icon'] = Variable<String>(icon);
+    map['target_minor'] = Variable<int>(targetMinor);
+    map['currency'] = Variable<String>(currency);
+    if (!nullToAbsent || targetDate != null) {
+      map['target_date'] = Variable<DateTime>(targetDate);
+    }
+    map['status'] = Variable<String>(status);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SavingsGoalsCompanion toCompanion(bool nullToAbsent) {
+    return SavingsGoalsCompanion(
+      id: Value(id),
+      spaceId: Value(spaceId),
+      name: Value(name),
+      icon: Value(icon),
+      targetMinor: Value(targetMinor),
+      currency: Value(currency),
+      targetDate: targetDate == null && nullToAbsent ? const Value.absent() : Value(targetDate),
+      status: Value(status),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory GoalRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalRow(
+      id: serializer.fromJson<String>(json['id']),
+      spaceId: serializer.fromJson<String>(json['spaceId']),
+      name: serializer.fromJson<String>(json['name']),
+      icon: serializer.fromJson<String>(json['icon']),
+      targetMinor: serializer.fromJson<int>(json['targetMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      targetDate: serializer.fromJson<DateTime?>(json['targetDate']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'spaceId': serializer.toJson<String>(spaceId),
+      'name': serializer.toJson<String>(name),
+      'icon': serializer.toJson<String>(icon),
+      'targetMinor': serializer.toJson<int>(targetMinor),
+      'currency': serializer.toJson<String>(currency),
+      'targetDate': serializer.toJson<DateTime?>(targetDate),
+      'status': serializer.toJson<String>(status),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  GoalRow copyWith({
+    String? id,
+    String? spaceId,
+    String? name,
+    String? icon,
+    int? targetMinor,
+    String? currency,
+    Value<DateTime?> targetDate = const Value.absent(),
+    String? status,
+    DateTime? createdAt,
+  }) => GoalRow(
+    id: id ?? this.id,
+    spaceId: spaceId ?? this.spaceId,
+    name: name ?? this.name,
+    icon: icon ?? this.icon,
+    targetMinor: targetMinor ?? this.targetMinor,
+    currency: currency ?? this.currency,
+    targetDate: targetDate.present ? targetDate.value : this.targetDate,
+    status: status ?? this.status,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  GoalRow copyWithCompanion(SavingsGoalsCompanion data) {
+    return GoalRow(
+      id: data.id.present ? data.id.value : this.id,
+      spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
+      name: data.name.present ? data.name.value : this.name,
+      icon: data.icon.present ? data.icon.value : this.icon,
+      targetMinor: data.targetMinor.present ? data.targetMinor.value : this.targetMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      targetDate: data.targetDate.present ? data.targetDate.value : this.targetDate,
+      status: data.status.present ? data.status.value : this.status,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalRow(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('icon: $icon, ')
+          ..write('targetMinor: $targetMinor, ')
+          ..write('currency: $currency, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, spaceId, name, icon, targetMinor, currency, targetDate, status, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalRow &&
+          other.id == this.id &&
+          other.spaceId == this.spaceId &&
+          other.name == this.name &&
+          other.icon == this.icon &&
+          other.targetMinor == this.targetMinor &&
+          other.currency == this.currency &&
+          other.targetDate == this.targetDate &&
+          other.status == this.status &&
+          other.createdAt == this.createdAt);
+}
+
+class SavingsGoalsCompanion extends UpdateCompanion<GoalRow> {
+  final Value<String> id;
+  final Value<String> spaceId;
+  final Value<String> name;
+  final Value<String> icon;
+  final Value<int> targetMinor;
+  final Value<String> currency;
+  final Value<DateTime?> targetDate;
+  final Value<String> status;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SavingsGoalsCompanion({
+    this.id = const Value.absent(),
+    this.spaceId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.targetMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SavingsGoalsCompanion.insert({
+    this.id = const Value.absent(),
+    required String spaceId,
+    required String name,
+    this.icon = const Value.absent(),
+    required int targetMinor,
+    required String currency,
+    this.targetDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : spaceId = Value(spaceId),
+       name = Value(name),
+       targetMinor = Value(targetMinor),
+       currency = Value(currency);
+  static Insertable<GoalRow> custom({
+    Expression<String>? id,
+    Expression<String>? spaceId,
+    Expression<String>? name,
+    Expression<String>? icon,
+    Expression<int>? targetMinor,
+    Expression<String>? currency,
+    Expression<DateTime>? targetDate,
+    Expression<String>? status,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (spaceId != null) 'space_id': spaceId,
+      if (name != null) 'name': name,
+      if (icon != null) 'icon': icon,
+      if (targetMinor != null) 'target_minor': targetMinor,
+      if (currency != null) 'currency': currency,
+      if (targetDate != null) 'target_date': targetDate,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SavingsGoalsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? spaceId,
+    Value<String>? name,
+    Value<String>? icon,
+    Value<int>? targetMinor,
+    Value<String>? currency,
+    Value<DateTime?>? targetDate,
+    Value<String>? status,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SavingsGoalsCompanion(
+      id: id ?? this.id,
+      spaceId: spaceId ?? this.spaceId,
+      name: name ?? this.name,
+      icon: icon ?? this.icon,
+      targetMinor: targetMinor ?? this.targetMinor,
+      currency: currency ?? this.currency,
+      targetDate: targetDate ?? this.targetDate,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (spaceId.present) {
+      map['space_id'] = Variable<String>(spaceId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (targetMinor.present) {
+      map['target_minor'] = Variable<int>(targetMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (targetDate.present) {
+      map['target_date'] = Variable<DateTime>(targetDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsGoalsCompanion(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('icon: $icon, ')
+          ..write('targetMinor: $targetMinor, ')
+          ..write('currency: $currency, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GoalContributionsTable extends GoalContributions with TableInfo<$GoalContributionsTable, GoalContributionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GoalContributionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _goalIdMeta = const VerificationMeta('goalId');
+  @override
+  late final GeneratedColumn<String> goalId = GeneratedColumn<String>(
+    'goal_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES savings_goals (id) ON DELETE CASCADE'),
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta('amountMinor');
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contributedAtMeta = const VerificationMeta('contributedAt');
+  @override
+  late final GeneratedColumn<DateTime> contributedAt = GeneratedColumn<DateTime>(
+    'contributed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, goalId, amountMinor, contributedAt, note];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'goal_contributions';
+  @override
+  VerificationContext validateIntegrity(Insertable<GoalContributionRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('goal_id')) {
+      context.handle(_goalIdMeta, goalId.isAcceptableOrUnknown(data['goal_id']!, _goalIdMeta));
+    } else if (isInserting) {
+      context.missing(_goalIdMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(_amountMinorMeta, amountMinor.isAcceptableOrUnknown(data['amount_minor']!, _amountMinorMeta));
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('contributed_at')) {
+      context.handle(
+        _contributedAtMeta,
+        contributedAt.isAcceptableOrUnknown(data['contributed_at']!, _contributedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contributedAtMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(_noteMeta, note.isAcceptableOrUnknown(data['note']!, _noteMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GoalContributionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalContributionRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      goalId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}goal_id'])!,
+      amountMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}amount_minor'])!,
+      contributedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}contributed_at'],
+      )!,
+      note: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note'])!,
+    );
+  }
+
+  @override
+  $GoalContributionsTable createAlias(String alias) {
+    return $GoalContributionsTable(attachedDatabase, alias);
+  }
+}
+
+class GoalContributionRow extends DataClass implements Insertable<GoalContributionRow> {
+  final String id;
+  final String goalId;
+  final int amountMinor;
+  final DateTime contributedAt;
+  final String note;
+  const GoalContributionRow({
+    required this.id,
+    required this.goalId,
+    required this.amountMinor,
+    required this.contributedAt,
+    required this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['goal_id'] = Variable<String>(goalId);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['contributed_at'] = Variable<DateTime>(contributedAt);
+    map['note'] = Variable<String>(note);
+    return map;
+  }
+
+  GoalContributionsCompanion toCompanion(bool nullToAbsent) {
+    return GoalContributionsCompanion(
+      id: Value(id),
+      goalId: Value(goalId),
+      amountMinor: Value(amountMinor),
+      contributedAt: Value(contributedAt),
+      note: Value(note),
+    );
+  }
+
+  factory GoalContributionRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalContributionRow(
+      id: serializer.fromJson<String>(json['id']),
+      goalId: serializer.fromJson<String>(json['goalId']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      contributedAt: serializer.fromJson<DateTime>(json['contributedAt']),
+      note: serializer.fromJson<String>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'goalId': serializer.toJson<String>(goalId),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'contributedAt': serializer.toJson<DateTime>(contributedAt),
+      'note': serializer.toJson<String>(note),
+    };
+  }
+
+  GoalContributionRow copyWith({String? id, String? goalId, int? amountMinor, DateTime? contributedAt, String? note}) =>
+      GoalContributionRow(
+        id: id ?? this.id,
+        goalId: goalId ?? this.goalId,
+        amountMinor: amountMinor ?? this.amountMinor,
+        contributedAt: contributedAt ?? this.contributedAt,
+        note: note ?? this.note,
+      );
+  GoalContributionRow copyWithCompanion(GoalContributionsCompanion data) {
+    return GoalContributionRow(
+      id: data.id.present ? data.id.value : this.id,
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      amountMinor: data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
+      contributedAt: data.contributedAt.present ? data.contributedAt.value : this.contributedAt,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalContributionRow(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('contributedAt: $contributedAt, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, goalId, amountMinor, contributedAt, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalContributionRow &&
+          other.id == this.id &&
+          other.goalId == this.goalId &&
+          other.amountMinor == this.amountMinor &&
+          other.contributedAt == this.contributedAt &&
+          other.note == this.note);
+}
+
+class GoalContributionsCompanion extends UpdateCompanion<GoalContributionRow> {
+  final Value<String> id;
+  final Value<String> goalId;
+  final Value<int> amountMinor;
+  final Value<DateTime> contributedAt;
+  final Value<String> note;
+  final Value<int> rowid;
+  const GoalContributionsCompanion({
+    this.id = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.contributedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GoalContributionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String goalId,
+    required int amountMinor,
+    required DateTime contributedAt,
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : goalId = Value(goalId),
+       amountMinor = Value(amountMinor),
+       contributedAt = Value(contributedAt);
+  static Insertable<GoalContributionRow> custom({
+    Expression<String>? id,
+    Expression<String>? goalId,
+    Expression<int>? amountMinor,
+    Expression<DateTime>? contributedAt,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (goalId != null) 'goal_id': goalId,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (contributedAt != null) 'contributed_at': contributedAt,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GoalContributionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? goalId,
+    Value<int>? amountMinor,
+    Value<DateTime>? contributedAt,
+    Value<String>? note,
+    Value<int>? rowid,
+  }) {
+    return GoalContributionsCompanion(
+      id: id ?? this.id,
+      goalId: goalId ?? this.goalId,
+      amountMinor: amountMinor ?? this.amountMinor,
+      contributedAt: contributedAt ?? this.contributedAt,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (goalId.present) {
+      map['goal_id'] = Variable<String>(goalId.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (contributedAt.present) {
+      map['contributed_at'] = Variable<DateTime>(contributedAt.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalContributionsCompanion(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('contributedAt: $contributedAt, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NotificationLogsTable extends NotificationLogs with TableInfo<$NotificationLogsTable, NotificationLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NotificationLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sentAtMeta = const VerificationMeta('sentAt');
+  @override
+  late final GeneratedColumn<DateTime> sentAt = GeneratedColumn<DateTime>(
+    'sent_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, sentAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'notification_logs';
+  @override
+  VerificationContext validateIntegrity(Insertable<NotificationLogRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('sent_at')) {
+      context.handle(_sentAtMeta, sentAt.isAcceptableOrUnknown(data['sent_at']!, _sentAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  NotificationLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NotificationLogRow(
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      sentAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}sent_at'])!,
+    );
+  }
+
+  @override
+  $NotificationLogsTable createAlias(String alias) {
+    return $NotificationLogsTable(attachedDatabase, alias);
+  }
+}
+
+class NotificationLogRow extends DataClass implements Insertable<NotificationLogRow> {
+  final String key;
+  final DateTime sentAt;
+  const NotificationLogRow({required this.key, required this.sentAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['sent_at'] = Variable<DateTime>(sentAt);
+    return map;
+  }
+
+  NotificationLogsCompanion toCompanion(bool nullToAbsent) {
+    return NotificationLogsCompanion(key: Value(key), sentAt: Value(sentAt));
+  }
+
+  factory NotificationLogRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NotificationLogRow(
+      key: serializer.fromJson<String>(json['key']),
+      sentAt: serializer.fromJson<DateTime>(json['sentAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'key': serializer.toJson<String>(key), 'sentAt': serializer.toJson<DateTime>(sentAt)};
+  }
+
+  NotificationLogRow copyWith({String? key, DateTime? sentAt}) =>
+      NotificationLogRow(key: key ?? this.key, sentAt: sentAt ?? this.sentAt);
+  NotificationLogRow copyWithCompanion(NotificationLogsCompanion data) {
+    return NotificationLogRow(
+      key: data.key.present ? data.key.value : this.key,
+      sentAt: data.sentAt.present ? data.sentAt.value : this.sentAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationLogRow(')
+          ..write('key: $key, ')
+          ..write('sentAt: $sentAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, sentAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is NotificationLogRow && other.key == this.key && other.sentAt == this.sentAt);
+}
+
+class NotificationLogsCompanion extends UpdateCompanion<NotificationLogRow> {
+  final Value<String> key;
+  final Value<DateTime> sentAt;
+  final Value<int> rowid;
+  const NotificationLogsCompanion({
+    this.key = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NotificationLogsCompanion.insert({
+    required String key,
+    this.sentAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : key = Value(key);
+  static Insertable<NotificationLogRow> custom({
+    Expression<String>? key,
+    Expression<DateTime>? sentAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (sentAt != null) 'sent_at': sentAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NotificationLogsCompanion copyWith({Value<String>? key, Value<DateTime>? sentAt, Value<int>? rowid}) {
+    return NotificationLogsCompanion(key: key ?? this.key, sentAt: sentAt ?? this.sentAt, rowid: rowid ?? this.rowid);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (sentAt.present) {
+      map['sent_at'] = Variable<DateTime>(sentAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationLogsCompanion(')
+          ..write('key: $key, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$FinovaDatabase extends GeneratedDatabase {
   _$FinovaDatabase(QueryExecutor e) : super(e);
   $FinovaDatabaseManager get managers => $FinovaDatabaseManager(this);
@@ -3502,6 +6795,13 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
   late final $TagsTable tags = $TagsTable(this);
   late final $TransactionTagsTable transactionTags = $TransactionTagsTable(this);
   late final $BudgetsTable budgets = $BudgetsTable(this);
+  late final $RemindersTable reminders = $RemindersTable(this);
+  late final $ReminderCompletionsTable reminderCompletions = $ReminderCompletionsTable(this);
+  late final $DebtsTable debts = $DebtsTable(this);
+  late final $DebtPaymentsTable debtPayments = $DebtPaymentsTable(this);
+  late final $SavingsGoalsTable savingsGoals = $SavingsGoalsTable(this);
+  late final $GoalContributionsTable goalContributions = $GoalContributionsTable(this);
+  late final $NotificationLogsTable notificationLogs = $NotificationLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
@@ -3514,6 +6814,13 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
     tags,
     transactionTags,
     budgets,
+    reminders,
+    reminderCompletions,
+    debts,
+    debtPayments,
+    savingsGoals,
+    goalContributions,
+    notificationLogs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3524,6 +6831,18 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
     WritePropagation(
       on: TableUpdateQuery.onTableName('tags', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('transaction_tags', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('reminders', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('reminder_completions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('debts', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('debt_payments', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('savings_goals', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('goal_contributions', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -3841,6 +7160,45 @@ final class $$FinancialSpacesTableReferences extends BaseReferences<_$FinovaData
     final cache = $_typedResult.readTableOrNull(_budgetsRefsTable($_db));
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$RemindersTable, List<ReminderRow>> _remindersRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.reminders, aliasName: 'financial_spaces__id__reminders__space_id');
+
+  $$RemindersTableProcessedTableManager get remindersRefs {
+    final manager = $$RemindersTableTableManager(
+      $_db,
+      $_db.reminders,
+    ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_remindersRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$DebtsTable, List<DebtRow>> _debtsRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.debts, aliasName: 'financial_spaces__id__debts__space_id');
+
+  $$DebtsTableProcessedTableManager get debtsRefs {
+    final manager = $$DebtsTableTableManager(
+      $_db,
+      $_db.debts,
+    ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_debtsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$SavingsGoalsTable, List<GoalRow>> _savingsGoalsRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.savingsGoals, aliasName: 'financial_spaces__id__savings_goals__space_id');
+
+  $$SavingsGoalsTableProcessedTableManager get savingsGoalsRefs {
+    final manager = $$SavingsGoalsTableTableManager(
+      $_db,
+      $_db.savingsGoals,
+    ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_savingsGoalsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$FinancialSpacesTableFilterComposer extends Composer<_$FinovaDatabase, $FinancialSpacesTable> {
@@ -3942,6 +7300,60 @@ class $$FinancialSpacesTableFilterComposer extends Composer<_$FinovaDatabase, $F
           $$BudgetsTableFilterComposer(
             $db: $db,
             $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> remindersRefs(Expression<bool> Function($$RemindersTableFilterComposer f) f) {
+    final $$RemindersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableFilterComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> debtsRefs(Expression<bool> Function($$DebtsTableFilterComposer f) f) {
+    final $$DebtsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableFilterComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> savingsGoalsRefs(Expression<bool> Function($$SavingsGoalsTableFilterComposer f) f) {
+    final $$SavingsGoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.savingsGoals,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SavingsGoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.savingsGoals,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -4076,6 +7488,60 @@ class $$FinancialSpacesTableAnnotationComposer extends Composer<_$FinovaDatabase
     );
     return f(composer);
   }
+
+  Expression<T> remindersRefs<T extends Object>(Expression<T> Function($$RemindersTableAnnotationComposer a) f) {
+    final $$RemindersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> debtsRefs<T extends Object>(Expression<T> Function($$DebtsTableAnnotationComposer a) f) {
+    final $$DebtsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> savingsGoalsRefs<T extends Object>(Expression<T> Function($$SavingsGoalsTableAnnotationComposer a) f) {
+    final $$SavingsGoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.savingsGoals,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SavingsGoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.savingsGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$FinancialSpacesTableTableManager
@@ -4097,6 +7563,9 @@ class $$FinancialSpacesTableTableManager
             bool transactionsRefs,
             bool tagsRefs,
             bool budgetsRefs,
+            bool remindersRefs,
+            bool debtsRefs,
+            bool savingsGoalsRefs,
           })
         > {
   $$FinancialSpacesTableTableManager(_$FinovaDatabase db, $FinancialSpacesTable table)
@@ -4136,6 +7605,9 @@ class $$FinancialSpacesTableTableManager
                 transactionsRefs = false,
                 tagsRefs = false,
                 budgetsRefs = false,
+                remindersRefs = false,
+                debtsRefs = false,
+                savingsGoalsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -4145,6 +7617,9 @@ class $$FinancialSpacesTableTableManager
                     if (transactionsRefs) db.transactions,
                     if (tagsRefs) db.tags,
                     if (budgetsRefs) db.budgets,
+                    if (remindersRefs) db.reminders,
+                    if (debtsRefs) db.debts,
+                    if (savingsGoalsRefs) db.savingsGoals,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -4206,6 +7681,44 @@ class $$FinancialSpacesTableTableManager
                           referencedColumn: 'space_id',
                           typedResults: items,
                         ),
+                      if (remindersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SpaceRow,
+                          $FinancialSpacesTable,
+                          ReminderRow,
+                          $RemindersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$FinancialSpacesTableReferences._remindersRefsTable(db),
+                          managerFromTypedResult: (p0) => $$FinancialSpacesTableReferences(db, table, p0).remindersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'space_id',
+                          typedResults: items,
+                        ),
+                      if (debtsRefs)
+                        await $_getPrefetchedDataByColumns<SpaceRow, $FinancialSpacesTable, DebtRow, $DebtsTable>(
+                          currentTable: table,
+                          referencedTable: $$FinancialSpacesTableReferences._debtsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$FinancialSpacesTableReferences(db, table, p0).debtsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'space_id',
+                          typedResults: items,
+                        ),
+                      if (savingsGoalsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SpaceRow,
+                          $FinancialSpacesTable,
+                          GoalRow,
+                          $SavingsGoalsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$FinancialSpacesTableReferences._savingsGoalsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$FinancialSpacesTableReferences(db, table, p0).savingsGoalsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'space_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -4232,6 +7745,9 @@ typedef $$FinancialSpacesTableProcessedTableManager =
         bool transactionsRefs,
         bool tagsRefs,
         bool budgetsRefs,
+        bool remindersRefs,
+        bool debtsRefs,
+        bool savingsGoalsRefs,
       })
     >;
 typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
@@ -4287,6 +7803,32 @@ final class $$AccountsTableReferences extends BaseReferences<_$FinovaDatabase, $
     final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$RemindersTable, List<ReminderRow>> _remindersRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.reminders, aliasName: 'accounts__id__reminders__account_id');
+
+  $$RemindersTableProcessedTableManager get remindersRefs {
+    final manager = $$RemindersTableTableManager(
+      $_db,
+      $_db.reminders,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_remindersRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$DebtsTable, List<DebtRow>> _debtsRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.debts, aliasName: 'accounts__id__debts__account_id');
+
+  $$DebtsTableProcessedTableManager get debtsRefs {
+    final manager = $$DebtsTableTableManager(
+      $_db,
+      $_db.debts,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_debtsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
@@ -4352,6 +7894,42 @@ class $$AccountsTableFilterComposer extends Composer<_$FinovaDatabase, $Accounts
           ),
     );
     return composer;
+  }
+
+  Expression<bool> remindersRefs(Expression<bool> Function($$RemindersTableFilterComposer f) f) {
+    final $$RemindersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.accountId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableFilterComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> debtsRefs(Expression<bool> Function($$DebtsTableFilterComposer f) f) {
+    final $$DebtsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.accountId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableFilterComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -4480,6 +8058,42 @@ class $$AccountsTableAnnotationComposer extends Composer<_$FinovaDatabase, $Acco
     );
     return composer;
   }
+
+  Expression<T> remindersRefs<T extends Object>(Expression<T> Function($$RemindersTableAnnotationComposer a) f) {
+    final $$RemindersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.accountId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> debtsRefs<T extends Object>(Expression<T> Function($$DebtsTableAnnotationComposer a) f) {
+    final $$DebtsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.accountId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AccountsTableTableManager
@@ -4495,7 +8109,7 @@ class $$AccountsTableTableManager
           $$AccountsTableUpdateCompanionBuilder,
           (AccountRow, $$AccountsTableReferences),
           AccountRow,
-          PrefetchHooks Function({bool spaceId})
+          PrefetchHooks Function({bool spaceId, bool remindersRefs, bool debtsRefs})
         > {
   $$AccountsTableTableManager(_$FinovaDatabase db, $AccountsTable table)
     : super(
@@ -4580,10 +8194,10 @@ class $$AccountsTableTableManager
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable<$AccountsTable, AccountRow>(table), $$AccountsTableReferences(db, table, e)))
               .toList(),
-          prefetchHooksCallback: ({spaceId = false}) {
+          prefetchHooksCallback: ({spaceId = false, remindersRefs = false, debtsRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [],
+              explicitlyWatchedTables: [if (remindersRefs) db.reminders, if (debtsRefs) db.debts],
               addJoins:
                   <
                     T extends TableManagerState<
@@ -4612,7 +8226,26 @@ class $$AccountsTableTableManager
                     return state;
                   },
               getPrefetchedDataCallback: (items) async {
-                return [];
+                return [
+                  if (remindersRefs)
+                    await $_getPrefetchedDataByColumns<AccountRow, $AccountsTable, ReminderRow, $RemindersTable>(
+                      currentTable: table,
+                      referencedTable: $$AccountsTableReferences._remindersRefsTable(db),
+                      managerFromTypedResult: (p0) => $$AccountsTableReferences(db, table, p0).remindersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'account_id',
+                      typedResults: items,
+                    ),
+                  if (debtsRefs)
+                    await $_getPrefetchedDataByColumns<AccountRow, $AccountsTable, DebtRow, $DebtsTable>(
+                      currentTable: table,
+                      referencedTable: $$AccountsTableReferences._debtsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$AccountsTableReferences(db, table, p0).debtsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'account_id',
+                      typedResults: items,
+                    ),
+                ];
               },
             );
           },
@@ -4632,7 +8265,7 @@ typedef $$AccountsTableProcessedTableManager =
       $$AccountsTableUpdateCompanionBuilder,
       (AccountRow, $$AccountsTableReferences),
       AccountRow,
-      PrefetchHooks Function({bool spaceId})
+      PrefetchHooks Function({bool spaceId, bool remindersRefs, bool debtsRefs})
     >;
 typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   Value<String> id,
@@ -4696,6 +8329,19 @@ final class $$CategoriesTableReferences extends BaseReferences<_$FinovaDatabase,
     ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_budgetsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$RemindersTable, List<ReminderRow>> _remindersRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.reminders, aliasName: 'categories__id__reminders__category_id');
+
+  $$RemindersTableProcessedTableManager get remindersRefs {
+    final manager = $$RemindersTableTableManager(
+      $_db,
+      $_db.reminders,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_remindersRefsTable($_db));
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
@@ -4768,6 +8414,24 @@ class $$CategoriesTableFilterComposer extends Composer<_$FinovaDatabase, $Catego
           $$BudgetsTableFilterComposer(
             $db: $db,
             $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> remindersRefs(Expression<bool> Function($$RemindersTableFilterComposer f) f) {
+    final $$RemindersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.categoryId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableFilterComposer(
+            $db: $db,
+            $table: $db.reminders,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -4894,6 +8558,24 @@ class $$CategoriesTableAnnotationComposer extends Composer<_$FinovaDatabase, $Ca
     );
     return f(composer);
   }
+
+  Expression<T> remindersRefs<T extends Object>(Expression<T> Function($$RemindersTableAnnotationComposer a) f) {
+    final $$RemindersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.categoryId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CategoriesTableTableManager
@@ -4909,7 +8591,7 @@ class $$CategoriesTableTableManager
           $$CategoriesTableUpdateCompanionBuilder,
           (CategoryRow, $$CategoriesTableReferences),
           CategoryRow,
-          PrefetchHooks Function({bool spaceId, bool transactionsRefs, bool budgetsRefs})
+          PrefetchHooks Function({bool spaceId, bool transactionsRefs, bool budgetsRefs, bool remindersRefs})
         > {
   $$CategoriesTableTableManager(_$FinovaDatabase db, $CategoriesTable table)
     : super(
@@ -4964,66 +8646,80 @@ class $$CategoriesTableTableManager
                 (e) => (e.readTable<$CategoriesTable, CategoryRow>(table), $$CategoriesTableReferences(db, table, e)),
               )
               .toList(),
-          prefetchHooksCallback: ({spaceId = false, transactionsRefs = false, budgetsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (transactionsRefs) db.transactions, if (budgetsRefs) db.budgets],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (spaceId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.spaceId,
-                        referencedTable: $$CategoriesTableReferences._spaceIdTable(db),
-                        referencedColumn: $$CategoriesTableReferences._spaceIdTable(db).id,
-                      ) as T;
-                    }
+          prefetchHooksCallback:
+              ({spaceId = false, transactionsRefs = false, budgetsRefs = false, remindersRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (transactionsRefs) db.transactions,
+                    if (budgetsRefs) db.budgets,
+                    if (remindersRefs) db.reminders,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (spaceId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.spaceId,
+                            referencedTable: $$CategoriesTableReferences._spaceIdTable(db),
+                            referencedColumn: $$CategoriesTableReferences._spaceIdTable(db).id,
+                          ) as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (transactionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CategoryRow,
+                          $CategoriesTable,
+                          TransactionRow,
+                          $TransactionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences._transactionsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$CategoriesTableReferences(db, table, p0).transactionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'category_id',
+                          typedResults: items,
+                        ),
+                      if (budgetsRefs)
+                        await $_getPrefetchedDataByColumns<CategoryRow, $CategoriesTable, BudgetRow, $BudgetsTable>(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences._budgetsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$CategoriesTableReferences(db, table, p0).budgetsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'category_id',
+                          typedResults: items,
+                        ),
+                      if (remindersRefs)
+                        await $_getPrefetchedDataByColumns<CategoryRow, $CategoriesTable, ReminderRow, $RemindersTable>(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences._remindersRefsTable(db),
+                          managerFromTypedResult: (p0) => $$CategoriesTableReferences(db, table, p0).remindersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'category_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (transactionsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      CategoryRow,
-                      $CategoriesTable,
-                      TransactionRow,
-                      $TransactionsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$CategoriesTableReferences._transactionsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$CategoriesTableReferences(db, table, p0).transactionsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'category_id',
-                      typedResults: items,
-                    ),
-                  if (budgetsRefs)
-                    await $_getPrefetchedDataByColumns<CategoryRow, $CategoriesTable, BudgetRow, $BudgetsTable>(
-                      currentTable: table,
-                      referencedTable: $$CategoriesTableReferences._budgetsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$CategoriesTableReferences(db, table, p0).budgetsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'category_id',
-                      typedResults: items,
-                    ),
-                ];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -5040,7 +8736,7 @@ typedef $$CategoriesTableProcessedTableManager =
       $$CategoriesTableUpdateCompanionBuilder,
       (CategoryRow, $$CategoriesTableReferences),
       CategoryRow,
-      PrefetchHooks Function({bool spaceId, bool transactionsRefs, bool budgetsRefs})
+      PrefetchHooks Function({bool spaceId, bool transactionsRefs, bool budgetsRefs, bool remindersRefs})
     >;
 typedef $$TransactionsTableCreateCompanionBuilder = TransactionsCompanion Function({
   Value<String> id,
@@ -6671,6 +10367,2518 @@ typedef $$BudgetsTableProcessedTableManager =
       BudgetRow,
       PrefetchHooks Function({bool spaceId, bool categoryId})
     >;
+typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
+  Value<String> id,
+  required String spaceId,
+  required String title,
+  Value<String> description,
+  required String kind,
+  Value<int?> amountMinor,
+  Value<String?> currency,
+  Value<String?> accountId,
+  Value<String?> categoryId,
+  required DateTime dueAt,
+  Value<bool> allDay,
+  Value<String> repeat,
+  Value<int> repeatInterval,
+  Value<String> notifyOffsets,
+  Value<String> priority,
+  Value<String> status,
+  Value<String?> debtId,
+  Value<String?> goalId,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
+  Value<String> id,
+  Value<String> spaceId,
+  Value<String> title,
+  Value<String> description,
+  Value<String> kind,
+  Value<int?> amountMinor,
+  Value<String?> currency,
+  Value<String?> accountId,
+  Value<String?> categoryId,
+  Value<DateTime> dueAt,
+  Value<bool> allDay,
+  Value<String> repeat,
+  Value<int> repeatInterval,
+  Value<String> notifyOffsets,
+  Value<String> priority,
+  Value<String> status,
+  Value<String?> debtId,
+  Value<String?> goalId,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$RemindersTableReferences extends BaseReferences<_$FinovaDatabase, $RemindersTable, ReminderRow> {
+  $$RemindersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $FinancialSpacesTable _spaceIdTable(_$FinovaDatabase db) =>
+      db.financialSpaces.createAlias('reminders__space_id__financial_spaces__id');
+
+  $$FinancialSpacesTableProcessedTableManager get spaceId {
+    final $_column = $_itemColumn<String>('space_id')!;
+
+    final manager = $$FinancialSpacesTableTableManager(
+      $_db,
+      $_db.financialSpaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $AccountsTable _accountIdTable(_$FinovaDatabase db) =>
+      db.accounts.createAlias('reminders__account_id__accounts__id');
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<String>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager($_db, $_db.accounts).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $CategoriesTable _categoryIdTable(_$FinovaDatabase db) =>
+      db.categories.createAlias('reminders__category_id__categories__id');
+
+  $$CategoriesTableProcessedTableManager? get categoryId {
+    final $_column = $_itemColumn<String>('category_id');
+    if ($_column == null) return null;
+    final manager = $$CategoriesTableTableManager($_db, $_db.categories).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$ReminderCompletionsTable, List<ReminderCompletionRow>> _reminderCompletionsRefsTable(
+    _$FinovaDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.reminderCompletions,
+    aliasName: 'reminders__id__reminder_completions__reminder_id',
+  );
+
+  $$ReminderCompletionsTableProcessedTableManager get reminderCompletionsRefs {
+    final manager = $$ReminderCompletionsTableTableManager(
+      $_db,
+      $_db.reminderCompletions,
+    ).filter((f) => f.reminderId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_reminderCompletionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$RemindersTableFilterComposer extends Composer<_$FinovaDatabase, $RemindersTable> {
+  $$RemindersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get dueAt =>
+      $composableBuilder(column: $table.dueAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get allDay =>
+      $composableBuilder(column: $table.allDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get repeat =>
+      $composableBuilder(column: $table.repeat, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get repeatInterval =>
+      $composableBuilder(column: $table.repeatInterval, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notifyOffsets =>
+      $composableBuilder(column: $table.notifyOffsets, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get debtId =>
+      $composableBuilder(column: $table.debtId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get goalId =>
+      $composableBuilder(column: $table.goalId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$FinancialSpacesTableFilterComposer get spaceId {
+    final $$FinancialSpacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableFilterComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableFilterComposer get categoryId {
+    final $$CategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$CategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> reminderCompletionsRefs(Expression<bool> Function($$ReminderCompletionsTableFilterComposer f) f) {
+    final $$ReminderCompletionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminderCompletions,
+      getReferencedColumn: (t) => t.reminderId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ReminderCompletionsTableFilterComposer(
+            $db: $db,
+            $table: $db.reminderCompletions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RemindersTableOrderingComposer extends Composer<_$FinovaDatabase, $RemindersTable> {
+  $$RemindersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get dueAt =>
+      $composableBuilder(column: $table.dueAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get allDay =>
+      $composableBuilder(column: $table.allDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get repeat =>
+      $composableBuilder(column: $table.repeat, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get repeatInterval =>
+      $composableBuilder(column: $table.repeatInterval, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notifyOffsets =>
+      $composableBuilder(column: $table.notifyOffsets, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get debtId =>
+      $composableBuilder(column: $table.debtId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get goalId =>
+      $composableBuilder(column: $table.goalId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$FinancialSpacesTableOrderingComposer get spaceId {
+    final $$FinancialSpacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableOrderingComposer get categoryId {
+    final $$CategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$CategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RemindersTableAnnotationComposer extends Composer<_$FinovaDatabase, $RemindersTable> {
+  $$RemindersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get description =>
+      $composableBuilder(column: $table.description, builder: (column) => column);
+
+  GeneratedColumn<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(column: $table.amountMinor, builder: (column) => column);
+
+  GeneratedColumn<String> get currency => $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get dueAt => $composableBuilder(column: $table.dueAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get allDay => $composableBuilder(column: $table.allDay, builder: (column) => column);
+
+  GeneratedColumn<String> get repeat => $composableBuilder(column: $table.repeat, builder: (column) => column);
+
+  GeneratedColumn<int> get repeatInterval =>
+      $composableBuilder(column: $table.repeatInterval, builder: (column) => column);
+
+  GeneratedColumn<String> get notifyOffsets =>
+      $composableBuilder(column: $table.notifyOffsets, builder: (column) => column);
+
+  GeneratedColumn<String> get priority => $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get debtId => $composableBuilder(column: $table.debtId, builder: (column) => column);
+
+  GeneratedColumn<String> get goalId => $composableBuilder(column: $table.goalId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$FinancialSpacesTableAnnotationComposer get spaceId {
+    final $$FinancialSpacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableAnnotationComposer get categoryId {
+    final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$CategoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> reminderCompletionsRefs<T extends Object>(
+    Expression<T> Function($$ReminderCompletionsTableAnnotationComposer a) f,
+  ) {
+    final $$ReminderCompletionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminderCompletions,
+      getReferencedColumn: (t) => t.reminderId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$ReminderCompletionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminderCompletions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RemindersTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $RemindersTable,
+          ReminderRow,
+          $$RemindersTableFilterComposer,
+          $$RemindersTableOrderingComposer,
+          $$RemindersTableAnnotationComposer,
+          $$RemindersTableCreateCompanionBuilder,
+          $$RemindersTableUpdateCompanionBuilder,
+          (ReminderRow, $$RemindersTableReferences),
+          ReminderRow,
+          PrefetchHooks Function({bool spaceId, bool accountId, bool categoryId, bool reminderCompletionsRefs})
+        > {
+  $$RemindersTableTableManager(_$FinovaDatabase db, $RemindersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$RemindersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RemindersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RemindersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> spaceId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                Value<DateTime> dueAt = const Value.absent(),
+                Value<bool> allDay = const Value.absent(),
+                Value<String> repeat = const Value.absent(),
+                Value<int> repeatInterval = const Value.absent(),
+                Value<String> notifyOffsets = const Value.absent(),
+                Value<String> priority = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> debtId = const Value.absent(),
+                Value<String?> goalId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RemindersCompanion(
+                id: id,
+                spaceId: spaceId,
+                title: title,
+                description: description,
+                kind: kind,
+                amountMinor: amountMinor,
+                currency: currency,
+                accountId: accountId,
+                categoryId: categoryId,
+                dueAt: dueAt,
+                allDay: allDay,
+                repeat: repeat,
+                repeatInterval: repeatInterval,
+                notifyOffsets: notifyOffsets,
+                priority: priority,
+                status: status,
+                debtId: debtId,
+                goalId: goalId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String spaceId,
+                required String title,
+                Value<String> description = const Value.absent(),
+                required String kind,
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                required DateTime dueAt,
+                Value<bool> allDay = const Value.absent(),
+                Value<String> repeat = const Value.absent(),
+                Value<int> repeatInterval = const Value.absent(),
+                Value<String> notifyOffsets = const Value.absent(),
+                Value<String> priority = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> debtId = const Value.absent(),
+                Value<String?> goalId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RemindersCompanion.insert(
+                id: id,
+                spaceId: spaceId,
+                title: title,
+                description: description,
+                kind: kind,
+                amountMinor: amountMinor,
+                currency: currency,
+                accountId: accountId,
+                categoryId: categoryId,
+                dueAt: dueAt,
+                allDay: allDay,
+                repeat: repeat,
+                repeatInterval: repeatInterval,
+                notifyOffsets: notifyOffsets,
+                priority: priority,
+                status: status,
+                debtId: debtId,
+                goalId: goalId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable<$RemindersTable, ReminderRow>(table), $$RemindersTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback:
+              ({spaceId = false, accountId = false, categoryId = false, reminderCompletionsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (reminderCompletionsRefs) db.reminderCompletions],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (spaceId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.spaceId,
+                            referencedTable: $$RemindersTableReferences._spaceIdTable(db),
+                            referencedColumn: $$RemindersTableReferences._spaceIdTable(db).id,
+                          ) as T;
+                        }
+                        if (accountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.accountId,
+                            referencedTable: $$RemindersTableReferences._accountIdTable(db),
+                            referencedColumn: $$RemindersTableReferences._accountIdTable(db).id,
+                          ) as T;
+                        }
+                        if (categoryId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.categoryId,
+                            referencedTable: $$RemindersTableReferences._categoryIdTable(db),
+                            referencedColumn: $$RemindersTableReferences._categoryIdTable(db).id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (reminderCompletionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ReminderRow,
+                          $RemindersTable,
+                          ReminderCompletionRow,
+                          $ReminderCompletionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$RemindersTableReferences._reminderCompletionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RemindersTableReferences(db, table, p0).reminderCompletionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'reminder_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$RemindersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $RemindersTable,
+      ReminderRow,
+      $$RemindersTableFilterComposer,
+      $$RemindersTableOrderingComposer,
+      $$RemindersTableAnnotationComposer,
+      $$RemindersTableCreateCompanionBuilder,
+      $$RemindersTableUpdateCompanionBuilder,
+      (ReminderRow, $$RemindersTableReferences),
+      ReminderRow,
+      PrefetchHooks Function({bool spaceId, bool accountId, bool categoryId, bool reminderCompletionsRefs})
+    >;
+typedef $$ReminderCompletionsTableCreateCompanionBuilder = ReminderCompletionsCompanion Function({
+  Value<String> id,
+  required String reminderId,
+  required DateTime occurrenceAt,
+  Value<DateTime> completedAt,
+  Value<String?> transactionId,
+  Value<int> rowid,
+});
+typedef $$ReminderCompletionsTableUpdateCompanionBuilder = ReminderCompletionsCompanion Function({
+  Value<String> id,
+  Value<String> reminderId,
+  Value<DateTime> occurrenceAt,
+  Value<DateTime> completedAt,
+  Value<String?> transactionId,
+  Value<int> rowid,
+});
+
+final class $$ReminderCompletionsTableReferences
+    extends BaseReferences<_$FinovaDatabase, $ReminderCompletionsTable, ReminderCompletionRow> {
+  $$ReminderCompletionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $RemindersTable _reminderIdTable(_$FinovaDatabase db) =>
+      db.reminders.createAlias('reminder_completions__reminder_id__reminders__id');
+
+  $$RemindersTableProcessedTableManager get reminderId {
+    final $_column = $_itemColumn<String>('reminder_id')!;
+
+    final manager = $$RemindersTableTableManager($_db, $_db.reminders).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_reminderIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$ReminderCompletionsTableFilterComposer extends Composer<_$FinovaDatabase, $ReminderCompletionsTable> {
+  $$ReminderCompletionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get occurrenceAt =>
+      $composableBuilder(column: $table.occurrenceAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => ColumnFilters(column));
+
+  $$RemindersTableFilterComposer get reminderId {
+    final $$RemindersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reminderId,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableFilterComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderCompletionsTableOrderingComposer extends Composer<_$FinovaDatabase, $ReminderCompletionsTable> {
+  $$ReminderCompletionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get occurrenceAt =>
+      $composableBuilder(column: $table.occurrenceAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => ColumnOrderings(column));
+
+  $$RemindersTableOrderingComposer get reminderId {
+    final $$RemindersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reminderId,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableOrderingComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderCompletionsTableAnnotationComposer extends Composer<_$FinovaDatabase, $ReminderCompletionsTable> {
+  $$ReminderCompletionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurrenceAt =>
+      $composableBuilder(column: $table.occurrenceAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt =>
+      $composableBuilder(column: $table.completedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => column);
+
+  $$RemindersTableAnnotationComposer get reminderId {
+    final $$RemindersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reminderId,
+      referencedTable: $db.reminders,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderCompletionsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $ReminderCompletionsTable,
+          ReminderCompletionRow,
+          $$ReminderCompletionsTableFilterComposer,
+          $$ReminderCompletionsTableOrderingComposer,
+          $$ReminderCompletionsTableAnnotationComposer,
+          $$ReminderCompletionsTableCreateCompanionBuilder,
+          $$ReminderCompletionsTableUpdateCompanionBuilder,
+          (ReminderCompletionRow, $$ReminderCompletionsTableReferences),
+          ReminderCompletionRow,
+          PrefetchHooks Function({bool reminderId})
+        > {
+  $$ReminderCompletionsTableTableManager(_$FinovaDatabase db, $ReminderCompletionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$ReminderCompletionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$ReminderCompletionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$ReminderCompletionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> reminderId = const Value.absent(),
+                Value<DateTime> occurrenceAt = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReminderCompletionsCompanion(
+                id: id,
+                reminderId: reminderId,
+                occurrenceAt: occurrenceAt,
+                completedAt: completedAt,
+                transactionId: transactionId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String reminderId,
+                required DateTime occurrenceAt,
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReminderCompletionsCompanion.insert(
+                id: id,
+                reminderId: reminderId,
+                occurrenceAt: occurrenceAt,
+                completedAt: completedAt,
+                transactionId: transactionId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReminderCompletionsTable, ReminderCompletionRow>(table),
+                  $$ReminderCompletionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({reminderId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (reminderId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.reminderId,
+                        referencedTable: $$ReminderCompletionsTableReferences._reminderIdTable(db),
+                        referencedColumn: $$ReminderCompletionsTableReferences._reminderIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReminderCompletionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $ReminderCompletionsTable,
+      ReminderCompletionRow,
+      $$ReminderCompletionsTableFilterComposer,
+      $$ReminderCompletionsTableOrderingComposer,
+      $$ReminderCompletionsTableAnnotationComposer,
+      $$ReminderCompletionsTableCreateCompanionBuilder,
+      $$ReminderCompletionsTableUpdateCompanionBuilder,
+      (ReminderCompletionRow, $$ReminderCompletionsTableReferences),
+      ReminderCompletionRow,
+      PrefetchHooks Function({bool reminderId})
+    >;
+typedef $$DebtsTableCreateCompanionBuilder = DebtsCompanion Function({
+  Value<String> id,
+  required String spaceId,
+  required String name,
+  required String kind,
+  required String direction,
+  Value<String?> counterparty,
+  required int principalMinor,
+  required String currency,
+  Value<String> rateEa,
+  Value<int?> termMonths,
+  Value<String> system,
+  required DateTime startDate,
+  Value<String?> accountId,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$DebtsTableUpdateCompanionBuilder = DebtsCompanion Function({
+  Value<String> id,
+  Value<String> spaceId,
+  Value<String> name,
+  Value<String> kind,
+  Value<String> direction,
+  Value<String?> counterparty,
+  Value<int> principalMinor,
+  Value<String> currency,
+  Value<String> rateEa,
+  Value<int?> termMonths,
+  Value<String> system,
+  Value<DateTime> startDate,
+  Value<String?> accountId,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$DebtsTableReferences extends BaseReferences<_$FinovaDatabase, $DebtsTable, DebtRow> {
+  $$DebtsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $FinancialSpacesTable _spaceIdTable(_$FinovaDatabase db) =>
+      db.financialSpaces.createAlias('debts__space_id__financial_spaces__id');
+
+  $$FinancialSpacesTableProcessedTableManager get spaceId {
+    final $_column = $_itemColumn<String>('space_id')!;
+
+    final manager = $$FinancialSpacesTableTableManager(
+      $_db,
+      $_db.financialSpaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $AccountsTable _accountIdTable(_$FinovaDatabase db) =>
+      db.accounts.createAlias('debts__account_id__accounts__id');
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<String>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager($_db, $_db.accounts).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$DebtPaymentsTable, List<DebtPaymentRow>> _debtPaymentsRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(db.debtPayments, aliasName: 'debts__id__debt_payments__debt_id');
+
+  $$DebtPaymentsTableProcessedTableManager get debtPaymentsRefs {
+    final manager = $$DebtPaymentsTableTableManager(
+      $_db,
+      $_db.debtPayments,
+    ).filter((f) => f.debtId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_debtPaymentsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$DebtsTableFilterComposer extends Composer<_$FinovaDatabase, $DebtsTable> {
+  $$DebtsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get direction =>
+      $composableBuilder(column: $table.direction, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get counterparty =>
+      $composableBuilder(column: $table.counterparty, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get rateEa =>
+      $composableBuilder(column: $table.rateEa, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get termMonths =>
+      $composableBuilder(column: $table.termMonths, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get system =>
+      $composableBuilder(column: $table.system, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$FinancialSpacesTableFilterComposer get spaceId {
+    final $$FinancialSpacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableFilterComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> debtPaymentsRefs(Expression<bool> Function($$DebtPaymentsTableFilterComposer f) f) {
+    final $$DebtPaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debtPayments,
+      getReferencedColumn: (t) => t.debtId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtPaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.debtPayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DebtsTableOrderingComposer extends Composer<_$FinovaDatabase, $DebtsTable> {
+  $$DebtsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get direction =>
+      $composableBuilder(column: $table.direction, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get counterparty =>
+      $composableBuilder(column: $table.counterparty, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get rateEa =>
+      $composableBuilder(column: $table.rateEa, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get termMonths =>
+      $composableBuilder(column: $table.termMonths, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get system =>
+      $composableBuilder(column: $table.system, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$FinancialSpacesTableOrderingComposer get spaceId {
+    final $$FinancialSpacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DebtsTableAnnotationComposer extends Composer<_$FinovaDatabase, $DebtsTable> {
+  $$DebtsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get direction => $composableBuilder(column: $table.direction, builder: (column) => column);
+
+  GeneratedColumn<String> get counterparty =>
+      $composableBuilder(column: $table.counterparty, builder: (column) => column);
+
+  GeneratedColumn<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => column);
+
+  GeneratedColumn<String> get currency => $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get rateEa => $composableBuilder(column: $table.rateEa, builder: (column) => column);
+
+  GeneratedColumn<int> get termMonths => $composableBuilder(column: $table.termMonths, builder: (column) => column);
+
+  GeneratedColumn<String> get system => $composableBuilder(column: $table.system, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate => $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$FinancialSpacesTableAnnotationComposer get spaceId {
+    final $$FinancialSpacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> debtPaymentsRefs<T extends Object>(Expression<T> Function($$DebtPaymentsTableAnnotationComposer a) f) {
+    final $$DebtPaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.debtPayments,
+      getReferencedColumn: (t) => t.debtId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtPaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.debtPayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$DebtsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $DebtsTable,
+          DebtRow,
+          $$DebtsTableFilterComposer,
+          $$DebtsTableOrderingComposer,
+          $$DebtsTableAnnotationComposer,
+          $$DebtsTableCreateCompanionBuilder,
+          $$DebtsTableUpdateCompanionBuilder,
+          (DebtRow, $$DebtsTableReferences),
+          DebtRow,
+          PrefetchHooks Function({bool spaceId, bool accountId, bool debtPaymentsRefs})
+        > {
+  $$DebtsTableTableManager(_$FinovaDatabase db, $DebtsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$DebtsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$DebtsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$DebtsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> spaceId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> direction = const Value.absent(),
+                Value<String?> counterparty = const Value.absent(),
+                Value<int> principalMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> rateEa = const Value.absent(),
+                Value<int?> termMonths = const Value.absent(),
+                Value<String> system = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DebtsCompanion(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                kind: kind,
+                direction: direction,
+                counterparty: counterparty,
+                principalMinor: principalMinor,
+                currency: currency,
+                rateEa: rateEa,
+                termMonths: termMonths,
+                system: system,
+                startDate: startDate,
+                accountId: accountId,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String spaceId,
+                required String name,
+                required String kind,
+                required String direction,
+                Value<String?> counterparty = const Value.absent(),
+                required int principalMinor,
+                required String currency,
+                Value<String> rateEa = const Value.absent(),
+                Value<int?> termMonths = const Value.absent(),
+                Value<String> system = const Value.absent(),
+                required DateTime startDate,
+                Value<String?> accountId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DebtsCompanion.insert(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                kind: kind,
+                direction: direction,
+                counterparty: counterparty,
+                principalMinor: principalMinor,
+                currency: currency,
+                rateEa: rateEa,
+                termMonths: termMonths,
+                system: system,
+                startDate: startDate,
+                accountId: accountId,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable<$DebtsTable, DebtRow>(table), $$DebtsTableReferences(db, table, e))).toList(),
+          prefetchHooksCallback: ({spaceId = false, accountId = false, debtPaymentsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (debtPaymentsRefs) db.debtPayments],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (spaceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.spaceId,
+                        referencedTable: $$DebtsTableReferences._spaceIdTable(db),
+                        referencedColumn: $$DebtsTableReferences._spaceIdTable(db).id,
+                      ) as T;
+                    }
+                    if (accountId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.accountId,
+                        referencedTable: $$DebtsTableReferences._accountIdTable(db),
+                        referencedColumn: $$DebtsTableReferences._accountIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (debtPaymentsRefs)
+                    await $_getPrefetchedDataByColumns<DebtRow, $DebtsTable, DebtPaymentRow, $DebtPaymentsTable>(
+                      currentTable: table,
+                      referencedTable: $$DebtsTableReferences._debtPaymentsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$DebtsTableReferences(db, table, p0).debtPaymentsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'debt_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DebtsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $DebtsTable,
+      DebtRow,
+      $$DebtsTableFilterComposer,
+      $$DebtsTableOrderingComposer,
+      $$DebtsTableAnnotationComposer,
+      $$DebtsTableCreateCompanionBuilder,
+      $$DebtsTableUpdateCompanionBuilder,
+      (DebtRow, $$DebtsTableReferences),
+      DebtRow,
+      PrefetchHooks Function({bool spaceId, bool accountId, bool debtPaymentsRefs})
+    >;
+typedef $$DebtPaymentsTableCreateCompanionBuilder = DebtPaymentsCompanion Function({
+  Value<String> id,
+  required String debtId,
+  required DateTime paidAt,
+  required int amountMinor,
+  required int principalMinor,
+  Value<int> interestMinor,
+  Value<bool> extra,
+  Value<String?> transactionId,
+  Value<int> rowid,
+});
+typedef $$DebtPaymentsTableUpdateCompanionBuilder = DebtPaymentsCompanion Function({
+  Value<String> id,
+  Value<String> debtId,
+  Value<DateTime> paidAt,
+  Value<int> amountMinor,
+  Value<int> principalMinor,
+  Value<int> interestMinor,
+  Value<bool> extra,
+  Value<String?> transactionId,
+  Value<int> rowid,
+});
+
+final class $$DebtPaymentsTableReferences extends BaseReferences<_$FinovaDatabase, $DebtPaymentsTable, DebtPaymentRow> {
+  $$DebtPaymentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DebtsTable _debtIdTable(_$FinovaDatabase db) => db.debts.createAlias('debt_payments__debt_id__debts__id');
+
+  $$DebtsTableProcessedTableManager get debtId {
+    final $_column = $_itemColumn<String>('debt_id')!;
+
+    final manager = $$DebtsTableTableManager($_db, $_db.debts).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_debtIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$DebtPaymentsTableFilterComposer extends Composer<_$FinovaDatabase, $DebtPaymentsTable> {
+  $$DebtPaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get interestMinor =>
+      $composableBuilder(column: $table.interestMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get extra => $composableBuilder(column: $table.extra, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => ColumnFilters(column));
+
+  $$DebtsTableFilterComposer get debtId {
+    final $$DebtsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.debtId,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableFilterComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DebtPaymentsTableOrderingComposer extends Composer<_$FinovaDatabase, $DebtPaymentsTable> {
+  $$DebtPaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get interestMinor =>
+      $composableBuilder(column: $table.interestMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get extra =>
+      $composableBuilder(column: $table.extra, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => ColumnOrderings(column));
+
+  $$DebtsTableOrderingComposer get debtId {
+    final $$DebtsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.debtId,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableOrderingComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DebtPaymentsTableAnnotationComposer extends Composer<_$FinovaDatabase, $DebtPaymentsTable> {
+  $$DebtPaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get paidAt => $composableBuilder(column: $table.paidAt, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(column: $table.amountMinor, builder: (column) => column);
+
+  GeneratedColumn<int> get principalMinor =>
+      $composableBuilder(column: $table.principalMinor, builder: (column) => column);
+
+  GeneratedColumn<int> get interestMinor =>
+      $composableBuilder(column: $table.interestMinor, builder: (column) => column);
+
+  GeneratedColumn<bool> get extra => $composableBuilder(column: $table.extra, builder: (column) => column);
+
+  GeneratedColumn<String> get transactionId =>
+      $composableBuilder(column: $table.transactionId, builder: (column) => column);
+
+  $$DebtsTableAnnotationComposer get debtId {
+    final $$DebtsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.debtId,
+      referencedTable: $db.debts,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$DebtsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.debts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DebtPaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $DebtPaymentsTable,
+          DebtPaymentRow,
+          $$DebtPaymentsTableFilterComposer,
+          $$DebtPaymentsTableOrderingComposer,
+          $$DebtPaymentsTableAnnotationComposer,
+          $$DebtPaymentsTableCreateCompanionBuilder,
+          $$DebtPaymentsTableUpdateCompanionBuilder,
+          (DebtPaymentRow, $$DebtPaymentsTableReferences),
+          DebtPaymentRow,
+          PrefetchHooks Function({bool debtId})
+        > {
+  $$DebtPaymentsTableTableManager(_$FinovaDatabase db, $DebtPaymentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$DebtPaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$DebtPaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$DebtPaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> debtId = const Value.absent(),
+                Value<DateTime> paidAt = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<int> principalMinor = const Value.absent(),
+                Value<int> interestMinor = const Value.absent(),
+                Value<bool> extra = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DebtPaymentsCompanion(
+                id: id,
+                debtId: debtId,
+                paidAt: paidAt,
+                amountMinor: amountMinor,
+                principalMinor: principalMinor,
+                interestMinor: interestMinor,
+                extra: extra,
+                transactionId: transactionId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String debtId,
+                required DateTime paidAt,
+                required int amountMinor,
+                required int principalMinor,
+                Value<int> interestMinor = const Value.absent(),
+                Value<bool> extra = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DebtPaymentsCompanion.insert(
+                id: id,
+                debtId: debtId,
+                paidAt: paidAt,
+                amountMinor: amountMinor,
+                principalMinor: principalMinor,
+                interestMinor: interestMinor,
+                extra: extra,
+                transactionId: transactionId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DebtPaymentsTable, DebtPaymentRow>(table),
+                  $$DebtPaymentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({debtId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (debtId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.debtId,
+                        referencedTable: $$DebtPaymentsTableReferences._debtIdTable(db),
+                        referencedColumn: $$DebtPaymentsTableReferences._debtIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DebtPaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $DebtPaymentsTable,
+      DebtPaymentRow,
+      $$DebtPaymentsTableFilterComposer,
+      $$DebtPaymentsTableOrderingComposer,
+      $$DebtPaymentsTableAnnotationComposer,
+      $$DebtPaymentsTableCreateCompanionBuilder,
+      $$DebtPaymentsTableUpdateCompanionBuilder,
+      (DebtPaymentRow, $$DebtPaymentsTableReferences),
+      DebtPaymentRow,
+      PrefetchHooks Function({bool debtId})
+    >;
+typedef $$SavingsGoalsTableCreateCompanionBuilder = SavingsGoalsCompanion Function({
+  Value<String> id,
+  required String spaceId,
+  required String name,
+  Value<String> icon,
+  required int targetMinor,
+  required String currency,
+  Value<DateTime?> targetDate,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$SavingsGoalsTableUpdateCompanionBuilder = SavingsGoalsCompanion Function({
+  Value<String> id,
+  Value<String> spaceId,
+  Value<String> name,
+  Value<String> icon,
+  Value<int> targetMinor,
+  Value<String> currency,
+  Value<DateTime?> targetDate,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$SavingsGoalsTableReferences extends BaseReferences<_$FinovaDatabase, $SavingsGoalsTable, GoalRow> {
+  $$SavingsGoalsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $FinancialSpacesTable _spaceIdTable(_$FinovaDatabase db) =>
+      db.financialSpaces.createAlias('savings_goals__space_id__financial_spaces__id');
+
+  $$FinancialSpacesTableProcessedTableManager get spaceId {
+    final $_column = $_itemColumn<String>('space_id')!;
+
+    final manager = $$FinancialSpacesTableTableManager(
+      $_db,
+      $_db.financialSpaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$GoalContributionsTable, List<GoalContributionRow>> _goalContributionsRefsTable(
+    _$FinovaDatabase db,
+  ) => MultiTypedResultKey.fromTable(db.goalContributions, aliasName: 'savings_goals__id__goal_contributions__goal_id');
+
+  $$GoalContributionsTableProcessedTableManager get goalContributionsRefs {
+    final manager = $$GoalContributionsTableTableManager(
+      $_db,
+      $_db.goalContributions,
+    ).filter((f) => f.goalId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_goalContributionsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$SavingsGoalsTableFilterComposer extends Composer<_$FinovaDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get icon => $composableBuilder(column: $table.icon, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get targetMinor =>
+      $composableBuilder(column: $table.targetMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get targetDate =>
+      $composableBuilder(column: $table.targetDate, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$FinancialSpacesTableFilterComposer get spaceId {
+    final $$FinancialSpacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableFilterComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> goalContributionsRefs(Expression<bool> Function($$GoalContributionsTableFilterComposer f) f) {
+    final $$GoalContributionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.goalContributions,
+      getReferencedColumn: (t) => t.goalId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GoalContributionsTableFilterComposer(
+            $db: $db,
+            $table: $db.goalContributions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SavingsGoalsTableOrderingComposer extends Composer<_$FinovaDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get targetMinor =>
+      $composableBuilder(column: $table.targetMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get targetDate =>
+      $composableBuilder(column: $table.targetDate, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$FinancialSpacesTableOrderingComposer get spaceId {
+    final $$FinancialSpacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SavingsGoalsTableAnnotationComposer extends Composer<_$FinovaDatabase, $SavingsGoalsTable> {
+  $$SavingsGoalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get icon => $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<int> get targetMinor => $composableBuilder(column: $table.targetMinor, builder: (column) => column);
+
+  GeneratedColumn<String> get currency => $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get targetDate =>
+      $composableBuilder(column: $table.targetDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$FinancialSpacesTableAnnotationComposer get spaceId {
+    final $$FinancialSpacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> goalContributionsRefs<T extends Object>(
+    Expression<T> Function($$GoalContributionsTableAnnotationComposer a) f,
+  ) {
+    final $$GoalContributionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.goalContributions,
+      getReferencedColumn: (t) => t.goalId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$GoalContributionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.goalContributions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SavingsGoalsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $SavingsGoalsTable,
+          GoalRow,
+          $$SavingsGoalsTableFilterComposer,
+          $$SavingsGoalsTableOrderingComposer,
+          $$SavingsGoalsTableAnnotationComposer,
+          $$SavingsGoalsTableCreateCompanionBuilder,
+          $$SavingsGoalsTableUpdateCompanionBuilder,
+          (GoalRow, $$SavingsGoalsTableReferences),
+          GoalRow,
+          PrefetchHooks Function({bool spaceId, bool goalContributionsRefs})
+        > {
+  $$SavingsGoalsTableTableManager(_$FinovaDatabase db, $SavingsGoalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$SavingsGoalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SavingsGoalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SavingsGoalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> spaceId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> icon = const Value.absent(),
+                Value<int> targetMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<DateTime?> targetDate = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SavingsGoalsCompanion(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                icon: icon,
+                targetMinor: targetMinor,
+                currency: currency,
+                targetDate: targetDate,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String spaceId,
+                required String name,
+                Value<String> icon = const Value.absent(),
+                required int targetMinor,
+                required String currency,
+                Value<DateTime?> targetDate = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SavingsGoalsCompanion.insert(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                icon: icon,
+                targetMinor: targetMinor,
+                currency: currency,
+                targetDate: targetDate,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (e.readTable<$SavingsGoalsTable, GoalRow>(table), $$SavingsGoalsTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback: ({spaceId = false, goalContributionsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (goalContributionsRefs) db.goalContributions],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (spaceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.spaceId,
+                        referencedTable: $$SavingsGoalsTableReferences._spaceIdTable(db),
+                        referencedColumn: $$SavingsGoalsTableReferences._spaceIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (goalContributionsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      GoalRow,
+                      $SavingsGoalsTable,
+                      GoalContributionRow,
+                      $GoalContributionsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$SavingsGoalsTableReferences._goalContributionsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$SavingsGoalsTableReferences(db, table, p0).goalContributionsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'goal_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SavingsGoalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $SavingsGoalsTable,
+      GoalRow,
+      $$SavingsGoalsTableFilterComposer,
+      $$SavingsGoalsTableOrderingComposer,
+      $$SavingsGoalsTableAnnotationComposer,
+      $$SavingsGoalsTableCreateCompanionBuilder,
+      $$SavingsGoalsTableUpdateCompanionBuilder,
+      (GoalRow, $$SavingsGoalsTableReferences),
+      GoalRow,
+      PrefetchHooks Function({bool spaceId, bool goalContributionsRefs})
+    >;
+typedef $$GoalContributionsTableCreateCompanionBuilder = GoalContributionsCompanion Function({
+  Value<String> id,
+  required String goalId,
+  required int amountMinor,
+  required DateTime contributedAt,
+  Value<String> note,
+  Value<int> rowid,
+});
+typedef $$GoalContributionsTableUpdateCompanionBuilder = GoalContributionsCompanion Function({
+  Value<String> id,
+  Value<String> goalId,
+  Value<int> amountMinor,
+  Value<DateTime> contributedAt,
+  Value<String> note,
+  Value<int> rowid,
+});
+
+final class $$GoalContributionsTableReferences
+    extends BaseReferences<_$FinovaDatabase, $GoalContributionsTable, GoalContributionRow> {
+  $$GoalContributionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $SavingsGoalsTable _goalIdTable(_$FinovaDatabase db) =>
+      db.savingsGoals.createAlias('goal_contributions__goal_id__savings_goals__id');
+
+  $$SavingsGoalsTableProcessedTableManager get goalId {
+    final $_column = $_itemColumn<String>('goal_id')!;
+
+    final manager = $$SavingsGoalsTableTableManager($_db, $_db.savingsGoals).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_goalIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$GoalContributionsTableFilterComposer extends Composer<_$FinovaDatabase, $GoalContributionsTable> {
+  $$GoalContributionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get contributedAt =>
+      $composableBuilder(column: $table.contributedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get note => $composableBuilder(column: $table.note, builder: (column) => ColumnFilters(column));
+
+  $$SavingsGoalsTableFilterComposer get goalId {
+    final $$SavingsGoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.savingsGoals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SavingsGoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.savingsGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GoalContributionsTableOrderingComposer extends Composer<_$FinovaDatabase, $GoalContributionsTable> {
+  $$GoalContributionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get contributedAt =>
+      $composableBuilder(column: $table.contributedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => ColumnOrderings(column));
+
+  $$SavingsGoalsTableOrderingComposer get goalId {
+    final $$SavingsGoalsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.savingsGoals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SavingsGoalsTableOrderingComposer(
+            $db: $db,
+            $table: $db.savingsGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GoalContributionsTableAnnotationComposer extends Composer<_$FinovaDatabase, $GoalContributionsTable> {
+  $$GoalContributionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(column: $table.amountMinor, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get contributedAt =>
+      $composableBuilder(column: $table.contributedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get note => $composableBuilder(column: $table.note, builder: (column) => column);
+
+  $$SavingsGoalsTableAnnotationComposer get goalId {
+    final $$SavingsGoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.savingsGoals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$SavingsGoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.savingsGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GoalContributionsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $GoalContributionsTable,
+          GoalContributionRow,
+          $$GoalContributionsTableFilterComposer,
+          $$GoalContributionsTableOrderingComposer,
+          $$GoalContributionsTableAnnotationComposer,
+          $$GoalContributionsTableCreateCompanionBuilder,
+          $$GoalContributionsTableUpdateCompanionBuilder,
+          (GoalContributionRow, $$GoalContributionsTableReferences),
+          GoalContributionRow,
+          PrefetchHooks Function({bool goalId})
+        > {
+  $$GoalContributionsTableTableManager(_$FinovaDatabase db, $GoalContributionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$GoalContributionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$GoalContributionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$GoalContributionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> goalId = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<DateTime> contributedAt = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GoalContributionsCompanion(
+                id: id,
+                goalId: goalId,
+                amountMinor: amountMinor,
+                contributedAt: contributedAt,
+                note: note,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String goalId,
+                required int amountMinor,
+                required DateTime contributedAt,
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GoalContributionsCompanion.insert(
+                id: id,
+                goalId: goalId,
+                amountMinor: amountMinor,
+                contributedAt: contributedAt,
+                note: note,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GoalContributionsTable, GoalContributionRow>(table),
+                  $$GoalContributionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({goalId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (goalId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.goalId,
+                        referencedTable: $$GoalContributionsTableReferences._goalIdTable(db),
+                        referencedColumn: $$GoalContributionsTableReferences._goalIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GoalContributionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $GoalContributionsTable,
+      GoalContributionRow,
+      $$GoalContributionsTableFilterComposer,
+      $$GoalContributionsTableOrderingComposer,
+      $$GoalContributionsTableAnnotationComposer,
+      $$GoalContributionsTableCreateCompanionBuilder,
+      $$GoalContributionsTableUpdateCompanionBuilder,
+      (GoalContributionRow, $$GoalContributionsTableReferences),
+      GoalContributionRow,
+      PrefetchHooks Function({bool goalId})
+    >;
+typedef $$NotificationLogsTableCreateCompanionBuilder = NotificationLogsCompanion Function({
+  required String key,
+  Value<DateTime> sentAt,
+  Value<int> rowid,
+});
+typedef $$NotificationLogsTableUpdateCompanionBuilder = NotificationLogsCompanion Function({
+  Value<String> key,
+  Value<DateTime> sentAt,
+  Value<int> rowid,
+});
+
+class $$NotificationLogsTableFilterComposer extends Composer<_$FinovaDatabase, $NotificationLogsTable> {
+  $$NotificationLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get sentAt =>
+      $composableBuilder(column: $table.sentAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$NotificationLogsTableOrderingComposer extends Composer<_$FinovaDatabase, $NotificationLogsTable> {
+  $$NotificationLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get sentAt =>
+      $composableBuilder(column: $table.sentAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$NotificationLogsTableAnnotationComposer extends Composer<_$FinovaDatabase, $NotificationLogsTable> {
+  $$NotificationLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sentAt => $composableBuilder(column: $table.sentAt, builder: (column) => column);
+}
+
+class $$NotificationLogsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $NotificationLogsTable,
+          NotificationLogRow,
+          $$NotificationLogsTableFilterComposer,
+          $$NotificationLogsTableOrderingComposer,
+          $$NotificationLogsTableAnnotationComposer,
+          $$NotificationLogsTableCreateCompanionBuilder,
+          $$NotificationLogsTableUpdateCompanionBuilder,
+          (NotificationLogRow, BaseReferences<_$FinovaDatabase, $NotificationLogsTable, NotificationLogRow>),
+          NotificationLogRow,
+          PrefetchHooks Function()
+        > {
+  $$NotificationLogsTableTableManager(_$FinovaDatabase db, $NotificationLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$NotificationLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$NotificationLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$NotificationLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<DateTime> sentAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => NotificationLogsCompanion(key: key, sentAt: sentAt, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            Value<DateTime> sentAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => NotificationLogsCompanion.insert(key: key, sentAt: sentAt, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NotificationLogsTable, NotificationLogRow>(table),
+                  BaseReferences<_$FinovaDatabase, $NotificationLogsTable, NotificationLogRow>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NotificationLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $NotificationLogsTable,
+      NotificationLogRow,
+      $$NotificationLogsTableFilterComposer,
+      $$NotificationLogsTableOrderingComposer,
+      $$NotificationLogsTableAnnotationComposer,
+      $$NotificationLogsTableCreateCompanionBuilder,
+      $$NotificationLogsTableUpdateCompanionBuilder,
+      (NotificationLogRow, BaseReferences<_$FinovaDatabase, $NotificationLogsTable, NotificationLogRow>),
+      NotificationLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $FinovaDatabaseManager {
   final _$FinovaDatabase _db;
@@ -6685,4 +12893,14 @@ class $FinovaDatabaseManager {
   $$TransactionTagsTableTableManager get transactionTags =>
       $$TransactionTagsTableTableManager(_db, _db.transactionTags);
   $$BudgetsTableTableManager get budgets => $$BudgetsTableTableManager(_db, _db.budgets);
+  $$RemindersTableTableManager get reminders => $$RemindersTableTableManager(_db, _db.reminders);
+  $$ReminderCompletionsTableTableManager get reminderCompletions =>
+      $$ReminderCompletionsTableTableManager(_db, _db.reminderCompletions);
+  $$DebtsTableTableManager get debts => $$DebtsTableTableManager(_db, _db.debts);
+  $$DebtPaymentsTableTableManager get debtPayments => $$DebtPaymentsTableTableManager(_db, _db.debtPayments);
+  $$SavingsGoalsTableTableManager get savingsGoals => $$SavingsGoalsTableTableManager(_db, _db.savingsGoals);
+  $$GoalContributionsTableTableManager get goalContributions =>
+      $$GoalContributionsTableTableManager(_db, _db.goalContributions);
+  $$NotificationLogsTableTableManager get notificationLogs =>
+      $$NotificationLogsTableTableManager(_db, _db.notificationLogs);
 }

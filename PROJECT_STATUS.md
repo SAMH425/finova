@@ -17,12 +17,15 @@ El repositorio es público para que la app pueda descargar sus actualizaciones; 
 - **Actualizaciones dentro de la app**: busca al abrir (configurable) y desde Ajustes; Android abre el instalador; Windows descarga, se cierra, reemplaza archivos y se reabre.
 - Migración de base de datos v1 → v2 verificada con el verificador oficial de Drift (los datos de la 0.2 se conservan).
 - Android, Windows y iPhone (IPA sin firmar) compilados por CI y publicados en Releases.
-- Pruebas: 58 (`flutter test`), `flutter analyze` limpio.
+- **Fase 4**: calendario mensual, recordatorios (pagos, cuotas, tarjetas, suscripciones, cobros, eventos, tareas) con repetición diaria/semanal/mensual/anual (el día 31 se ajusta sin derivar), avisos el mismo día / 1 / 3 / 7 días antes, notificaciones locales que funcionan con la app cerrada y sin duplicados; al completar un pago se puede registrar el gasto.
+- **Fase 5**: deudas y créditos (debo / me deben) con tasa E.A. o N.M.V., sistema francés o alemán, plan de pagos, pagos que separan interés y capital, abonos extraordinarios; **simulador** con comparación (reducir plazo o cuota); **metas de ahorro** con aportes, retiros, ritmo y ahorro mensual necesario; **suscripciones** con total mensual y anual; alertas de presupuesto como notificación.
+- **Análisis**: ingresos vs gastos (6 meses), evolución del patrimonio (12 meses), gastos por categoría, tasa de ahorro y variación mensual.
+- Migraciones v1→v3 y v2→v3 verificadas.
+- Pruebas: 88 (`flutter test`), `flutter analyze` limpio.
 
 ## Incompleto
 - iPhone: IPA sin firmar (AltStore/Sideloadly, se renueva cada 7 días con Apple ID gratis); no se actualiza solo (Apple no lo permite fuera de la App Store).
 - Conversión de monedas, adjuntos, importación CSV.
-- Notificaciones del sistema para presupuestos y recordatorios (Fase 4).
 - Celular y PC no se sincronizan solos (usar exportar/restaurar).
 
 ## Errores conocidos
@@ -35,4 +38,4 @@ El repositorio es público para que la app pueda descargar sus actualizaciones; 
 - Permiso de Internet en Android solo para actualizaciones (api.github.com / github.com).
 
 ## Próxima tarea
-Fase 4: recordatorios y calendario con notificaciones (pagos de tarjeta, servicios, suscripciones) y alertas de presupuesto como notificación.
+Lote 5: Fase 8 (inversiones, patrimonio con activos, reportes y exportación PDF/CSV/Excel) + Fase 6 sin servidor (escáner de facturas con OCR en el dispositivo, importación CSV) + Fase 7 (widgets de Android).

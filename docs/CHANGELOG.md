@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.x] — 2026-11-30 — Fases 4 y 5 + Análisis
+
+### Añadido
+- Calendario, recordatorios con repetición y notificaciones locales sin duplicados.
+- Deudas con tasa E.A./N.M.V., sistemas francés y alemán, abonos extraordinarios y simulador comparativo.
+- Metas de ahorro con proyección; suscripciones con total mensual.
+- Pestaña Análisis con gráficos (fl_chart).
+- Alertas de presupuesto como notificación del sistema.
+- Base de datos v3 (recordatorios, deudas, metas, registro de notificaciones) con migración verificada.
+
 ## [0.3.x] — 2026-11-30 — Actualizaciones automáticas, presupuestos, copias y bloqueo
 
 ### Añadido

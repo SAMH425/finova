@@ -283,3 +283,14 @@ extension _LastWhereOrNull<T> on List<T> {
     return null;
   }
 }
+
+/// Un mes en las series de Análisis.
+class MonthPoint {
+  const MonthPoint({required this.month, required this.income, required this.expenses, required this.netWorth});
+  final DateTime month;
+  final Money income;
+  final Money expenses;
+
+  /// Patrimonio al cierre del mes (cuentas en la moneda principal).
+  final Money netWorth;
+}

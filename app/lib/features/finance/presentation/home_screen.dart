@@ -10,6 +10,7 @@ import '../../../core/money/money.dart';
 import '../../../design_system/design_system.dart';
 import '../domain/finance_models.dart';
 import 'finance_widgets.dart';
+import '../../planning/presentation/calendar_screen.dart';
 import 'budgets_screen.dart';
 import 'transaction_sheet.dart';
 
@@ -31,6 +32,11 @@ class HomeScreen extends ConsumerWidget {
     final recent = ref.watch(recentTransactionsProvider).value ?? const [];
     final budgets = ref.watch(budgetsProvider).value ?? const [];
     final alerts = budgets.where((b) => (b.reachedThreshold ?? 0) >= 90).toList();
+    final today = DateTime(now.year, now.month, now.day);
+    final upcoming = (ref.watch(pendingRemindersProvider).value ?? const [])
+        .where((r) => r.dueAt.isBefore(today.add(const Duration(days: 8))))
+        .take(5)
+        .toList();
     final p = context.palette;
     final month = toBeginningOfSentenceCase(DateFormat('MMMM', 'es_CO').format(now));
 
@@ -112,6 +118,24 @@ class HomeScreen extends ConsumerWidget {
                 ],
               ),
               for (final b in alerts) ...[const SizedBox(height: FinovaSpacing.sm), _BudgetAlert(budget: b)],
+              const SizedBox(height: FinovaSpacing.md),
+              const _ToolsRow(),
+              _SectionTitle(
+                'Próximos compromisos',
+                action: TextButton(onPressed: () => context.push(Routes.calendar), child: const Text('Calendario')),
+              ),
+              if (upcoming.isEmpty)
+                Text('Nada en los próximos 7 días.', style: context.text.bodySmall)
+              else
+                FinovaCard(
+                  padding: const EdgeInsets.symmetric(horizontal: FinovaSpacing.md),
+                  child: Column(
+                    children: [
+                      for (final r in upcoming)
+                        ReminderTile(reminder: r, at: r.dueAt, overdue: r.dueAt.isBefore(today)),
+                    ],
+                  ),
+                ),
               _SectionTitle(
                 'Presupuestos',
                 action: TextButton(
@@ -272,6 +296,58 @@ class _BudgetAlert extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Accesos a los módulos secundarios (spec §20).
+class _ToolsRow extends StatelessWidget {
+  const _ToolsRow();
+
+  static const _tools = [
+    (Icons.calendar_month_outlined, 'Calendario', Routes.calendar),
+    (Icons.donut_large_rounded, 'Presupuestos', Routes.budgets),
+    (Icons.account_balance_outlined, 'Deudas', Routes.debts),
+    (Icons.flag_outlined, 'Metas', Routes.goals),
+    (Icons.autorenew_rounded, 'Suscripciones', Routes.subscriptions),
+    (Icons.calculate_outlined, 'Simulador', Routes.simulator),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return SizedBox(
+      height: 84,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: _tools.length,
+        separatorBuilder: (_, _) => const SizedBox(width: FinovaSpacing.sm),
+        itemBuilder: (context, i) {
+          final (icon, label, route) = _tools[i];
+          return SizedBox(
+            width: 84,
+            child: Material(
+              color: p.card,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(FinovaRadius.lg),
+                side: BorderSide(color: p.border),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(FinovaRadius.lg),
+                onTap: () => context.push(route),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: p.accent),
+                    const SizedBox(height: FinovaSpacing.xxs),
+                    Text(label, style: context.text.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -211,6 +211,43 @@ void main() {
     expect(find.text('Buenos días, Ana'), findsOneWidget);
   });
 
+  testWidgets('crear un recordatorio desde el calendario lo muestra en Inicio', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await createAccount(tester, 'Banco', '100.000');
+    await tester.tap(find.text('Inicio').last);
+    await settle(tester);
+    await tester.tap(find.text('Calendario').first);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('reminder.add')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('reminder.title')), 'Pagar internet');
+    await tester.enterText(find.byKey(const Key('reminder.amount')), '90.000');
+    await tester.tap(find.byKey(const Key('reminder.save')));
+    await settle(tester);
+    expect(find.text('Pagar internet'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.text('Pagar internet'), findsOneWidget, reason: 'aparece en próximos compromisos');
+  });
+
+  testWidgets('el simulador calcula y compara con abono', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await createAccount(tester, 'Banco', '1');
+    await tester.tap(find.text('Inicio').last);
+    await settle(tester);
+    final tools = find.byWidgetPredicate((w) => w is ListView && w.scrollDirection == Axis.horizontal);
+    await tester.dragUntilVisible(find.text('Simulador'), tools, const Offset(-200, 0));
+    await tester.tap(find.text('Simulador'));
+    await settle(tester);
+    expect(find.textContaining('Cuota'), findsWidgets);
+    expect(find.textContaining('E.A.'), findsWidgets);
+    await tester.enterText(find.byType(TextField).at(3), '5.000.000');
+    await settle(tester);
+    expect(find.textContaining('Ahorras'), findsOneWidget);
+  });
+
   test('redirección', () {
     expect(resolveRedirect(onboarded: null, location: Routes.home), Routes.splash);
     expect(resolveRedirect(onboarded: false, location: Routes.home), Routes.onboarding);

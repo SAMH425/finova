@@ -568,6 +568,69 @@ class LocalFinanceRepository implements FinanceRepository {
     });
   }
 
+  @override
+  Stream<List<MonthPoint>> watchMonthlySeries(DateTime until, String baseCurrency, {int months = 12}) {
+    const ym = "strftime('%Y-%m', t.occurred_at, 'unixepoch', 'localtime')";
+    const live = "t.deleted_at IS NULL AND t.status = 'cleared' AND t.space_id = ?";
+    final flows = _db
+        .customSelect(
+          'SELECT ym, SUM(inc) AS income, SUM(exp) AS expenses, SUM(delta) AS delta FROM ('
+          'SELECT $ym AS ym, '
+          "CASE WHEN t.type = 'income' THEN t.amount_minor ELSE 0 END AS inc, "
+          "CASE WHEN t.type IN ('expense', 'debt_payment') THEN t.amount_minor "
+          "WHEN t.type = 'refund' THEN -t.amount_minor ELSE 0 END AS exp, "
+          "CASE WHEN t.type IN ('income', 'refund', 'adjustment') THEN t.amount_minor ELSE -t.amount_minor END AS delta "
+          'FROM transactions t JOIN accounts a ON a.id = t.account_id '
+          "WHERE a.currency = ? AND a.status = 'active' AND $live "
+          'UNION ALL '
+          'SELECT $ym AS ym, 0, 0, COALESCE(t.destination_amount_minor, t.amount_minor) '
+          'FROM transactions t JOIN accounts a ON a.id = t.destination_account_id '
+          "WHERE a.currency = ? AND a.status = 'active' AND $live"
+          ') GROUP BY ym ORDER BY ym',
+          variables: [
+            Variable.withString(baseCurrency),
+            Variable.withString(spaceId),
+            Variable.withString(baseCurrency),
+            Variable.withString(spaceId),
+          ],
+          readsFrom: {_db.transactions, _db.accounts},
+        )
+        .watch();
+    final opening = _db
+        .customSelect(
+          "SELECT COALESCE(SUM(opening_balance_minor), 0) AS o FROM accounts WHERE space_id = ? AND currency = ? AND status = 'active'",
+          variables: [Variable.withString(spaceId), Variable.withString(baseCurrency)],
+          readsFrom: {_db.accounts},
+        )
+        .watchSingle();
+
+    return _combine3(flows, opening, Stream.value(null), (rows, o, _) {
+      final byMonth = {for (final r in rows) r.read<String>('ym'): r};
+      final first = DateTime(until.year, until.month - months + 1);
+      String key(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}';
+      // Patrimonio acumulado: saldo inicial + todo lo anterior a la ventana.
+      var running = o.read<int>('o');
+      for (final r in rows) {
+        if (r.read<String>('ym').compareTo(key(first)) < 0) running += r.read<int>('delta');
+      }
+      final out = <MonthPoint>[];
+      for (var i = 0; i < months; i++) {
+        final m = DateTime(first.year, first.month + i);
+        final r = byMonth[key(m)];
+        running += r?.read<int>('delta') ?? 0;
+        out.add(
+          MonthPoint(
+            month: m,
+            income: Money.fromMinor(r?.read<int>('income') ?? 0, baseCurrency),
+            expenses: Money.fromMinor(r?.read<int>('expenses') ?? 0, baseCurrency),
+            netWorth: Money.fromMinor(running, baseCurrency),
+          ),
+        );
+      }
+      return out;
+    });
+  }
+
   // ─────────────────────────── Utilidades ────────────────────────
 
   Future<Result<T>> _guard<T>(Future<T> Function() action) async {
