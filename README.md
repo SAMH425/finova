@@ -9,7 +9,7 @@ docs/       Especificación, arquitectura, BD, seguridad, design system
 ```
 
 ## Instalar
-Descarga `app-release.apk` de la última ejecución de **Actions → CI → Artifacts** (o del enlace que te comparta Claude) e instálalo en Android.
+Descarga `finova.apk` desde https://github.com/SAMH425/finova/releases/latest e instálalo en Android. Cada cambio en `main` publica una versión nueva.
 
 ## Desarrollar
 ```bash
