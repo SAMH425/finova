@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/notifications/notification_service.dart';
 import '../core/update/update_service.dart';
+import '../core/money/money.dart';
 import '../data/local/local_planning_repository.dart';
+import '../data/local/local_wealth_repository.dart';
+import '../features/wealth/domain/wealth_models.dart';
 import '../features/planning/domain/planning_models.dart';
 import '../data/local/backup_service.dart';
 import '../data/local/database.dart';
@@ -96,3 +99,63 @@ final goalsProvider = StreamProvider<List<Goal>>(
 );
 
 final notificationServiceProvider = Provider<NotificationService>((ref) => NotificationService());
+
+// ─────────────────────── Patrimonio (Fase 8) ───────────────────────
+
+final wealthRepositoryProvider = Provider<LocalWealthRepository>(
+  (ref) => LocalWealthRepository(ref.watch(databaseProvider)),
+);
+
+final assetsProvider = StreamProvider<List<Asset>>((ref) => ref.watch(wealthRepositoryProvider).watchAssets());
+
+/// Patrimonio neto completo: cuentas + inversiones + cuentas por cobrar − créditos.
+final wealthProvider = Provider<AsyncValue<WealthSummary>>((ref) {
+  final base = ref.watch(baseCurrencyProvider);
+  final accounts = ref.watch(accountsProvider);
+  final assets = ref.watch(assetsProvider);
+  final debts = ref.watch(debtsProvider);
+  if (accounts.isLoading || assets.isLoading || debts.isLoading) return const AsyncLoading();
+  final err = accounts.error ?? assets.error ?? debts.error;
+  if (err != null) return AsyncError(err, StackTrace.current);
+  var acc = Money.zero(base), inv = Money.zero(base), recv = Money.zero(base), liab = Money.zero(base);
+  final excluded = <String>{};
+  var estimates = false;
+  for (final a in accounts.value!) {
+    if (a.currency == base) {
+      acc += a.balance;
+    } else {
+      excluded.add(a.currency);
+    }
+  }
+  for (final a in assets.value!) {
+    if (a.currentValue.currency != base) {
+      excluded.add(a.currentValue.currency);
+      continue;
+    }
+    inv += a.currentValue;
+    estimates = estimates || a.estimated;
+  }
+  for (final d in debts.value!) {
+    // Las tarjetas ya restan en su cuenta: registrarlas también como deuda las contaría dos veces.
+    if (d.kind == DebtKind.creditCard) continue;
+    if (d.outstanding.currency != base) {
+      excluded.add(d.outstanding.currency);
+      continue;
+    }
+    if (d.kind.owedToMe) {
+      recv += d.outstanding;
+    } else {
+      liab += d.outstanding;
+    }
+  }
+  return AsyncData(
+    WealthSummary(
+      accounts: acc,
+      investments: inv,
+      receivables: recv,
+      liabilities: liab,
+      hasEstimates: estimates,
+      excludedCurrencies: excluded,
+    ),
+  );
+});

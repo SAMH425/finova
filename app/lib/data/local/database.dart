@@ -102,6 +102,8 @@ class Transactions extends Table {
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
   TextColumn get status => text().withDefault(const Constant('cleared'))();
   DateTimeColumn get deletedAt => dateTime().nullable()();
+  // v4: huella de importación CSV (evita importar dos veces el mismo movimiento).
+  TextColumn get importHash => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -299,6 +301,43 @@ class NotificationLogs extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// Activo de inversión (acciones, ETF, fondos, cripto, CDT...). Registro manual (spec §15).
+@DataClassName('AssetRow')
+class InvestmentAssets extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get type => text()();
+  TextColumn get symbol => text().nullable()();
+  TextColumn get quantity => text().withDefault(const Constant('0'))(); // decimal exacto en texto
+  IntColumn get investedMinor => integer()();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  TextColumn get status => text().withDefault(const Constant('active'))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (invested_minor >= 0)'];
+}
+
+/// Valor del activo en una fecha. `estimated` distingue valoraciones estimadas de valores reales.
+@DataClassName('ValuationRow')
+class AssetValuations extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get assetId => text().references(InvestmentAssets, #id, onDelete: KeyAction.cascade)();
+  IntColumn get valueMinor => integer()();
+  DateTimeColumn get valuedAt => dateTime()();
+  BoolColumn get estimated => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (value_minor >= 0)'];
+}
+
 /// Categorías del sistema (spec §6). Datos de configuración, no datos ficticios.
 const systemCategories = <(String key, String kind, String name, String icon)>[
   ('income.salary', 'income', 'Salario', 'briefcase'),
@@ -336,13 +375,15 @@ const systemCategories = <(String key, String kind, String name, String icon)>[
     SavingsGoals,
     GoalContributions,
     NotificationLogs,
+    InvestmentAssets,
+    AssetValuations,
   ],
 )
 class FinovaDatabase extends _$FinovaDatabase {
   FinovaDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'finova'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -355,6 +396,7 @@ class FinovaDatabase extends _$FinovaDatabase {
       await m.database.customStatement('CREATE INDEX idx_tx_dest ON transactions(destination_account_id)');
       await _createV2Indexes(m);
       await _createV3Indexes(m);
+      await _createV4Indexes(m);
       await into(localProfile).insert(const LocalProfileCompanion());
       await into(
         financialSpaces,
@@ -393,6 +435,12 @@ class FinovaDatabase extends _$FinovaDatabase {
         }
         await _createV3Indexes(m);
       }
+      if (from < 4) {
+        await m.createTable(investmentAssets);
+        await m.createTable(assetValuations);
+        await m.addColumn(transactions, transactions.importHash);
+        await _createV4Indexes(m);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -412,6 +460,13 @@ class FinovaDatabase extends _$FinovaDatabase {
     );
     await m.database.customStatement('CREATE INDEX idx_debt_payments ON debt_payments(debt_id)');
     await m.database.customStatement('CREATE INDEX idx_goal_contrib ON goal_contributions(goal_id)');
+  }
+
+  Future<void> _createV4Indexes(Migrator m) async {
+    await m.database.customStatement('CREATE INDEX idx_valuations ON asset_valuations(asset_id, valued_at DESC)');
+    await m.database.customStatement(
+      'CREATE UNIQUE INDEX uq_tx_import_hash ON transactions(space_id, import_hash) WHERE import_hash IS NOT NULL',
+    );
   }
 
   /// Id fijo del espacio personal local; facilita la futura sincronización (se remapea al subir).

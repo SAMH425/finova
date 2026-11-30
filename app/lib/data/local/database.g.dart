@@ -2034,6 +2034,15 @@ class $TransactionsTable extends Transactions with TableInfo<$TransactionsTable,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _importHashMeta = const VerificationMeta('importHash');
+  @override
+  late final GeneratedColumn<String> importHash = GeneratedColumn<String>(
+    'import_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2051,6 +2060,7 @@ class $TransactionsTable extends Transactions with TableInfo<$TransactionsTable,
     updatedAt,
     status,
     deletedAt,
+    importHash,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2124,6 +2134,9 @@ class $TransactionsTable extends Transactions with TableInfo<$TransactionsTable,
     if (data.containsKey('deleted_at')) {
       context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
     }
+    if (data.containsKey('import_hash')) {
+      context.handle(_importHashMeta, importHash.isAcceptableOrUnknown(data['import_hash']!, _importHashMeta));
+    }
     return context;
   }
 
@@ -2154,6 +2167,7 @@ class $TransactionsTable extends Transactions with TableInfo<$TransactionsTable,
       updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
       status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
       deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      importHash: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}import_hash']),
     );
   }
 
@@ -2179,6 +2193,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
   final DateTime updatedAt;
   final String status;
   final DateTime? deletedAt;
+  final String? importHash;
   const TransactionRow({
     required this.id,
     required this.spaceId,
@@ -2195,6 +2210,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     required this.updatedAt,
     required this.status,
     this.deletedAt,
+    this.importHash,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2222,6 +2238,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
     }
+    if (!nullToAbsent || importHash != null) {
+      map['import_hash'] = Variable<String>(importHash);
+    }
     return map;
   }
 
@@ -2246,6 +2265,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       updatedAt: Value(updatedAt),
       status: Value(status),
       deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+      importHash: importHash == null && nullToAbsent ? const Value.absent() : Value(importHash),
     );
   }
 
@@ -2267,6 +2287,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       status: serializer.fromJson<String>(json['status']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      importHash: serializer.fromJson<String?>(json['importHash']),
     );
   }
   @override
@@ -2288,6 +2309,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'status': serializer.toJson<String>(status),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'importHash': serializer.toJson<String?>(importHash),
     };
   }
 
@@ -2307,6 +2329,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     DateTime? updatedAt,
     String? status,
     Value<DateTime?> deletedAt = const Value.absent(),
+    Value<String?> importHash = const Value.absent(),
   }) => TransactionRow(
     id: id ?? this.id,
     spaceId: spaceId ?? this.spaceId,
@@ -2323,6 +2346,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     updatedAt: updatedAt ?? this.updatedAt,
     status: status ?? this.status,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    importHash: importHash.present ? importHash.value : this.importHash,
   );
   TransactionRow copyWithCompanion(TransactionsCompanion data) {
     return TransactionRow(
@@ -2345,6 +2369,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       status: data.status.present ? data.status.value : this.status,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      importHash: data.importHash.present ? data.importHash.value : this.importHash,
     );
   }
 
@@ -2365,7 +2390,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('status: $status, ')
-          ..write('deletedAt: $deletedAt')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('importHash: $importHash')
           ..write(')'))
         .toString();
   }
@@ -2387,6 +2413,7 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     updatedAt,
     status,
     deletedAt,
+    importHash,
   );
   @override
   bool operator ==(Object other) =>
@@ -2406,7 +2433,8 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.status == this.status &&
-          other.deletedAt == this.deletedAt);
+          other.deletedAt == this.deletedAt &&
+          other.importHash == this.importHash);
 }
 
 class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
@@ -2425,6 +2453,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
   final Value<DateTime> updatedAt;
   final Value<String> status;
   final Value<DateTime?> deletedAt;
+  final Value<String?> importHash;
   final Value<int> rowid;
   const TransactionsCompanion({
     this.id = const Value.absent(),
@@ -2442,6 +2471,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.updatedAt = const Value.absent(),
     this.status = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.importHash = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TransactionsCompanion.insert({
@@ -2460,6 +2490,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.updatedAt = const Value.absent(),
     this.status = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.importHash = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : spaceId = Value(spaceId),
        type = Value(type),
@@ -2483,6 +2514,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Expression<DateTime>? updatedAt,
     Expression<String>? status,
     Expression<DateTime>? deletedAt,
+    Expression<String>? importHash,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2501,6 +2533,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       if (updatedAt != null) 'updated_at': updatedAt,
       if (status != null) 'status': status,
       if (deletedAt != null) 'deleted_at': deletedAt,
+      if (importHash != null) 'import_hash': importHash,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2521,6 +2554,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Value<DateTime>? updatedAt,
     Value<String>? status,
     Value<DateTime?>? deletedAt,
+    Value<String?>? importHash,
     Value<int>? rowid,
   }) {
     return TransactionsCompanion(
@@ -2539,6 +2573,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       updatedAt: updatedAt ?? this.updatedAt,
       status: status ?? this.status,
       deletedAt: deletedAt ?? this.deletedAt,
+      importHash: importHash ?? this.importHash,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2591,6 +2626,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
+    if (importHash.present) {
+      map['import_hash'] = Variable<String>(importHash.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2615,6 +2653,7 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
           ..write('updatedAt: $updatedAt, ')
           ..write('status: $status, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('importHash: $importHash, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6784,6 +6823,826 @@ class NotificationLogsCompanion extends UpdateCompanion<NotificationLogRow> {
   }
 }
 
+class $InvestmentAssetsTable extends InvestmentAssets with TableInfo<$InvestmentAssetsTable, AssetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvestmentAssetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _spaceIdMeta = const VerificationMeta('spaceId');
+  @override
+  late final GeneratedColumn<String> spaceId = GeneratedColumn<String>(
+    'space_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES financial_spaces (id)'),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 60),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _symbolMeta = const VerificationMeta('symbol');
+  @override
+  late final GeneratedColumn<String> symbol = GeneratedColumn<String>(
+    'symbol',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta('quantity');
+  @override
+  late final GeneratedColumn<String> quantity = GeneratedColumn<String>(
+    'quantity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0'),
+  );
+  static const VerificationMeta _investedMinorMeta = const VerificationMeta('investedMinor');
+  @override
+  late final GeneratedColumn<int> investedMinor = GeneratedColumn<int>(
+    'invested_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta('currency');
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 3, maxTextLength: 3),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    spaceId,
+    name,
+    type,
+    symbol,
+    quantity,
+    investedMinor,
+    currency,
+    status,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'investment_assets';
+  @override
+  VerificationContext validateIntegrity(Insertable<AssetRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('space_id')) {
+      context.handle(_spaceIdMeta, spaceId.isAcceptableOrUnknown(data['space_id']!, _spaceIdMeta));
+    } else if (isInserting) {
+      context.missing(_spaceIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(_typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('symbol')) {
+      context.handle(_symbolMeta, symbol.isAcceptableOrUnknown(data['symbol']!, _symbolMeta));
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(_quantityMeta, quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
+    }
+    if (data.containsKey('invested_minor')) {
+      context.handle(
+        _investedMinorMeta,
+        investedMinor.isAcceptableOrUnknown(data['invested_minor']!, _investedMinorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_investedMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(_currencyMeta, currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssetRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      spaceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}space_id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      type: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}type'])!,
+      symbol: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}symbol']),
+      quantity: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}quantity'])!,
+      investedMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}invested_minor'])!,
+      currency: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $InvestmentAssetsTable createAlias(String alias) {
+    return $InvestmentAssetsTable(attachedDatabase, alias);
+  }
+}
+
+class AssetRow extends DataClass implements Insertable<AssetRow> {
+  final String id;
+  final String spaceId;
+  final String name;
+  final String type;
+  final String? symbol;
+  final String quantity;
+  final int investedMinor;
+  final String currency;
+  final String status;
+  final DateTime createdAt;
+  const AssetRow({
+    required this.id,
+    required this.spaceId,
+    required this.name,
+    required this.type,
+    this.symbol,
+    required this.quantity,
+    required this.investedMinor,
+    required this.currency,
+    required this.status,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['space_id'] = Variable<String>(spaceId);
+    map['name'] = Variable<String>(name);
+    map['type'] = Variable<String>(type);
+    if (!nullToAbsent || symbol != null) {
+      map['symbol'] = Variable<String>(symbol);
+    }
+    map['quantity'] = Variable<String>(quantity);
+    map['invested_minor'] = Variable<int>(investedMinor);
+    map['currency'] = Variable<String>(currency);
+    map['status'] = Variable<String>(status);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  InvestmentAssetsCompanion toCompanion(bool nullToAbsent) {
+    return InvestmentAssetsCompanion(
+      id: Value(id),
+      spaceId: Value(spaceId),
+      name: Value(name),
+      type: Value(type),
+      symbol: symbol == null && nullToAbsent ? const Value.absent() : Value(symbol),
+      quantity: Value(quantity),
+      investedMinor: Value(investedMinor),
+      currency: Value(currency),
+      status: Value(status),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AssetRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssetRow(
+      id: serializer.fromJson<String>(json['id']),
+      spaceId: serializer.fromJson<String>(json['spaceId']),
+      name: serializer.fromJson<String>(json['name']),
+      type: serializer.fromJson<String>(json['type']),
+      symbol: serializer.fromJson<String?>(json['symbol']),
+      quantity: serializer.fromJson<String>(json['quantity']),
+      investedMinor: serializer.fromJson<int>(json['investedMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'spaceId': serializer.toJson<String>(spaceId),
+      'name': serializer.toJson<String>(name),
+      'type': serializer.toJson<String>(type),
+      'symbol': serializer.toJson<String?>(symbol),
+      'quantity': serializer.toJson<String>(quantity),
+      'investedMinor': serializer.toJson<int>(investedMinor),
+      'currency': serializer.toJson<String>(currency),
+      'status': serializer.toJson<String>(status),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  AssetRow copyWith({
+    String? id,
+    String? spaceId,
+    String? name,
+    String? type,
+    Value<String?> symbol = const Value.absent(),
+    String? quantity,
+    int? investedMinor,
+    String? currency,
+    String? status,
+    DateTime? createdAt,
+  }) => AssetRow(
+    id: id ?? this.id,
+    spaceId: spaceId ?? this.spaceId,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    symbol: symbol.present ? symbol.value : this.symbol,
+    quantity: quantity ?? this.quantity,
+    investedMinor: investedMinor ?? this.investedMinor,
+    currency: currency ?? this.currency,
+    status: status ?? this.status,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  AssetRow copyWithCompanion(InvestmentAssetsCompanion data) {
+    return AssetRow(
+      id: data.id.present ? data.id.value : this.id,
+      spaceId: data.spaceId.present ? data.spaceId.value : this.spaceId,
+      name: data.name.present ? data.name.value : this.name,
+      type: data.type.present ? data.type.value : this.type,
+      symbol: data.symbol.present ? data.symbol.value : this.symbol,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      investedMinor: data.investedMinor.present ? data.investedMinor.value : this.investedMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      status: data.status.present ? data.status.value : this.status,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssetRow(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('symbol: $symbol, ')
+          ..write('quantity: $quantity, ')
+          ..write('investedMinor: $investedMinor, ')
+          ..write('currency: $currency, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, spaceId, name, type, symbol, quantity, investedMinor, currency, status, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssetRow &&
+          other.id == this.id &&
+          other.spaceId == this.spaceId &&
+          other.name == this.name &&
+          other.type == this.type &&
+          other.symbol == this.symbol &&
+          other.quantity == this.quantity &&
+          other.investedMinor == this.investedMinor &&
+          other.currency == this.currency &&
+          other.status == this.status &&
+          other.createdAt == this.createdAt);
+}
+
+class InvestmentAssetsCompanion extends UpdateCompanion<AssetRow> {
+  final Value<String> id;
+  final Value<String> spaceId;
+  final Value<String> name;
+  final Value<String> type;
+  final Value<String?> symbol;
+  final Value<String> quantity;
+  final Value<int> investedMinor;
+  final Value<String> currency;
+  final Value<String> status;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const InvestmentAssetsCompanion({
+    this.id = const Value.absent(),
+    this.spaceId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.type = const Value.absent(),
+    this.symbol = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.investedMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvestmentAssetsCompanion.insert({
+    this.id = const Value.absent(),
+    required String spaceId,
+    required String name,
+    required String type,
+    this.symbol = const Value.absent(),
+    this.quantity = const Value.absent(),
+    required int investedMinor,
+    required String currency,
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : spaceId = Value(spaceId),
+       name = Value(name),
+       type = Value(type),
+       investedMinor = Value(investedMinor),
+       currency = Value(currency);
+  static Insertable<AssetRow> custom({
+    Expression<String>? id,
+    Expression<String>? spaceId,
+    Expression<String>? name,
+    Expression<String>? type,
+    Expression<String>? symbol,
+    Expression<String>? quantity,
+    Expression<int>? investedMinor,
+    Expression<String>? currency,
+    Expression<String>? status,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (spaceId != null) 'space_id': spaceId,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
+      if (symbol != null) 'symbol': symbol,
+      if (quantity != null) 'quantity': quantity,
+      if (investedMinor != null) 'invested_minor': investedMinor,
+      if (currency != null) 'currency': currency,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvestmentAssetsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? spaceId,
+    Value<String>? name,
+    Value<String>? type,
+    Value<String?>? symbol,
+    Value<String>? quantity,
+    Value<int>? investedMinor,
+    Value<String>? currency,
+    Value<String>? status,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return InvestmentAssetsCompanion(
+      id: id ?? this.id,
+      spaceId: spaceId ?? this.spaceId,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      symbol: symbol ?? this.symbol,
+      quantity: quantity ?? this.quantity,
+      investedMinor: investedMinor ?? this.investedMinor,
+      currency: currency ?? this.currency,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (spaceId.present) {
+      map['space_id'] = Variable<String>(spaceId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (symbol.present) {
+      map['symbol'] = Variable<String>(symbol.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<String>(quantity.value);
+    }
+    if (investedMinor.present) {
+      map['invested_minor'] = Variable<int>(investedMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvestmentAssetsCompanion(')
+          ..write('id: $id, ')
+          ..write('spaceId: $spaceId, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('symbol: $symbol, ')
+          ..write('quantity: $quantity, ')
+          ..write('investedMinor: $investedMinor, ')
+          ..write('currency: $currency, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssetValuationsTable extends AssetValuations with TableInfo<$AssetValuationsTable, ValuationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssetValuationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _assetIdMeta = const VerificationMeta('assetId');
+  @override
+  late final GeneratedColumn<String> assetId = GeneratedColumn<String>(
+    'asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES investment_assets (id) ON DELETE CASCADE'),
+  );
+  static const VerificationMeta _valueMinorMeta = const VerificationMeta('valueMinor');
+  @override
+  late final GeneratedColumn<int> valueMinor = GeneratedColumn<int>(
+    'value_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valuedAtMeta = const VerificationMeta('valuedAt');
+  @override
+  late final GeneratedColumn<DateTime> valuedAt = GeneratedColumn<DateTime>(
+    'valued_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _estimatedMeta = const VerificationMeta('estimated');
+  @override
+  late final GeneratedColumn<bool> estimated = GeneratedColumn<bool>(
+    'estimated',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("estimated" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, assetId, valueMinor, valuedAt, estimated];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'asset_valuations';
+  @override
+  VerificationContext validateIntegrity(Insertable<ValuationRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('asset_id')) {
+      context.handle(_assetIdMeta, assetId.isAcceptableOrUnknown(data['asset_id']!, _assetIdMeta));
+    } else if (isInserting) {
+      context.missing(_assetIdMeta);
+    }
+    if (data.containsKey('value_minor')) {
+      context.handle(_valueMinorMeta, valueMinor.isAcceptableOrUnknown(data['value_minor']!, _valueMinorMeta));
+    } else if (isInserting) {
+      context.missing(_valueMinorMeta);
+    }
+    if (data.containsKey('valued_at')) {
+      context.handle(_valuedAtMeta, valuedAt.isAcceptableOrUnknown(data['valued_at']!, _valuedAtMeta));
+    } else if (isInserting) {
+      context.missing(_valuedAtMeta);
+    }
+    if (data.containsKey('estimated')) {
+      context.handle(_estimatedMeta, estimated.isAcceptableOrUnknown(data['estimated']!, _estimatedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ValuationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ValuationRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      assetId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}asset_id'])!,
+      valueMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}value_minor'])!,
+      valuedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}valued_at'])!,
+      estimated: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}estimated'])!,
+    );
+  }
+
+  @override
+  $AssetValuationsTable createAlias(String alias) {
+    return $AssetValuationsTable(attachedDatabase, alias);
+  }
+}
+
+class ValuationRow extends DataClass implements Insertable<ValuationRow> {
+  final String id;
+  final String assetId;
+  final int valueMinor;
+  final DateTime valuedAt;
+  final bool estimated;
+  const ValuationRow({
+    required this.id,
+    required this.assetId,
+    required this.valueMinor,
+    required this.valuedAt,
+    required this.estimated,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['asset_id'] = Variable<String>(assetId);
+    map['value_minor'] = Variable<int>(valueMinor);
+    map['valued_at'] = Variable<DateTime>(valuedAt);
+    map['estimated'] = Variable<bool>(estimated);
+    return map;
+  }
+
+  AssetValuationsCompanion toCompanion(bool nullToAbsent) {
+    return AssetValuationsCompanion(
+      id: Value(id),
+      assetId: Value(assetId),
+      valueMinor: Value(valueMinor),
+      valuedAt: Value(valuedAt),
+      estimated: Value(estimated),
+    );
+  }
+
+  factory ValuationRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ValuationRow(
+      id: serializer.fromJson<String>(json['id']),
+      assetId: serializer.fromJson<String>(json['assetId']),
+      valueMinor: serializer.fromJson<int>(json['valueMinor']),
+      valuedAt: serializer.fromJson<DateTime>(json['valuedAt']),
+      estimated: serializer.fromJson<bool>(json['estimated']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'assetId': serializer.toJson<String>(assetId),
+      'valueMinor': serializer.toJson<int>(valueMinor),
+      'valuedAt': serializer.toJson<DateTime>(valuedAt),
+      'estimated': serializer.toJson<bool>(estimated),
+    };
+  }
+
+  ValuationRow copyWith({String? id, String? assetId, int? valueMinor, DateTime? valuedAt, bool? estimated}) =>
+      ValuationRow(
+        id: id ?? this.id,
+        assetId: assetId ?? this.assetId,
+        valueMinor: valueMinor ?? this.valueMinor,
+        valuedAt: valuedAt ?? this.valuedAt,
+        estimated: estimated ?? this.estimated,
+      );
+  ValuationRow copyWithCompanion(AssetValuationsCompanion data) {
+    return ValuationRow(
+      id: data.id.present ? data.id.value : this.id,
+      assetId: data.assetId.present ? data.assetId.value : this.assetId,
+      valueMinor: data.valueMinor.present ? data.valueMinor.value : this.valueMinor,
+      valuedAt: data.valuedAt.present ? data.valuedAt.value : this.valuedAt,
+      estimated: data.estimated.present ? data.estimated.value : this.estimated,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ValuationRow(')
+          ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
+          ..write('valueMinor: $valueMinor, ')
+          ..write('valuedAt: $valuedAt, ')
+          ..write('estimated: $estimated')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, assetId, valueMinor, valuedAt, estimated);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ValuationRow &&
+          other.id == this.id &&
+          other.assetId == this.assetId &&
+          other.valueMinor == this.valueMinor &&
+          other.valuedAt == this.valuedAt &&
+          other.estimated == this.estimated);
+}
+
+class AssetValuationsCompanion extends UpdateCompanion<ValuationRow> {
+  final Value<String> id;
+  final Value<String> assetId;
+  final Value<int> valueMinor;
+  final Value<DateTime> valuedAt;
+  final Value<bool> estimated;
+  final Value<int> rowid;
+  const AssetValuationsCompanion({
+    this.id = const Value.absent(),
+    this.assetId = const Value.absent(),
+    this.valueMinor = const Value.absent(),
+    this.valuedAt = const Value.absent(),
+    this.estimated = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AssetValuationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String assetId,
+    required int valueMinor,
+    required DateTime valuedAt,
+    this.estimated = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : assetId = Value(assetId),
+       valueMinor = Value(valueMinor),
+       valuedAt = Value(valuedAt);
+  static Insertable<ValuationRow> custom({
+    Expression<String>? id,
+    Expression<String>? assetId,
+    Expression<int>? valueMinor,
+    Expression<DateTime>? valuedAt,
+    Expression<bool>? estimated,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (assetId != null) 'asset_id': assetId,
+      if (valueMinor != null) 'value_minor': valueMinor,
+      if (valuedAt != null) 'valued_at': valuedAt,
+      if (estimated != null) 'estimated': estimated,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AssetValuationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? assetId,
+    Value<int>? valueMinor,
+    Value<DateTime>? valuedAt,
+    Value<bool>? estimated,
+    Value<int>? rowid,
+  }) {
+    return AssetValuationsCompanion(
+      id: id ?? this.id,
+      assetId: assetId ?? this.assetId,
+      valueMinor: valueMinor ?? this.valueMinor,
+      valuedAt: valuedAt ?? this.valuedAt,
+      estimated: estimated ?? this.estimated,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (assetId.present) {
+      map['asset_id'] = Variable<String>(assetId.value);
+    }
+    if (valueMinor.present) {
+      map['value_minor'] = Variable<int>(valueMinor.value);
+    }
+    if (valuedAt.present) {
+      map['valued_at'] = Variable<DateTime>(valuedAt.value);
+    }
+    if (estimated.present) {
+      map['estimated'] = Variable<bool>(estimated.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssetValuationsCompanion(')
+          ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
+          ..write('valueMinor: $valueMinor, ')
+          ..write('valuedAt: $valuedAt, ')
+          ..write('estimated: $estimated, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$FinovaDatabase extends GeneratedDatabase {
   _$FinovaDatabase(QueryExecutor e) : super(e);
   $FinovaDatabaseManager get managers => $FinovaDatabaseManager(this);
@@ -6802,6 +7661,8 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
   late final $SavingsGoalsTable savingsGoals = $SavingsGoalsTable(this);
   late final $GoalContributionsTable goalContributions = $GoalContributionsTable(this);
   late final $NotificationLogsTable notificationLogs = $NotificationLogsTable(this);
+  late final $InvestmentAssetsTable investmentAssets = $InvestmentAssetsTable(this);
+  late final $AssetValuationsTable assetValuations = $AssetValuationsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
@@ -6821,6 +7682,8 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
     savingsGoals,
     goalContributions,
     notificationLogs,
+    investmentAssets,
+    assetValuations,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6843,6 +7706,10 @@ abstract class _$FinovaDatabase extends GeneratedDatabase {
     WritePropagation(
       on: TableUpdateQuery.onTableName('savings_goals', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('goal_contributions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('investment_assets', limitUpdateKind: UpdateKind.delete),
+      result: [TableUpdate('asset_valuations', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -7199,6 +8066,22 @@ final class $$FinancialSpacesTableReferences extends BaseReferences<_$FinovaData
     final cache = $_typedResult.readTableOrNull(_savingsGoalsRefsTable($_db));
     return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$InvestmentAssetsTable, List<AssetRow>> _investmentAssetsRefsTable(_$FinovaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.investmentAssets,
+        aliasName: 'financial_spaces__id__investment_assets__space_id',
+      );
+
+  $$InvestmentAssetsTableProcessedTableManager get investmentAssetsRefs {
+    final manager = $$InvestmentAssetsTableTableManager(
+      $_db,
+      $_db.investmentAssets,
+    ).filter((f) => f.spaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_investmentAssetsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$FinancialSpacesTableFilterComposer extends Composer<_$FinovaDatabase, $FinancialSpacesTable> {
@@ -7354,6 +8237,24 @@ class $$FinancialSpacesTableFilterComposer extends Composer<_$FinovaDatabase, $F
           $$SavingsGoalsTableFilterComposer(
             $db: $db,
             $table: $db.savingsGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> investmentAssetsRefs(Expression<bool> Function($$InvestmentAssetsTableFilterComposer f) f) {
+    final $$InvestmentAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.investmentAssets,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$InvestmentAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.investmentAssets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
@@ -7542,6 +8443,26 @@ class $$FinancialSpacesTableAnnotationComposer extends Composer<_$FinovaDatabase
     );
     return f(composer);
   }
+
+  Expression<T> investmentAssetsRefs<T extends Object>(
+    Expression<T> Function($$InvestmentAssetsTableAnnotationComposer a) f,
+  ) {
+    final $$InvestmentAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.investmentAssets,
+      getReferencedColumn: (t) => t.spaceId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$InvestmentAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.investmentAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$FinancialSpacesTableTableManager
@@ -7566,6 +8487,7 @@ class $$FinancialSpacesTableTableManager
             bool remindersRefs,
             bool debtsRefs,
             bool savingsGoalsRefs,
+            bool investmentAssetsRefs,
           })
         > {
   $$FinancialSpacesTableTableManager(_$FinovaDatabase db, $FinancialSpacesTable table)
@@ -7608,6 +8530,7 @@ class $$FinancialSpacesTableTableManager
                 remindersRefs = false,
                 debtsRefs = false,
                 savingsGoalsRefs = false,
+                investmentAssetsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -7620,6 +8543,7 @@ class $$FinancialSpacesTableTableManager
                     if (remindersRefs) db.reminders,
                     if (debtsRefs) db.debts,
                     if (savingsGoalsRefs) db.savingsGoals,
+                    if (investmentAssetsRefs) db.investmentAssets,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -7719,6 +8643,21 @@ class $$FinancialSpacesTableTableManager
                           referencedColumn: 'space_id',
                           typedResults: items,
                         ),
+                      if (investmentAssetsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SpaceRow,
+                          $FinancialSpacesTable,
+                          AssetRow,
+                          $InvestmentAssetsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$FinancialSpacesTableReferences._investmentAssetsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$FinancialSpacesTableReferences(db, table, p0).investmentAssetsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'space_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -7748,6 +8687,7 @@ typedef $$FinancialSpacesTableProcessedTableManager =
         bool remindersRefs,
         bool debtsRefs,
         bool savingsGoalsRefs,
+        bool investmentAssetsRefs,
       })
     >;
 typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
@@ -8754,6 +9694,7 @@ typedef $$TransactionsTableCreateCompanionBuilder = TransactionsCompanion Functi
   Value<DateTime> updatedAt,
   Value<String> status,
   Value<DateTime?> deletedAt,
+  Value<String?> importHash,
   Value<int> rowid,
 });
 typedef $$TransactionsTableUpdateCompanionBuilder = TransactionsCompanion Function({
@@ -8772,6 +9713,7 @@ typedef $$TransactionsTableUpdateCompanionBuilder = TransactionsCompanion Functi
   Value<DateTime> updatedAt,
   Value<String> status,
   Value<DateTime?> deletedAt,
+  Value<String?> importHash,
   Value<int> rowid,
 });
 
@@ -8885,6 +9827,9 @@ class $$TransactionsTableFilterComposer extends Composer<_$FinovaDatabase, $Tran
 
   ColumnFilters<DateTime> get deletedAt =>
       $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get importHash =>
+      $composableBuilder(column: $table.importHash, builder: (column) => ColumnFilters(column));
 
   $$FinancialSpacesTableFilterComposer get spaceId {
     final $$FinancialSpacesTableFilterComposer composer = $composerBuilder(
@@ -9017,6 +9962,9 @@ class $$TransactionsTableOrderingComposer extends Composer<_$FinovaDatabase, $Tr
   ColumnOrderings<DateTime> get deletedAt =>
       $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get importHash =>
+      $composableBuilder(column: $table.importHash, builder: (column) => ColumnOrderings(column));
+
   $$FinancialSpacesTableOrderingComposer get spaceId {
     final $$FinancialSpacesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -9122,6 +10070,8 @@ class $$TransactionsTableAnnotationComposer extends Composer<_$FinovaDatabase, $
   GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
 
   GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get importHash => $composableBuilder(column: $table.importHash, builder: (column) => column);
 
   $$FinancialSpacesTableAnnotationComposer get spaceId {
     final $$FinancialSpacesTableAnnotationComposer composer = $composerBuilder(
@@ -9262,6 +10212,7 @@ class $$TransactionsTableTableManager
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> importHash = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TransactionsCompanion(
                 id: id,
@@ -9279,6 +10230,7 @@ class $$TransactionsTableTableManager
                 updatedAt: updatedAt,
                 status: status,
                 deletedAt: deletedAt,
+                importHash: importHash,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -9298,6 +10250,7 @@ class $$TransactionsTableTableManager
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> importHash = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TransactionsCompanion.insert(
                 id: id,
@@ -9315,6 +10268,7 @@ class $$TransactionsTableTableManager
                 updatedAt: updatedAt,
                 status: status,
                 deletedAt: deletedAt,
+                importHash: importHash,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -12879,6 +13833,674 @@ typedef $$NotificationLogsTableProcessedTableManager =
       NotificationLogRow,
       PrefetchHooks Function()
     >;
+typedef $$InvestmentAssetsTableCreateCompanionBuilder = InvestmentAssetsCompanion Function({
+  Value<String> id,
+  required String spaceId,
+  required String name,
+  required String type,
+  Value<String?> symbol,
+  Value<String> quantity,
+  required int investedMinor,
+  required String currency,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$InvestmentAssetsTableUpdateCompanionBuilder = InvestmentAssetsCompanion Function({
+  Value<String> id,
+  Value<String> spaceId,
+  Value<String> name,
+  Value<String> type,
+  Value<String?> symbol,
+  Value<String> quantity,
+  Value<int> investedMinor,
+  Value<String> currency,
+  Value<String> status,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$InvestmentAssetsTableReferences
+    extends BaseReferences<_$FinovaDatabase, $InvestmentAssetsTable, AssetRow> {
+  $$InvestmentAssetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $FinancialSpacesTable _spaceIdTable(_$FinovaDatabase db) =>
+      db.financialSpaces.createAlias('investment_assets__space_id__financial_spaces__id');
+
+  $$FinancialSpacesTableProcessedTableManager get spaceId {
+    final $_column = $_itemColumn<String>('space_id')!;
+
+    final manager = $$FinancialSpacesTableTableManager(
+      $_db,
+      $_db.financialSpaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_spaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$AssetValuationsTable, List<ValuationRow>> _assetValuationsRefsTable(
+    _$FinovaDatabase db,
+  ) =>
+      MultiTypedResultKey.fromTable(db.assetValuations, aliasName: 'investment_assets__id__asset_valuations__asset_id');
+
+  $$AssetValuationsTableProcessedTableManager get assetValuationsRefs {
+    final manager = $$AssetValuationsTableTableManager(
+      $_db,
+      $_db.assetValuations,
+    ).filter((f) => f.assetId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_assetValuationsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$InvestmentAssetsTableFilterComposer extends Composer<_$FinovaDatabase, $InvestmentAssetsTable> {
+  $$InvestmentAssetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get type => $composableBuilder(column: $table.type, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get investedMinor =>
+      $composableBuilder(column: $table.investedMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$FinancialSpacesTableFilterComposer get spaceId {
+    final $$FinancialSpacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableFilterComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> assetValuationsRefs(Expression<bool> Function($$AssetValuationsTableFilterComposer f) f) {
+    final $$AssetValuationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.assetValuations,
+      getReferencedColumn: (t) => t.assetId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AssetValuationsTableFilterComposer(
+            $db: $db,
+            $table: $db.assetValuations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$InvestmentAssetsTableOrderingComposer extends Composer<_$FinovaDatabase, $InvestmentAssetsTable> {
+  $$InvestmentAssetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get symbol =>
+      $composableBuilder(column: $table.symbol, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get investedMinor =>
+      $composableBuilder(column: $table.investedMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$FinancialSpacesTableOrderingComposer get spaceId {
+    final $$FinancialSpacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$InvestmentAssetsTableAnnotationComposer extends Composer<_$FinovaDatabase, $InvestmentAssetsTable> {
+  $$InvestmentAssetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get type => $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get symbol => $composableBuilder(column: $table.symbol, builder: (column) => column);
+
+  GeneratedColumn<String> get quantity => $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<int> get investedMinor =>
+      $composableBuilder(column: $table.investedMinor, builder: (column) => column);
+
+  GeneratedColumn<String> get currency => $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$FinancialSpacesTableAnnotationComposer get spaceId {
+    final $$FinancialSpacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.spaceId,
+      referencedTable: $db.financialSpaces,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$FinancialSpacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.financialSpaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> assetValuationsRefs<T extends Object>(
+    Expression<T> Function($$AssetValuationsTableAnnotationComposer a) f,
+  ) {
+    final $$AssetValuationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.assetValuations,
+      getReferencedColumn: (t) => t.assetId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$AssetValuationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.assetValuations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$InvestmentAssetsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $InvestmentAssetsTable,
+          AssetRow,
+          $$InvestmentAssetsTableFilterComposer,
+          $$InvestmentAssetsTableOrderingComposer,
+          $$InvestmentAssetsTableAnnotationComposer,
+          $$InvestmentAssetsTableCreateCompanionBuilder,
+          $$InvestmentAssetsTableUpdateCompanionBuilder,
+          (AssetRow, $$InvestmentAssetsTableReferences),
+          AssetRow,
+          PrefetchHooks Function({bool spaceId, bool assetValuationsRefs})
+        > {
+  $$InvestmentAssetsTableTableManager(_$FinovaDatabase db, $InvestmentAssetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$InvestmentAssetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$InvestmentAssetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$InvestmentAssetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> spaceId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String?> symbol = const Value.absent(),
+                Value<String> quantity = const Value.absent(),
+                Value<int> investedMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvestmentAssetsCompanion(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                type: type,
+                symbol: symbol,
+                quantity: quantity,
+                investedMinor: investedMinor,
+                currency: currency,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String spaceId,
+                required String name,
+                required String type,
+                Value<String?> symbol = const Value.absent(),
+                Value<String> quantity = const Value.absent(),
+                required int investedMinor,
+                required String currency,
+                Value<String> status = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvestmentAssetsCompanion.insert(
+                id: id,
+                spaceId: spaceId,
+                name: name,
+                type: type,
+                symbol: symbol,
+                quantity: quantity,
+                investedMinor: investedMinor,
+                currency: currency,
+                status: status,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InvestmentAssetsTable, AssetRow>(table),
+                  $$InvestmentAssetsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({spaceId = false, assetValuationsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (assetValuationsRefs) db.assetValuations],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (spaceId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.spaceId,
+                        referencedTable: $$InvestmentAssetsTableReferences._spaceIdTable(db),
+                        referencedColumn: $$InvestmentAssetsTableReferences._spaceIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (assetValuationsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      AssetRow,
+                      $InvestmentAssetsTable,
+                      ValuationRow,
+                      $AssetValuationsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$InvestmentAssetsTableReferences._assetValuationsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$InvestmentAssetsTableReferences(db, table, p0).assetValuationsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'asset_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$InvestmentAssetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $InvestmentAssetsTable,
+      AssetRow,
+      $$InvestmentAssetsTableFilterComposer,
+      $$InvestmentAssetsTableOrderingComposer,
+      $$InvestmentAssetsTableAnnotationComposer,
+      $$InvestmentAssetsTableCreateCompanionBuilder,
+      $$InvestmentAssetsTableUpdateCompanionBuilder,
+      (AssetRow, $$InvestmentAssetsTableReferences),
+      AssetRow,
+      PrefetchHooks Function({bool spaceId, bool assetValuationsRefs})
+    >;
+typedef $$AssetValuationsTableCreateCompanionBuilder = AssetValuationsCompanion Function({
+  Value<String> id,
+  required String assetId,
+  required int valueMinor,
+  required DateTime valuedAt,
+  Value<bool> estimated,
+  Value<int> rowid,
+});
+typedef $$AssetValuationsTableUpdateCompanionBuilder = AssetValuationsCompanion Function({
+  Value<String> id,
+  Value<String> assetId,
+  Value<int> valueMinor,
+  Value<DateTime> valuedAt,
+  Value<bool> estimated,
+  Value<int> rowid,
+});
+
+final class $$AssetValuationsTableReferences
+    extends BaseReferences<_$FinovaDatabase, $AssetValuationsTable, ValuationRow> {
+  $$AssetValuationsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $InvestmentAssetsTable _assetIdTable(_$FinovaDatabase db) =>
+      db.investmentAssets.createAlias('asset_valuations__asset_id__investment_assets__id');
+
+  $$InvestmentAssetsTableProcessedTableManager get assetId {
+    final $_column = $_itemColumn<String>('asset_id')!;
+
+    final manager = $$InvestmentAssetsTableTableManager(
+      $_db,
+      $_db.investmentAssets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_assetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$AssetValuationsTableFilterComposer extends Composer<_$FinovaDatabase, $AssetValuationsTable> {
+  $$AssetValuationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get valueMinor =>
+      $composableBuilder(column: $table.valueMinor, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get valuedAt =>
+      $composableBuilder(column: $table.valuedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get estimated =>
+      $composableBuilder(column: $table.estimated, builder: (column) => ColumnFilters(column));
+
+  $$InvestmentAssetsTableFilterComposer get assetId {
+    final $$InvestmentAssetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.assetId,
+      referencedTable: $db.investmentAssets,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$InvestmentAssetsTableFilterComposer(
+            $db: $db,
+            $table: $db.investmentAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssetValuationsTableOrderingComposer extends Composer<_$FinovaDatabase, $AssetValuationsTable> {
+  $$AssetValuationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get valueMinor =>
+      $composableBuilder(column: $table.valueMinor, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get valuedAt =>
+      $composableBuilder(column: $table.valuedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get estimated =>
+      $composableBuilder(column: $table.estimated, builder: (column) => ColumnOrderings(column));
+
+  $$InvestmentAssetsTableOrderingComposer get assetId {
+    final $$InvestmentAssetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.assetId,
+      referencedTable: $db.investmentAssets,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$InvestmentAssetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.investmentAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssetValuationsTableAnnotationComposer extends Composer<_$FinovaDatabase, $AssetValuationsTable> {
+  $$AssetValuationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get valueMinor => $composableBuilder(column: $table.valueMinor, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get valuedAt => $composableBuilder(column: $table.valuedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get estimated => $composableBuilder(column: $table.estimated, builder: (column) => column);
+
+  $$InvestmentAssetsTableAnnotationComposer get assetId {
+    final $$InvestmentAssetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.assetId,
+      referencedTable: $db.investmentAssets,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$InvestmentAssetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.investmentAssets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssetValuationsTableTableManager
+    extends
+        RootTableManager<
+          _$FinovaDatabase,
+          $AssetValuationsTable,
+          ValuationRow,
+          $$AssetValuationsTableFilterComposer,
+          $$AssetValuationsTableOrderingComposer,
+          $$AssetValuationsTableAnnotationComposer,
+          $$AssetValuationsTableCreateCompanionBuilder,
+          $$AssetValuationsTableUpdateCompanionBuilder,
+          (ValuationRow, $$AssetValuationsTableReferences),
+          ValuationRow,
+          PrefetchHooks Function({bool assetId})
+        > {
+  $$AssetValuationsTableTableManager(_$FinovaDatabase db, $AssetValuationsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$AssetValuationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$AssetValuationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$AssetValuationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> assetId = const Value.absent(),
+                Value<int> valueMinor = const Value.absent(),
+                Value<DateTime> valuedAt = const Value.absent(),
+                Value<bool> estimated = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssetValuationsCompanion(
+                id: id,
+                assetId: assetId,
+                valueMinor: valueMinor,
+                valuedAt: valuedAt,
+                estimated: estimated,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String assetId,
+                required int valueMinor,
+                required DateTime valuedAt,
+                Value<bool> estimated = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssetValuationsCompanion.insert(
+                id: id,
+                assetId: assetId,
+                valueMinor: valueMinor,
+                valuedAt: valuedAt,
+                estimated: estimated,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AssetValuationsTable, ValuationRow>(table),
+                  $$AssetValuationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({assetId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (assetId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.assetId,
+                        referencedTable: $$AssetValuationsTableReferences._assetIdTable(db),
+                        referencedColumn: $$AssetValuationsTableReferences._assetIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AssetValuationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FinovaDatabase,
+      $AssetValuationsTable,
+      ValuationRow,
+      $$AssetValuationsTableFilterComposer,
+      $$AssetValuationsTableOrderingComposer,
+      $$AssetValuationsTableAnnotationComposer,
+      $$AssetValuationsTableCreateCompanionBuilder,
+      $$AssetValuationsTableUpdateCompanionBuilder,
+      (ValuationRow, $$AssetValuationsTableReferences),
+      ValuationRow,
+      PrefetchHooks Function({bool assetId})
+    >;
 
 class $FinovaDatabaseManager {
   final _$FinovaDatabase _db;
@@ -12903,4 +14525,8 @@ class $FinovaDatabaseManager {
       $$GoalContributionsTableTableManager(_db, _db.goalContributions);
   $$NotificationLogsTableTableManager get notificationLogs =>
       $$NotificationLogsTableTableManager(_db, _db.notificationLogs);
+  $$InvestmentAssetsTableTableManager get investmentAssets =>
+      $$InvestmentAssetsTableTableManager(_db, _db.investmentAssets);
+  $$AssetValuationsTableTableManager get assetValuations =>
+      $$AssetValuationsTableTableManager(_db, _db.assetValuations);
 }

@@ -12,13 +12,6 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('v1 → v2 produce exactamente el esquema v2', () async {
-    final connection = await verifier.startAt(1);
-    final db = FinovaDatabase(connection);
-    await verifier.migrateAndValidate(db, 2);
-    await db.close();
-  });
-
   test('v1 → v2 conserva cuentas, movimientos y perfil', () async {
     final schema = await verifier.schemaAt(1);
     final raw = schema.rawDatabase;

@@ -10,10 +10,10 @@ void main() {
   late SchemaVerifier verifier;
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  for (final from in [1, 2]) {
-    test('v$from → v3 produce exactamente el esquema v3', () async {
+  for (final from in [1, 2, 3]) {
+    test('v$from → v3 produce exactamente el esquema actual', () async {
       final db = FinovaDatabase(await verifier.startAt(from));
-      await verifier.migrateAndValidate(db, 3);
+      await verifier.migrateAndValidate(db, 4);
       await db.close();
     });
   }
