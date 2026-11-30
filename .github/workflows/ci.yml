@@ -46,7 +46,7 @@ jobs:
       - name: Compilar APK
         env:
           FINOVA_KEYSTORE_BASE64: ${{ secrets.FINOVA_KEYSTORE_BASE64 }}
-        run: flutter build apk --release --build-name=$BUILD_NAME --build-number=$BUILD_NUMBER
+        run: flutter build apk --release --target-platform android-arm64 --build-name=$BUILD_NAME --build-number=$BUILD_NUMBER
       - run: cp build/app/outputs/flutter-apk/app-release.apk finova.apk
       - uses: actions/upload-artifact@v5
         with:
