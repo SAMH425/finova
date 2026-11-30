@@ -9,7 +9,10 @@ import '../../features/finance/presentation/accounts_screen.dart';
 import '../../features/finance/presentation/home_screen.dart';
 import '../../features/finance/presentation/transactions_screen.dart';
 import '../../features/analytics/analytics_screen.dart';
+import '../../features/importing/presentation/import_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/reports/reports_screen.dart';
+import '../../features/wealth/presentation/investments_screen.dart';
 import '../../features/planning/presentation/calendar_screen.dart';
 import '../../features/planning/presentation/debts_screen.dart';
 import '../../features/planning/presentation/goals_screen.dart';
@@ -48,6 +51,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => DebtDetailScreen(debtId: s.pathParameters['id']!),
       ),
       GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen()),
+      GoRoute(path: Routes.investments, builder: (_, _) => const InvestmentsScreen()),
+      GoRoute(path: Routes.reports, builder: (_, _) => const ReportsScreen()),
+      GoRoute(path: Routes.importCsv, builder: (_, _) => const ImportScreen()),
       GoRoute(path: Routes.accountNew, builder: (_, _) => const AccountFormScreen()),
       GoRoute(
         path: '/accounts/:id',

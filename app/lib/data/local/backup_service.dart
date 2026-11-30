@@ -42,6 +42,8 @@ class BackupService {
       'debtPayments': [for (final r in await _db.select(_db.debtPayments).get()) r.toJson()],
       'goals': [for (final r in await _db.select(_db.savingsGoals).get()) r.toJson()],
       'goalContributions': [for (final r in await _db.select(_db.goalContributions).get()) r.toJson()],
+      'assets': [for (final r in await _db.select(_db.investmentAssets).get()) r.toJson()],
+      'valuations': [for (final r in await _db.select(_db.assetValuations).get()) r.toJson()],
     };
     return const JsonEncoder.withIndent(' ').convert(data);
   }
@@ -69,6 +71,8 @@ class BackupService {
     try {
       late BackupSummary summary;
       await _db.transaction(() async {
+        await _db.delete(_db.assetValuations).go();
+        await _db.delete(_db.investmentAssets).go();
         await _db.delete(_db.goalContributions).go();
         await _db.delete(_db.savingsGoals).go();
         await _db.delete(_db.debtPayments).go();
@@ -94,6 +98,8 @@ class BackupService {
         final debtPayments = list('debtPayments').map(DebtPaymentRow.fromJson).toList();
         final goals = list('goals').map(GoalRow.fromJson).toList();
         final contributions = list('goalContributions').map(GoalContributionRow.fromJson).toList();
+        final assets = list('assets').map(AssetRow.fromJson).toList();
+        final valuations = list('valuations').map(ValuationRow.fromJson).toList();
 
         await _db.batch((b) {
           b.insertAll(_db.accounts, accounts);
@@ -108,6 +114,8 @@ class BackupService {
           b.insertAll(_db.debtPayments, debtPayments);
           b.insertAll(_db.savingsGoals, goals);
           b.insertAll(_db.goalContributions, contributions);
+          b.insertAll(_db.investmentAssets, assets);
+          b.insertAll(_db.assetValuations, valuations);
         });
 
         final p = data['profile'] as Map<String, dynamic>?;

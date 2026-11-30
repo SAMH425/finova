@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:decimal/decimal.dart';
 import 'package:drift/drift.dart';
 
 import '../../core/error/failure.dart';
 import '../../core/money/money.dart';
 import '../../features/finance/domain/finance_models.dart';
 import '../../features/finance/domain/finance_repository.dart';
+import '../../features/importing/domain/importers.dart';
 import 'database.dart';
 
 /// Implementación local (SQLite) del núcleo financiero.
@@ -368,6 +370,40 @@ class LocalFinanceRepository implements FinanceRepository {
         })
         .watch();
   }
+
+  @override
+  Future<Result<(int, int)>> importRows(String accountId, List<ImportRow> rows) => _guard(() async {
+    final account = await _accountRow(accountId);
+    Future<String?> cat(String key) async =>
+        (await (_db.select(_db.categories)..where((c) => c.systemKey.equals(key))).getSingleOrNull())?.id;
+    final otherExpense = await cat('expense.other');
+    final otherIncome = await cat('income.other');
+    var imported = 0, skipped = 0;
+    for (final row in rows) {
+      final hash = row.hashFor(accountId);
+      final exists = await (_db.select(
+        _db.transactions,
+      )..where((t) => t.spaceId.equals(spaceId) & t.importHash.equals(hash))).getSingleOrNull();
+      if (exists != null) {
+        skipped++;
+        continue;
+      }
+      final income = row.amount > Decimal.zero;
+      final c = await _validated(
+        TransactionDraft(
+          type: income ? TxType.income : TxType.expense,
+          accountId: accountId,
+          amount: Money(row.amount.abs(), account.currency),
+          categoryId: income ? otherIncome : otherExpense,
+          description: row.description.length > 200 ? row.description.substring(0, 200) : row.description,
+          occurredAt: row.date,
+        ),
+      );
+      await _db.into(_db.transactions).insert(c.copyWith(id: Value(newId()), importHash: Value(hash)));
+      imported++;
+    }
+    return (imported, skipped);
+  });
 
   // ─────────────────────────── Etiquetas ─────────────────────────
 

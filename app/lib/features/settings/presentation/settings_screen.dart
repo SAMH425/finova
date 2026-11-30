@@ -137,7 +137,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         final loc = await getSaveLocation(
           suggestedName: name,
           acceptedTypeGroups: const [
-            XTypeGroup(label: 'Copia FINOVA', extensions: ['json']),
+            XTypeGroup(
+              label: 'Copia FINOVA',
+              extensions: ['json'],
+              mimeTypes: ['application/json', 'text/plain', 'application/octet-stream'],
+              uniformTypeIdentifiers: ['public.json'],
+            ),
           ],
         );
         if (loc == null) return;
@@ -154,7 +159,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _import() async {
     final file = await openFile(
       acceptedTypeGroups: const [
-        XTypeGroup(label: 'Copia FINOVA', extensions: ['json']),
+        XTypeGroup(
+          label: 'Copia FINOVA',
+          extensions: ['json'],
+          mimeTypes: ['application/json', 'text/plain', 'application/octet-stream'],
+          uniformTypeIdentifiers: ['public.json'],
+        ),
       ],
     );
     if (file == null || !mounted) return;

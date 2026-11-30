@@ -238,7 +238,10 @@ void main() {
     await tester.tap(find.text('Inicio').last);
     await settle(tester);
     final tools = find.byWidgetPredicate((w) => w is ListView && w.scrollDirection == Axis.horizontal);
-    await tester.dragUntilVisible(find.text('Simulador'), tools, const Offset(-200, 0));
+    await tester.dragUntilVisible(find.text('Simulador'), tools, const Offset(-100, 0));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Simulador'));
+    await tester.pump();
     await tester.tap(find.text('Simulador'));
     await settle(tester);
     expect(find.textContaining('Cuota'), findsWidgets);

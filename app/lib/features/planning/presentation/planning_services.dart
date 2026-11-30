@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/money/money.dart';
 import '../../finance/domain/finance_models.dart';
 
 /// Servicios en segundo plano mientras la app está abierta:
@@ -54,14 +58,42 @@ class _PlanningServicesState extends ConsumerState<PlanningServices> {
     }
   }
 
+  /// Actualiza el widget de Android con un resumen ya calculado (Fase 7).
+  Future<void> _syncWidget() async {
+    if (!Platform.isAndroid) return;
+    final profile = ref.read(profileProvider).value;
+    final s = ref.read(monthSummaryProvider).value;
+    if (profile == null || s == null) return;
+    final next = ref.read(pendingRemindersProvider).value?.where((r) => r.amount != null).firstOrNull;
+    try {
+      await HomeWidget.saveWidgetData<bool>('locked', profile.hasPin);
+      await HomeWidget.saveWidgetData<String>('available', MoneyFormatter.format(s.available));
+      await HomeWidget.saveWidgetData<String>('expenses', MoneyFormatter.format(s.expenses));
+      await HomeWidget.saveWidgetData<String>(
+        'next',
+        next == null
+            ? 'Sin pagos próximos'
+            : 'Próximo: ${next.title} · ${DateFormat('d MMM', 'es_CO').format(next.dueAt)}',
+      );
+      await HomeWidget.updateWidget(qualifiedAndroidName: 'com.finova.finova.FinovaWidgetProvider');
+    } catch (_) {
+      // Sin widget agregado o plataforma sin soporte: no es un error para el usuario.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    ref.listen(profileProvider, (_, _) => _ensureInit());
+    ref.listen(profileProvider, (_, _) {
+      _ensureInit();
+      _syncWidget();
+    });
+    ref.listen(monthSummaryProvider, (_, _) => _syncWidget());
     ref.listen(pendingRemindersProvider, (_, next) async {
       final list = next.value;
       if (list == null) return;
       await _ensureInit();
       await ref.read(notificationServiceProvider).reschedule(list);
+      await _syncWidget();
     });
     ref.listen(budgetsProvider, (_, next) {
       final list = next.value;

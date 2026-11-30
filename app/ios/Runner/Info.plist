@@ -66,6 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>FINOVA usa la cámara para leer facturas. La imagen se procesa en tu iPhone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FINOVA lee facturas desde tus fotos. La imagen se procesa en tu iPhone.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>FINOVA usa Face ID para desbloquear la app.</string>
 	<key>CFBundleURLTypes</key>

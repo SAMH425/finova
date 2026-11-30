@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.x] — 2026-11-30 — Fases 6 (local), 7 y 8
+
+### Añadido
+- Inversiones y patrimonio neto completo (activos − pasivos), con valores reales vs estimados.
+- Reportes por periodo y exportación PDF, Excel y CSV.
+- Escáner de facturas con OCR en el dispositivo y revisión obligatoria.
+- Importación de extractos CSV sin duplicados.
+- Widget de Android.
+- Base de datos v4.
+
 ## [0.3.x] — 2026-11-30 — Fases 4 y 5 + Análisis
 
 ### Añadido

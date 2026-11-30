@@ -9,10 +9,16 @@ import '../../../core/error/failure.dart';
 import '../../../core/money/money.dart';
 import '../../../design_system/design_system.dart';
 import '../domain/finance_models.dart';
+import '../../importing/presentation/import_screen.dart' show TransactionPrefill;
 import 'finance_widgets.dart';
 
 /// Abre el registro rápido (nuevo), la edición ([existing]) o una copia ([duplicateOf]).
-Future<void> openTransactionSheet(BuildContext context, {FinTransaction? existing, FinTransaction? duplicateOf}) {
+Future<void> openTransactionSheet(
+  BuildContext context, {
+  FinTransaction? existing,
+  FinTransaction? duplicateOf,
+  TransactionPrefill? prefill,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -20,14 +26,15 @@ Future<void> openTransactionSheet(BuildContext context, {FinTransaction? existin
     showDragHandle: true,
     backgroundColor: context.palette.surface,
     constraints: const BoxConstraints(maxWidth: 560), // en PC no ocupa todo el ancho
-    builder: (_) => TransactionSheet(existing: existing, duplicateOf: duplicateOf),
+    builder: (_) => TransactionSheet(existing: existing, duplicateOf: duplicateOf, prefill: prefill),
   );
 }
 
 class TransactionSheet extends ConsumerStatefulWidget {
-  const TransactionSheet({super.key, this.existing, this.duplicateOf});
+  const TransactionSheet({super.key, this.existing, this.duplicateOf, this.prefill});
   final FinTransaction? existing;
   final FinTransaction? duplicateOf;
+  final TransactionPrefill? prefill;
 
   @override
   ConsumerState<TransactionSheet> createState() => _TransactionSheetState();
@@ -62,6 +69,13 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
       if (src.destinationAmount != null) _destAmount.text = _plain(src.destinationAmount!);
       _description.text = src.description;
       _tags.text = src.tags.join(', ');
+    }
+    final pre = widget.prefill;
+    if (src == null && pre != null) {
+      if (pre.amount != null) _amount.text = _plain(Money(pre.amount!, 'COP'));
+      _description.text = pre.description;
+      _categoryId = pre.categoryId;
+      if (pre.date != null) _date = pre.date!;
     }
   }
 

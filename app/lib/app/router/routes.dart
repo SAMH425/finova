@@ -21,6 +21,9 @@ abstract final class Routes {
   static String debt(String id) => '/debts/$id';
   static const simulator = '/simulator';
   static const goals = '/goals';
+  static const investments = '/investments';
+  static const reports = '/reports';
+  static const importCsv = '/import';
 }
 
 /// Redirección pura (testeable). [onboarded] null = el perfil aún se está cargando.

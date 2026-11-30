@@ -1,4 +1,5 @@
 import '../../../core/error/failure.dart';
+import '../../importing/domain/importers.dart';
 import 'finance_models.dart';
 
 class TransactionFilter {
@@ -40,6 +41,10 @@ abstract interface class FinanceRepository {
   Future<Result<void>> updateTransaction(String id, TransactionDraft draft);
   Future<Result<void>> deleteTransaction(String id);
   Future<Result<void>> restoreTransaction(String id);
+
+  /// Importa filas revisadas de un extracto. Omite las ya importadas antes (misma huella).
+  /// Devuelve (importadas, omitidas por duplicado).
+  Future<Result<(int, int)>> importRows(String accountId, List<ImportRow> rows);
 
   Stream<MonthSummary> watchMonthSummary(DateTime month, String baseCurrency);
 

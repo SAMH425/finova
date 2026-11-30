@@ -10,6 +10,7 @@ import '../../../core/money/money.dart';
 import '../../../design_system/design_system.dart';
 import '../domain/finance_models.dart';
 import 'finance_widgets.dart';
+import '../../importing/presentation/import_screen.dart';
 import '../../planning/presentation/calendar_screen.dart';
 import 'budgets_screen.dart';
 import 'transaction_sheet.dart';
@@ -88,7 +89,11 @@ class HomeScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    StatBlock(label: 'Patrimonio neto', value: s.netWorth, large: true),
+                    StatBlock(
+                      label: 'Patrimonio neto',
+                      value: ref.watch(wealthProvider).value?.netWorth ?? s.netWorth,
+                      large: true,
+                    ),
                     const SizedBox(height: FinovaSpacing.md),
                     StatBlock(label: 'Dinero disponible', value: s.available),
                     if (s.excludedCurrencies.isNotEmpty) ...[
@@ -302,29 +307,32 @@ class _BudgetAlert extends StatelessWidget {
 }
 
 /// Accesos a los módulos secundarios (spec §20).
-class _ToolsRow extends StatelessWidget {
+class _ToolsRow extends ConsumerWidget {
   const _ToolsRow();
 
-  static const _tools = [
-    (Icons.calendar_month_outlined, 'Calendario', Routes.calendar),
-    (Icons.donut_large_rounded, 'Presupuestos', Routes.budgets),
-    (Icons.account_balance_outlined, 'Deudas', Routes.debts),
-    (Icons.flag_outlined, 'Metas', Routes.goals),
-    (Icons.autorenew_rounded, 'Suscripciones', Routes.subscriptions),
-    (Icons.calculate_outlined, 'Simulador', Routes.simulator),
-  ];
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
+    final tools = <(IconData, String, VoidCallback)>[
+      if (scannerSupported) (Icons.document_scanner_outlined, 'Escanear', () => _scanChoice(context, ref)),
+      (Icons.calendar_month_outlined, 'Calendario', () => context.push(Routes.calendar)),
+      (Icons.donut_large_rounded, 'Presupuestos', () => context.push(Routes.budgets)),
+      (Icons.account_balance_outlined, 'Deudas', () => context.push(Routes.debts)),
+      (Icons.flag_outlined, 'Metas', () => context.push(Routes.goals)),
+      (Icons.show_chart_rounded, 'Inversiones', () => context.push(Routes.investments)),
+      (Icons.autorenew_rounded, 'Suscripciones', () => context.push(Routes.subscriptions)),
+      (Icons.calculate_outlined, 'Simulador', () => context.push(Routes.simulator)),
+      (Icons.summarize_outlined, 'Reportes', () => context.push(Routes.reports)),
+      (Icons.upload_file_outlined, 'Importar', () => context.push(Routes.importCsv)),
+    ];
     return SizedBox(
       height: 84,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: _tools.length,
+        itemCount: tools.length,
         separatorBuilder: (_, _) => const SizedBox(width: FinovaSpacing.sm),
         itemBuilder: (context, i) {
-          final (icon, label, route) = _tools[i];
+          final (icon, label, onTap) = tools[i];
           return SizedBox(
             width: 84,
             child: Material(
@@ -335,7 +343,7 @@ class _ToolsRow extends StatelessWidget {
               ),
               child: InkWell(
                 borderRadius: BorderRadius.circular(FinovaRadius.lg),
-                onTap: () => context.push(route),
+                onTap: onTap,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -350,5 +358,31 @@ class _ToolsRow extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Future<void> _scanChoice(BuildContext context, WidgetRef ref) async {
+    final camera = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: const Text('Tomar foto de la factura'),
+              onTap: () => Navigator.pop(c, true),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Elegir de la galería'),
+              onTap: () => Navigator.pop(c, false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (camera == null || !context.mounted) return;
+    await scanReceipt(context, ref, camera: camera);
   }
 }
