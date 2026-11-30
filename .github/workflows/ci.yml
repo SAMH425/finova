@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+env:
+  # Versión visible 0.3.N y número de compilación N = número de ejecución de CI.
+  # La app compara N con la última release para saber si hay actualización.
+  BUILD_NAME: 0.3.${{ github.run_number }}
+  BUILD_NUMBER: ${{ github.run_number }}
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -28,7 +34,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: flutter build apk --release
+      - name: Comprobar clave de firma
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          FINOVA_KEYSTORE_BASE64: ${{ secrets.FINOVA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$FINOVA_KEYSTORE_BASE64" ]; then
+            echo "::error::Falta el secreto FINOVA_KEYSTORE_BASE64. Sin él las actualizaciones no se pueden instalar encima."
+            exit 1
+          fi
+      - name: Compilar APK
+        env:
+          FINOVA_KEYSTORE_BASE64: ${{ secrets.FINOVA_KEYSTORE_BASE64 }}
+        run: flutter build apk --release --build-name=$BUILD_NAME --build-number=$BUILD_NUMBER
       - run: cp build/app/outputs/flutter-apk/app-release.apk finova.apk
       - uses: actions/upload-artifact@v5
         with:
@@ -48,7 +66,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - run: flutter build windows --release
+      - run: flutter build windows --release --build-name=${{ env.BUILD_NAME }} --build-number=${{ env.BUILD_NUMBER }}
       - name: Empaquetar
         shell: pwsh
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath finova-windows.zip
@@ -56,6 +74,32 @@ jobs:
         with:
           name: finova-windows
           path: app/finova-windows.zip
+
+  ios:
+    # IPA sin firmar: se instala con AltStore o Sideloadly. No bloquea la publicación si falla.
+    runs-on: macos-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter build ios --release --no-codesign --build-name=$BUILD_NAME --build-number=$BUILD_NUMBER
+      - name: Empaquetar IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr finova.ipa Payload
+      - uses: actions/upload-artifact@v5
+        with:
+          name: finova-ios
+          path: app/finova.ipa
 
   sql:
     runs-on: ubuntu-latest
@@ -67,22 +111,28 @@ jobs:
           PG_BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" bash supabase/tests/run_local.sh
 
   release:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [android, windows, sql]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.android.result == 'success' && needs.windows.result == 'success' && needs.sql.result == 'success'
+    needs: [android, windows, ios, sql]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v5
         with:
           path: dist
           merge-multiple: true
-      - name: Publicar versión "latest"
+      - name: Publicar versión
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist/finova.apk dist/finova-windows.zip \
-            --title "FINOVA (última versión)" --latest \
-            --notes "Generado automáticamente desde ${GITHUB_SHA::7}.
-          - Android: instala finova.apk.
-          - PC (Windows): descomprime finova-windows.zip y abre finova.exe."
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          IOS_NOTE="- iPhone: no disponible en esta versión."
+          [ -f dist/finova.ipa ] && IOS_NOTE="- iPhone: finova.ipa (sin firmar; instálalo con AltStore o Sideloadly)."
+          gh release create "v$BUILD_NAME" dist/* --title "FINOVA $BUILD_NAME" --latest --notes "Versión $BUILD_NAME (compilación $BUILD_NUMBER, ${GITHUB_SHA::7}).
+
+          - Android: finova.apk. Las siguientes versiones llegan solas dentro de la app.
+          - PC (Windows): descomprime finova-windows.zip y abre finova.exe. Se actualiza solo.
+          $IOS_NOTE"
+          # Conserva solo las 10 versiones más recientes.
+          gh release list --limit 100 --json tagName --jq '.[10:][].tagName' | while read t; do
+            gh release delete "$t" --yes --cleanup-tag || true
+          done

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.x] — 2026-11-30 — Actualizaciones automáticas, presupuestos, copias y bloqueo
+
+### Añadido
+- Actualizaciones dentro de la app (Android y Windows) desde GitHub Releases.
+- Presupuestos mensuales (general o por categoría) con alertas 50/75/90/100 %.
+- Categorías propias y etiquetas.
+- Copia de seguridad: exportar y restaurar.
+- Bloqueo con PIN y huella/rostro.
+- Versión para iPhone (IPA sin firmar).
+- Migración de base de datos v2 con prueba oficial de Drift.
+
+### Cambiado
+- Repositorio público (solo código; los datos siguen en el dispositivo).
+- Android pide Internet únicamente para buscar actualizaciones.
+- Firma Android estable (requisito para instalar actualizaciones encima).
+
 ## [0.2.0] — 2026-11-30 — Local primero + núcleo financiero
 
 ### Cambiado

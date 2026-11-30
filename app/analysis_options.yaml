@@ -9,6 +9,7 @@ analyzer:
     missing_return: error
     unawaited_futures: warning
   exclude:
+    - test/generated_migrations/**
     - build/**
     - android/**
     - ios/**

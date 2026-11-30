@@ -16,6 +16,11 @@ class LocalProfile extends Table {
   TextColumn get timezone => text().withDefault(const Constant('America/Bogota'))();
   TextColumn get theme => text().withDefault(const Constant('system'))();
   DateTimeColumn get onboardedAt => dateTime().nullable()();
+  // v2: bloqueo de la app (PIN guardado como hash PBKDF2 con sal) y actualizaciones.
+  TextColumn get pinHash => text().nullable()();
+  TextColumn get pinSalt => text().nullable()();
+  BoolColumn get biometricsEnabled => boolean().withDefault(const Constant(false))();
+  BoolColumn get autoUpdate => boolean().withDefault(const Constant(true))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -111,6 +116,45 @@ class Transactions extends Table {
   ];
 }
 
+@DataClassName('TagRow')
+class Tags extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get name => text().withLength(min: 1, max: 30)();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DataClassName('TransactionTagRow')
+class TransactionTags extends Table {
+  TextColumn get transactionId => text().references(Transactions, #id, onDelete: KeyAction.cascade)();
+  TextColumn get tagId => text().references(Tags, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {transactionId, tagId};
+}
+
+/// Presupuesto mensual: por categoría o general (category_id NULL = todos los gastos).
+@DataClassName('BudgetRow')
+class Budgets extends Table {
+  TextColumn get id => text().clientDefault(newId)();
+  TextColumn get spaceId => text().references(FinancialSpaces, #id)();
+  TextColumn get categoryId => text().nullable().references(Categories, #id)();
+  TextColumn get currency => text().withLength(min: 3, max: 3)();
+  IntColumn get limitMinor => integer()();
+  TextColumn get period => text().withDefault(const Constant('month'))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (limit_minor > 0)', "CHECK (period IN ('week', 'month', 'year'))"];
+}
+
 /// Categorías del sistema (spec §6). Datos de configuración, no datos ficticios.
 const systemCategories = <(String key, String kind, String name, String icon)>[
   ('income.salary', 'income', 'Salario', 'briefcase'),
@@ -131,12 +175,14 @@ const systemCategories = <(String key, String kind, String name, String icon)>[
   ('expense.other', 'expense', 'Otros', 'more'),
 ];
 
-@DriftDatabase(tables: [LocalProfile, FinancialSpaces, Accounts, Categories, Transactions])
+@DriftDatabase(
+  tables: [LocalProfile, FinancialSpaces, Accounts, Categories, Transactions, Tags, TransactionTags, Budgets],
+)
 class FinovaDatabase extends _$FinovaDatabase {
   FinovaDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'finova'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -147,6 +193,7 @@ class FinovaDatabase extends _$FinovaDatabase {
       );
       await m.database.customStatement('CREATE INDEX idx_tx_account ON transactions(account_id)');
       await m.database.customStatement('CREATE INDEX idx_tx_dest ON transactions(destination_account_id)');
+      await _createV2Indexes(m);
       await into(localProfile).insert(const LocalProfileCompanion());
       await into(
         financialSpaces,
@@ -160,10 +207,29 @@ class FinovaDatabase extends _$FinovaDatabase {
         }
       });
     },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(localProfile, localProfile.pinHash);
+        await m.addColumn(localProfile, localProfile.pinSalt);
+        await m.addColumn(localProfile, localProfile.biometricsEnabled);
+        await m.addColumn(localProfile, localProfile.autoUpdate);
+        await m.createTable(tags);
+        await m.createTable(transactionTags);
+        await m.createTable(budgets);
+        await _createV2Indexes(m);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  Future<void> _createV2Indexes(Migrator m) async {
+    await m.database.customStatement('CREATE UNIQUE INDEX uq_tag_name ON tags(space_id, lower(name))');
+    await m.database.customStatement(
+      "CREATE UNIQUE INDEX uq_budget_category ON budgets(space_id, coalesce(category_id, ''), period) WHERE archived = 0",
+    );
+  }
 
   /// Id fijo del espacio personal local; facilita la futura sincronización (se remapea al subir).
   static const personalSpaceId = '00000000-0000-0000-0000-00000000f1a0';

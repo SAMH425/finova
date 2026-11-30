@@ -165,6 +165,21 @@ class LocalFinanceRepository implements FinanceRepository {
   );
 
   @override
+  Future<Result<void>> archiveCategory(String id) => _guard(() async {
+    final cat = await (_db.select(_db.categories)..where((c) => c.id.equals(id))).getSingleOrNull();
+    if (cat == null) throw const NotFoundFailure('La categoría no existe.');
+    if (cat.systemKey != null) throw const ValidationFailure('Las categorías del sistema no se pueden eliminar.');
+    if (cat.spaceId != spaceId) throw const NotFoundFailure('La categoría no existe.');
+    // Se archiva (no se borra) para conservar el historial de movimientos que la usan.
+    await (_db.update(
+      _db.categories,
+    )..where((c) => c.id.equals(id))).write(const CategoriesCompanion(archived: Value(true)));
+    await (_db.update(
+      _db.budgets,
+    )..where((b) => b.categoryId.equals(id))).write(const BudgetsCompanion(archived: Value(true)));
+  });
+
+  @override
   Future<Result<Category>> createCategory(CategoryKind kind, String name) => _guard(() async {
     final n = name.trim();
     if (n.isEmpty || n.length > 40) throw const ValidationFailure('El nombre debe tener entre 1 y 40 caracteres.');
@@ -249,6 +264,7 @@ class LocalFinanceRepository implements FinanceRepository {
     final c = await _validated(draft);
     final id = newId();
     await _db.into(_db.transactions).insert(c.copyWith(id: Value(id)));
+    await _setTags(id, draft.tags);
     return id;
   });
 
@@ -257,6 +273,7 @@ class LocalFinanceRepository implements FinanceRepository {
     await _txRow(id);
     final c = await _validated(draft);
     await (_db.update(_db.transactions)..where((t) => t.id.equals(id))).write(c);
+    await _setTags(id, draft.tags);
   });
 
   @override
@@ -308,23 +325,28 @@ class LocalFinanceRepository implements FinanceRepository {
     final q = f.query.trim().toLowerCase();
     if (q.isNotEmpty) {
       where.add(
-        "(lower(t.description) LIKE ? ESCAPE '\\' OR lower(c.name) LIKE ? ESCAPE '\\' OR lower(a.name) LIKE ? ESCAPE '\\')",
+        "(lower(t.description) LIKE ? ESCAPE '\\' OR lower(c.name) LIKE ? ESCAPE '\\' OR lower(a.name) LIKE ? ESCAPE '\\' "
+        'OR EXISTS (SELECT 1 FROM transaction_tags tt JOIN tags g ON g.id = tt.tag_id '
+        "WHERE tt.transaction_id = t.id AND lower(g.name) LIKE ? ESCAPE '\\'))",
       );
       final like = '%${q.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_')}%';
-      vars.addAll([Variable.withString(like), Variable.withString(like), Variable.withString(like)]);
+      vars.addAll(List.generate(4, (_) => Variable.withString(like)));
     }
     return _db
         .customSelect(
           'SELECT t.*, a.name AS account_name, d.name AS dest_name, d.currency AS dest_currency, '
-          'c.name AS category_name, c.icon AS category_icon '
+          'c.name AS category_name, c.icon AS category_icon, '
+          '(SELECT group_concat(g.name, char(31)) FROM transaction_tags tt JOIN tags g ON g.id = tt.tag_id '
+          'WHERE tt.transaction_id = t.id) AS tag_names '
           'FROM transactions t JOIN accounts a ON a.id = t.account_id '
           'LEFT JOIN accounts d ON d.id = t.destination_account_id '
           'LEFT JOIN categories c ON c.id = t.category_id '
           'WHERE ${where.join(' AND ')} ORDER BY t.occurred_at DESC, t.created_at DESC LIMIT 500',
           variables: vars,
-          readsFrom: {_db.transactions, _db.accounts, _db.categories},
+          readsFrom: {_db.transactions, _db.accounts, _db.categories, _db.tags, _db.transactionTags},
         )
         .map((r) {
+          final tagNames = r.readNullable<String>('tag_names');
           final currency = r.read<String>('currency');
           final destMinor = r.readNullable<int>('destination_amount_minor');
           return FinTransaction(
@@ -341,10 +363,141 @@ class LocalFinanceRepository implements FinanceRepository {
             categoryIcon: r.readNullable<String>('category_icon'),
             description: r.read<String>('description'),
             occurredAt: r.read<DateTime>('occurred_at'),
+            tags: tagNames == null ? const [] : (tagNames.split('\u001f')..sort()),
           );
         })
         .watch();
   }
+
+  // ─────────────────────────── Etiquetas ─────────────────────────
+
+  static List<String> _normalizeTags(List<String> raw) {
+    final seen = <String>{};
+    final out = <String>[];
+    for (final t in raw) {
+      final n = t.trim().replaceAll(RegExp(r'^#'), '');
+      if (n.isEmpty) continue;
+      if (n.length > 30) throw const ValidationFailure('Cada etiqueta puede tener máximo 30 caracteres.');
+      if (seen.add(n.toLowerCase())) out.add(n);
+    }
+    if (out.length > 10) throw const ValidationFailure('Máximo 10 etiquetas por movimiento.');
+    return out;
+  }
+
+  Future<void> _setTags(String txId, List<String> raw) async {
+    final names = _normalizeTags(raw);
+    await (_db.delete(_db.transactionTags)..where((t) => t.transactionId.equals(txId))).go();
+    for (final name in names) {
+      final existing = await _db
+          .customSelect(
+            'SELECT id FROM tags WHERE space_id = ? AND lower(name) = lower(?)',
+            variables: [Variable.withString(spaceId), Variable.withString(name)],
+          )
+          .getSingleOrNull();
+      final tagId = existing?.read<String>('id') ?? newId();
+      if (existing == null) {
+        await _db.into(_db.tags).insert(TagsCompanion.insert(id: Value(tagId), spaceId: spaceId, name: name));
+      }
+      await _db.into(_db.transactionTags).insert(TransactionTagsCompanion.insert(transactionId: txId, tagId: tagId));
+    }
+    // Etiquetas sin uso se eliminan para no acumular basura.
+    await _db.customUpdate(
+      'DELETE FROM tags WHERE space_id = ? AND id NOT IN (SELECT tag_id FROM transaction_tags)',
+      variables: [Variable.withString(spaceId)],
+      updates: {_db.tags},
+      updateKind: UpdateKind.delete,
+    );
+  }
+
+  @override
+  Stream<List<String>> watchTagNames() => _db
+      .customSelect(
+        'SELECT g.name FROM tags g WHERE g.space_id = ? ORDER BY lower(g.name)',
+        variables: [Variable.withString(spaceId)],
+        readsFrom: {_db.tags},
+      )
+      .map((r) => r.read<String>('name'))
+      .watch();
+
+  // ──────────────────────── Presupuestos ─────────────────────────
+
+  @override
+  Stream<List<Budget>> watchBudgets(DateTime month, String currency) {
+    final from = DateTime(month.year, month.month);
+    final to = DateTime(month.year, month.month + 1);
+    return _db
+        .customSelect(
+          'SELECT b.id, b.category_id, b.limit_minor, c.name AS category_name, c.icon AS category_icon, '
+          "(SELECT COALESCE(SUM(CASE WHEN t.type = 'refund' THEN -t.amount_minor ELSE t.amount_minor END), 0) "
+          'FROM transactions t WHERE t.space_id = b.space_id AND t.deleted_at IS NULL '
+          "AND t.status = 'cleared' AND t.currency = b.currency "
+          "AND t.type IN ('expense', 'debt_payment', 'refund') "
+          'AND t.occurred_at >= ? AND t.occurred_at < ? '
+          'AND (b.category_id IS NULL OR t.category_id = b.category_id)) AS spent_minor '
+          'FROM budgets b LEFT JOIN categories c ON c.id = b.category_id '
+          'WHERE b.space_id = ? AND b.archived = 0 AND b.currency = ? '
+          'ORDER BY b.category_id IS NOT NULL, c.name',
+          variables: [
+            Variable.withDateTime(from),
+            Variable.withDateTime(to),
+            Variable.withString(spaceId),
+            Variable.withString(currency),
+          ],
+          readsFrom: {_db.budgets, _db.transactions, _db.categories},
+        )
+        .map(
+          (r) => Budget(
+            id: r.read<String>('id'),
+            categoryId: r.readNullable<String>('category_id'),
+            categoryName: r.readNullable<String>('category_name'),
+            categoryIcon: r.readNullable<String>('category_icon'),
+            limit: Money.fromMinor(r.read<int>('limit_minor'), currency),
+            spent: Money.fromMinor(r.read<int>('spent_minor'), currency),
+          ),
+        )
+        .watch();
+  }
+
+  @override
+  Future<Result<void>> saveBudget(BudgetDraft draft, {String? id}) => _guard(() async {
+    if (draft.limit.minor <= 0) throw const ValidationFailure('El límite debe ser mayor que cero.', field: 'limit');
+    if (draft.categoryId != null) {
+      final cat = await (_db.select(_db.categories)..where((c) => c.id.equals(draft.categoryId!))).getSingleOrNull();
+      if (cat == null || cat.kind != 'expense') throw const ValidationFailure('Elige una categoría de gasto.');
+    }
+    final dup = await _db
+        .customSelect(
+          "SELECT id FROM budgets WHERE space_id = ? AND archived = 0 AND coalesce(category_id, '') = ? AND id <> ?",
+          variables: [
+            Variable.withString(spaceId),
+            Variable.withString(draft.categoryId ?? ''),
+            Variable.withString(id ?? ''),
+          ],
+        )
+        .get();
+    if (dup.isNotEmpty) throw const ConflictFailure('Ya tienes un presupuesto para esa categoría.');
+    final companion = BudgetsCompanion(
+      categoryId: Value(draft.categoryId),
+      currency: Value(draft.limit.currency),
+      limitMinor: Value(draft.limit.minor),
+    );
+    if (id == null) {
+      await _db.into(_db.budgets).insert(companion.copyWith(spaceId: Value(spaceId)));
+    } else {
+      final n = await (_db.update(
+        _db.budgets,
+      )..where((b) => b.id.equals(id) & b.spaceId.equals(spaceId))).write(companion);
+      if (n == 0) throw const NotFoundFailure('El presupuesto no existe.');
+    }
+  });
+
+  @override
+  Future<Result<void>> archiveBudget(String id) => _guard(() async {
+    final n = await (_db.update(
+      _db.budgets,
+    )..where((b) => b.id.equals(id) & b.spaceId.equals(spaceId))).write(const BudgetsCompanion(archived: Value(true)));
+    if (n == 0) throw const NotFoundFailure('El presupuesto no existe.');
+  });
 
   // ─────────────────────────── Resumen ───────────────────────────
 

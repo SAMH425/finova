@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:drift/native.dart';
 import 'package:finova/core/error/failure.dart';
 import 'package:finova/core/money/money.dart';
+import 'package:finova/data/local/backup_service.dart';
 import 'package:finova/data/local/database.dart';
 import 'package:finova/data/local/local_finance_repository.dart';
 import 'package:finova/data/local/local_profile_repository.dart';
@@ -264,9 +265,159 @@ void main() {
     expect(await repo.watchAccounts(includeArchived: true).first, isEmpty);
     expect(await repo.watchCategories().first, hasLength(16), reason: 'las del sistema se conservan');
   });
+
+  group('etiquetas', () {
+    TransactionDraft tagged(List<String> tags) => TransactionDraft(
+      type: TxType.expense,
+      accountId: bank,
+      amount: cop(1000),
+      categoryId: food,
+      occurredAt: DateTime(2026, 11, 3),
+      tags: tags,
+    );
+
+    test('se normalizan, no se duplican y se buscan', () async {
+      final id = ok(await repo.createTransaction(tagged([' #Viaje ', 'viaje', 'Cartagena', ''])));
+      final tx = (await repo.watchTransactions(const TransactionFilter()).first).single;
+      expect(tx.tags, ['Cartagena', 'Viaje']);
+      expect(await repo.watchTagNames().first, ['Cartagena', 'Viaje']);
+      expect(await repo.watchTransactions(const TransactionFilter(query: 'cartag')).first, hasLength(1));
+
+      ok(await repo.updateTransaction(id, tagged(['Viaje'])));
+      expect(await repo.watchTagNames().first, ['Viaje'], reason: 'etiquetas sin uso se eliminan');
+    });
+
+    test('límites de etiquetas', () async {
+      expect(err(await repo.createTransaction(tagged(['x' * 31]))), isA<ValidationFailure>());
+      expect(err(await repo.createTransaction(tagged([for (var i = 0; i < 11; i++) 't$i']))), isA<ValidationFailure>());
+      expect(await repo.watchTransactions(const TransactionFilter()).first, isEmpty, reason: 'rollback completo');
+    });
+  });
+
+  group('presupuestos', () {
+    test('gastado por categoría y general, con reembolsos y límites de mes', () async {
+      ok(await repo.saveBudget(BudgetDraft(categoryId: food, limit: cop(400000))));
+      ok(await repo.saveBudget(BudgetDraft(limit: cop(1000000))));
+      final transport = (await repo.watchCategories().first).firstWhere((c) => c.name == 'Transporte').id;
+      ok(await repo.createTransaction(draft(TxType.expense, bank, 300000, cat: food)));
+      ok(await repo.createTransaction(draft(TxType.refund, bank, 20000, cat: food)));
+      ok(await repo.createTransaction(draft(TxType.expense, card, 200000, cat: transport)));
+      ok(await repo.createTransaction(draft(TxType.transfer, bank, 900000, dest: savings)));
+      ok(await repo.createTransaction(draft(TxType.expense, bank, 999999, cat: food, at: DateTime(2026, 12, 1))));
+
+      final list = await repo.watchBudgets(DateTime(2026, 11, 15), 'COP').first;
+      final general = list.firstWhere((b) => b.categoryId == null);
+      final foodB = list.firstWhere((b) => b.categoryId == food);
+      expect(general.spent, cop(480000), reason: 'todos los gastos menos reembolsos; sin transferencias ni diciembre');
+      expect(foodB.spent, cop(280000));
+      expect(foodB.percent, 70);
+      expect(foodB.reachedThreshold, 50);
+      expect(foodB.remaining, cop(120000));
+    });
+
+    test('umbrales 50/75/90/100', () {
+      Budget b(num spent) => Budget(id: 'x', limit: cop(100), spent: cop(spent));
+      expect(b(49).reachedThreshold, isNull);
+      expect(b(50).reachedThreshold, 50);
+      expect(b(89.99).reachedThreshold, 75);
+      expect(b(90).reachedThreshold, 90);
+      expect(b(150).reachedThreshold, 100);
+      expect(b(150).percent, 150);
+    });
+
+    test('validaciones, duplicados y archivado', () async {
+      expect(err(await repo.saveBudget(BudgetDraft(limit: cop(0)))), isA<ValidationFailure>());
+      expect(err(await repo.saveBudget(BudgetDraft(categoryId: salary, limit: cop(1)))), isA<ValidationFailure>());
+      ok(await repo.saveBudget(BudgetDraft(categoryId: food, limit: cop(1))));
+      expect(err(await repo.saveBudget(BudgetDraft(categoryId: food, limit: cop(2)))), isA<ConflictFailure>());
+      final b = (await repo.watchBudgets(DateTime(2026, 11), 'COP').first).single;
+      ok(
+        await repo.saveBudget(
+          BudgetDraft(categoryId: food, limit: cop(5)),
+          id: b.id,
+        ),
+      );
+      expect((await repo.watchBudgets(DateTime(2026, 11), 'COP').first).single.limit, cop(5));
+      ok(await repo.archiveBudget(b.id));
+      expect(await repo.watchBudgets(DateTime(2026, 11), 'COP').first, isEmpty);
+    });
+  });
+
+  test('categorías: no se borran las del sistema; archivar una propia archiva su presupuesto', () async {
+    expect(err(await repo.archiveCategory(food)), isA<ValidationFailure>());
+    final pets = ok(await repo.createCategory(CategoryKind.expense, 'Mascotas'));
+    ok(await repo.saveBudget(BudgetDraft(categoryId: pets.id, limit: cop(10))));
+    ok(await repo.createTransaction(draft(TxType.expense, bank, 5, cat: pets.id)));
+    ok(await repo.archiveCategory(pets.id));
+    expect((await repo.watchCategories().first).any((c) => c.id == pets.id), isFalse);
+    expect(await repo.watchBudgets(DateTime(2026, 11), 'COP').first, isEmpty);
+    expect(
+      (await repo.watchTransactions(const TransactionFilter()).first).single.categoryName,
+      'Mascotas',
+      reason: 'el historial conserva la categoría',
+    );
+  });
+
+  group('copia de seguridad', () {
+    test('exportar → borrar → restaurar deja todo igual', () async {
+      ok(await repo.createTransaction(draft(TxType.expense, bank, 300000, cat: food).withTags(['Viaje'])));
+      ok(await repo.createTransaction(draft(TxType.transfer, bank, 100000, dest: savings)));
+      ok(await repo.saveBudget(BudgetDraft(categoryId: food, limit: cop(500000))));
+      ok(await repo.createCategory(CategoryKind.expense, 'Mascotas'));
+      final profiles = LocalProfileRepository(db);
+      ok(await profiles.completeOnboarding(displayName: 'Ana', currency: 'COP', timezone: 'America/Bogota'));
+      ok(await profiles.setPin('1234'));
+
+      final backup = BackupService(db);
+      final json = await backup.exportJson();
+      expect(json, isNot(contains('pinHash')), reason: 'el PIN nunca se exporta');
+      final before = await balances();
+
+      ok(await profiles.eraseAll());
+      expect(await repo.watchAccounts().first, isEmpty);
+
+      final summary = ok(await backup.importJson(json));
+      expect(summary.accounts, 3);
+      expect(summary.transactions, 2);
+      final after = await balances();
+      for (final id in before.keys) {
+        expect(after[id]!.balance, before[id]!.balance);
+      }
+      expect((await repo.watchTransactions(const TransactionFilter(query: 'viaje')).first), hasLength(1));
+      expect(await repo.watchBudgets(DateTime(2026, 11), 'COP').first, hasLength(1));
+      expect((await repo.watchCategories().first).any((c) => c.name == 'Mascotas'), isTrue);
+      final p = await profiles.watch().first;
+      expect(p.displayName, 'Ana');
+      expect(p.onboarded, isTrue);
+    });
+
+    test('archivos inválidos no cambian nada', () async {
+      final backup = BackupService(db);
+      ok(await repo.createTransaction(draft(TxType.expense, bank, 1, cat: food)));
+      expect(err(await backup.importJson('no es json')), isA<ValidationFailure>());
+      expect(err(await backup.importJson('{"app":"otra","formatVersion":1}')), isA<ValidationFailure>());
+      expect(err(await backup.importJson('{"app":"finova","formatVersion":99}')).message, contains('versión'));
+      expect(
+        err(await backup.importJson('{"app":"finova","formatVersion":1,"accounts":[{"id":"x"}]}')),
+        isA<UnexpectedFailure>(),
+      );
+      expect(await repo.watchTransactions(const TransactionFilter()).first, hasLength(1), reason: 'rollback');
+    });
+  });
 }
 
 extension on TransactionDraft {
+  TransactionDraft withTags(List<String> t) => TransactionDraft(
+    type: type,
+    accountId: accountId,
+    destinationAccountId: destinationAccountId,
+    amount: amount,
+    categoryId: categoryId,
+    description: description,
+    occurredAt: occurredAt,
+    tags: t,
+  );
+
   TransactionDraft copyWithDescription(String d) => TransactionDraft(
     type: type,
     accountId: accountId,

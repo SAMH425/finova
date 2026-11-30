@@ -4,3 +4,4 @@
 key.properties
 supabase/.temp/
 supabase/.branches/
+*.p12

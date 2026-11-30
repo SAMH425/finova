@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -15,7 +17,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.finova.finova"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -29,11 +30,33 @@ android {
         versionName = flutter.versionName
     }
 
+    // Firma estable: todas las versiones deben firmarse con la MISMA clave o Android
+    // rechaza instalar una actualización encima. La clave llega por el secreto de GitHub
+    // FINOVA_KEYSTORE_BASE64 (nunca se sube al repositorio). Sin ella se usa la de depuración.
+    val keystoreB64 = System.getenv("FINOVA_KEYSTORE_BASE64")
+    val releaseKeystore = if (!keystoreB64.isNullOrBlank()) {
+        val f = layout.buildDirectory.file("finova-release.p12").get().asFile
+        f.parentFile.mkdirs()
+        f.writeBytes(Base64.getMimeDecoder().decode(keystoreB64))
+        f
+    } else null
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storeType = "PKCS12"
+                storePassword = System.getenv("FINOVA_KEYSTORE_PASSWORD") ?: "finova-release"
+                keyAlias = "finova"
+                keyPassword = System.getenv("FINOVA_KEYSTORE_PASSWORD") ?: "finova-release"
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystore != null) signingConfigs.getByName("release")
+                            else signingConfigs.getByName("debug")
         }
     }
 }

@@ -8,7 +8,9 @@ import '../../../app/providers.dart';
 import '../../../app/router/routes.dart';
 import '../../../core/money/money.dart';
 import '../../../design_system/design_system.dart';
+import '../domain/finance_models.dart';
 import 'finance_widgets.dart';
+import 'budgets_screen.dart';
 import 'transaction_sheet.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -27,6 +29,8 @@ class HomeScreen extends ConsumerWidget {
     final summary = ref.watch(monthSummaryProvider);
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final recent = ref.watch(recentTransactionsProvider).value ?? const [];
+    final budgets = ref.watch(budgetsProvider).value ?? const [];
+    final alerts = budgets.where((b) => (b.reachedThreshold ?? 0) >= 90).toList();
     final p = context.palette;
     final month = toBeginningOfSentenceCase(DateFormat('MMMM', 'es_CO').format(now));
 
@@ -107,6 +111,21 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              for (final b in alerts) ...[const SizedBox(height: FinovaSpacing.sm), _BudgetAlert(budget: b)],
+              _SectionTitle(
+                'Presupuestos',
+                action: TextButton(
+                  onPressed: () => context.push(Routes.budgets),
+                  child: Text(budgets.isEmpty ? 'Crear' : 'Ver todos'),
+                ),
+              ),
+              if (budgets.isEmpty)
+                Text('Pon un límite mensual y te avisamos al 50, 75, 90 y 100 %.', style: context.text.bodySmall)
+              else
+                for (final b in budgets.take(3)) ...[
+                  BudgetCard(budget: b, onTap: () => context.push(Routes.budgets)),
+                  const SizedBox(height: FinovaSpacing.sm),
+                ],
               if (s.topCategories.isNotEmpty) ...[
                 _SectionTitle('Dónde se va el dinero'),
                 FinovaCard(
@@ -216,6 +235,43 @@ class _CategoryBar extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BudgetAlert extends StatelessWidget {
+  const _BudgetAlert({required this.budget});
+  final Budget budget;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = budgetColor(context, budget);
+    final over = budget.percent >= 100;
+    final target = budget.categoryId == null ? 'general' : 'de ${budget.name}';
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(FinovaSpacing.sm),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(FinovaRadius.md),
+          border: Border.all(color: color.withValues(alpha: 0.4)),
+        ),
+        child: Row(
+          children: [
+            Icon(over ? Icons.error_outline_rounded : Icons.warning_amber_rounded, color: color),
+            const SizedBox(width: FinovaSpacing.sm),
+            Expanded(
+              child: Text(
+                over
+                    ? 'Superaste el presupuesto $target (${budget.percent} %).'
+                    : 'Llevas el ${budget.percent} % del presupuesto $target.',
+                style: context.text.bodyMedium,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

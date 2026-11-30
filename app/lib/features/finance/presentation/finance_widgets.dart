@@ -83,6 +83,7 @@ class TransactionTile extends StatelessWidget {
       if (tx.type == TxType.transfer) 'Transferencia' else tx.categoryName ?? tx.type.label,
       if (tx.type != TxType.transfer) tx.accountName,
       DateFormat('d MMM', 'es_CO').format(tx.occurredAt),
+      for (final t in tx.tags) '#$t',
     ].join(' · ');
     final color = switch (tx.type) {
       TxType.income || TxType.refund => p.positive,

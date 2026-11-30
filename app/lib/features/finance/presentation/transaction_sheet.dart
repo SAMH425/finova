@@ -37,6 +37,7 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
   final _amount = TextEditingController();
   final _destAmount = TextEditingController();
   final _description = TextEditingController();
+  final _tags = TextEditingController();
   late TxType _type;
   String? _accountId;
   String? _destId;
@@ -60,6 +61,7 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
       _amount.text = _plain(src.amount);
       if (src.destinationAmount != null) _destAmount.text = _plain(src.destinationAmount!);
       _description.text = src.description;
+      _tags.text = src.tags.join(', ');
     }
   }
 
@@ -70,6 +72,7 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
     _amount.dispose();
     _destAmount.dispose();
     _description.dispose();
+    _tags.dispose();
     super.dispose();
   }
 
@@ -92,6 +95,7 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
           : null,
       categoryId: _type.categoryKind == null ? null : _categoryId,
       description: _description.text,
+      tags: _tags.text.split(','),
       occurredAt: _date,
     );
 
@@ -293,6 +297,13 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
             ],
             const SizedBox(height: FinovaSpacing.md),
             FinovaTextField(label: 'Descripción (opcional)', controller: _description),
+            const SizedBox(height: FinovaSpacing.sm),
+            FinovaTextField(
+              key: const Key('tx.tags'),
+              label: 'Etiquetas, separadas por coma (opcional)',
+              controller: _tags,
+            ),
+            _TagSuggestions(controller: _tags),
             const SizedBox(height: FinovaSpacing.xs),
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -342,6 +353,42 @@ class _AccountPicker extends StatelessWidget {
           ),
       ],
       onChanged: (v) => v == null ? null : onChanged(v),
+    );
+  }
+}
+
+/// Etiquetas usadas antes, para agregarlas con un toque.
+class _TagSuggestions extends ConsumerWidget {
+  const _TagSuggestions({required this.controller});
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final all = ref.watch(tagNamesProvider).value ?? const <String>[];
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final current = value.text.split(',').map((t) => t.trim().toLowerCase()).toSet();
+        final options = all.where((t) => !current.contains(t.toLowerCase())).take(8).toList();
+        if (options.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: FinovaSpacing.xs),
+          child: Wrap(
+            spacing: FinovaSpacing.xs,
+            children: [
+              for (final t in options)
+                ActionChip(
+                  label: Text('#$t'),
+                  onPressed: () {
+                    final parts = controller.text.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList()
+                      ..add(t);
+                    controller.text = parts.join(', ');
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

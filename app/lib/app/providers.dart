@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/update/update_service.dart';
+import '../data/local/backup_service.dart';
 import '../data/local/database.dart';
 import '../data/local/local_finance_repository.dart';
 import '../data/local/local_profile_repository.dart';
@@ -62,3 +64,14 @@ final monthSummaryProvider = StreamProvider<MonthSummary>((ref) {
   final now = ref.watch(clockProvider)();
   return ref.watch(financeRepositoryProvider).watchMonthSummary(now, ref.watch(baseCurrencyProvider));
 });
+
+final budgetsProvider = StreamProvider<List<Budget>>((ref) {
+  final now = ref.watch(clockProvider)();
+  return ref.watch(financeRepositoryProvider).watchBudgets(now, ref.watch(baseCurrencyProvider));
+});
+
+final tagNamesProvider = StreamProvider<List<String>>((ref) => ref.watch(financeRepositoryProvider).watchTagNames());
+
+final backupServiceProvider = Provider<BackupService>((ref) => BackupService(ref.watch(databaseProvider)));
+
+final updateServiceProvider = Provider<UpdateService>((ref) => UpdateService());

@@ -4,6 +4,7 @@ import 'package:finova/app/finova_app.dart';
 import 'package:finova/app/providers.dart';
 import 'package:finova/app/router/routes.dart';
 import 'package:finova/data/local/database.dart';
+import 'package:finova/data/local/local_profile_repository.dart';
 import 'package:finova/features/finance/presentation/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,8 +12,13 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pruebas de flujo completo contra una base SQLite real en memoria (sin fakes).
-Future<FinovaDatabase> pumpApp(WidgetTester tester, {Size size = const Size(430, 1000)}) async {
+Future<FinovaDatabase> pumpApp(
+  WidgetTester tester, {
+  Size size = const Size(430, 1000),
+  Future<void> Function(FinovaDatabase db)? seed,
+}) async {
   final db = FinovaDatabase(NativeDatabase.memory());
+  if (seed != null) await tester.runAsync(() => seed(db));
   // No se cierra la BD en memoria: en el reloj falso de las pruebas de widgets, close() espera
   // a temporizadores de Drift que nunca avanzan. Se libera al terminar el proceso de pruebas.
   addTearDown(() async {
@@ -37,9 +43,9 @@ Future<FinovaDatabase> pumpApp(WidgetTester tester, {Size size = const Size(430,
 }
 
 /// Las consultas de Drift resuelven fuera del reloj falso: se deja correr el tiempo real un instante.
-Future<void> settle(WidgetTester tester) async {
+Future<void> settle(WidgetTester tester, {int rounds = 10}) async {
   // Bombeos acotados: un indicador de carga infinito no debe colgar la prueba.
-  for (var i = 0; i < 10; i++) {
+  for (var i = 0; i < rounds; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
     await tester.pump(const Duration(milliseconds: 100));
   }
@@ -146,6 +152,63 @@ void main() {
     await tester.tap(find.byKey(const Key('quickAdd')));
     await settle(tester);
     expect(find.text('Primero crea una cuenta'), findsOneWidget);
+  });
+
+  testWidgets('crear un presupuesto y verlo en Inicio con su alerta', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await createAccount(tester, 'Banco', '1.000.000');
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('tx.amount')), '95.000');
+    await tester.tap(find.text('Alimentación'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tx.save')));
+    await settle(tester);
+
+    await tester.tap(find.text('Inicio').last);
+    await settle(tester);
+    await tester.tap(find.text('Crear'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('budget.add')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('budget.limit')), '100.000');
+    await tester.tap(find.byKey(const Key('budget.save')));
+    await settle(tester);
+    expect(find.text('95 %'), findsOneWidget);
+    expect(find.text(r'Quedan $ 5.000'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.textContaining('Llevas el 95 % del presupuesto general'), findsOneWidget);
+  });
+
+  testWidgets('con PIN la app arranca bloqueada y solo abre con el PIN correcto', (tester) async {
+    await pumpApp(
+      tester,
+      seed: (db) async {
+        final p = LocalProfileRepository(db);
+        await p.completeOnboarding(displayName: 'Ana', currency: 'COP', timezone: 'America/Bogota');
+        await p.setPin('1234');
+      },
+    );
+    expect(find.text('Ingresa tu PIN'), findsOneWidget);
+    expect(find.byType(HomeScreen).hitTestable(), findsNothing);
+
+    for (final d in ['9', '9', '9', '9']) {
+      await tester.tap(find.text(d));
+      await settle(tester, rounds: 150);
+    }
+    await tester.tap(find.byIcon(Icons.check_rounded));
+    await settle(tester, rounds: 150);
+    expect(find.text('PIN incorrecto'), findsOneWidget);
+
+    for (final d in ['1', '2', '3', '4']) {
+      await tester.tap(find.text(d));
+      await settle(tester, rounds: 150);
+    }
+    expect(find.text('Ingresa tu PIN'), findsNothing);
+    expect(find.text('Buenos días, Ana'), findsOneWidget);
   });
 
   test('redirección', () {

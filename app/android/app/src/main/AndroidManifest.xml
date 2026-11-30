@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solo para buscar y descargar actualizaciones desde GitHub. Los datos financieros nunca salen del dispositivo. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Abrir el instalador con la nueva versión descargada. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application
         android:label="FINOVA"
         android:name="${applicationName}"

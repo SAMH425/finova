@@ -1,5 +1,6 @@
 package com.finova.finova
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// FlutterFragmentActivity es necesaria para el desbloqueo con huella (local_auth).
+class MainActivity : FlutterFragmentActivity()

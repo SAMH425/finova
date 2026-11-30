@@ -1,3 +1,5 @@
+import 'package:decimal/decimal.dart';
+
 import '../../../core/money/money.dart';
 
 enum AccountType {
@@ -113,6 +115,7 @@ class FinTransaction {
     this.categoryId,
     this.categoryName,
     this.categoryIcon,
+    this.tags = const [],
   });
 
   final String id;
@@ -128,6 +131,7 @@ class FinTransaction {
   final String? categoryIcon;
   final String description;
   final DateTime occurredAt;
+  final List<String> tags;
 
   /// Efecto con signo para mostrar en listas (transferencias se muestran neutras).
   Money get signedAmount => switch (type) {
@@ -155,6 +159,7 @@ class TransactionDraft {
     this.destinationAmount,
     this.categoryId,
     this.description = '',
+    this.tags = const [],
   });
 
   final TxType type;
@@ -165,6 +170,9 @@ class TransactionDraft {
   final String? categoryId;
   final String description;
   final DateTime occurredAt;
+
+  /// Nombres de etiquetas; se crean si no existen.
+  final List<String> tags;
 
   factory TransactionDraft.from(FinTransaction t, {DateTime? occurredAt}) => TransactionDraft(
     type: t.type,
@@ -223,4 +231,55 @@ class MonthSummary {
   final Set<String> excludedCurrencies;
 
   Money get balance => income - expenses;
+}
+
+/// Umbrales de alerta de presupuestos (spec §8).
+const budgetThresholds = [50, 75, 90, 100];
+
+class Budget {
+  const Budget({
+    required this.id,
+    required this.limit,
+    required this.spent,
+    this.categoryId,
+    this.categoryName,
+    this.categoryIcon,
+  });
+
+  final String id;
+  final String? categoryId;
+  final String? categoryName;
+  final String? categoryIcon;
+  final Money limit;
+  final Money spent;
+
+  String get name => categoryName ?? 'Presupuesto general';
+  Money get remaining => limit - spent;
+
+  /// Porcentaje usado (entero, puede pasar de 100).
+  int get percent => limit.isZero
+      ? 0
+      : (spent.amount * Decimal.fromInt(100) / limit.amount)
+            .toDecimal(scaleOnInfinitePrecision: 2)
+            .floor()
+            .toBigInt()
+            .toInt();
+
+  /// Umbral más alto alcanzado (50/75/90/100) o null.
+  int? get reachedThreshold => budgetThresholds.lastWhereOrNull((t) => percent >= t);
+}
+
+class BudgetDraft {
+  const BudgetDraft({required this.limit, this.categoryId});
+  final String? categoryId;
+  final Money limit;
+}
+
+extension _LastWhereOrNull<T> on List<T> {
+  T? lastWhereOrNull(bool Function(T) test) {
+    for (var i = length - 1; i >= 0; i--) {
+      if (test(this[i])) return this[i];
+    }
+    return null;
+  }
 }

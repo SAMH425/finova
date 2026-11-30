@@ -13,6 +13,8 @@ abstract final class Routes {
   static String accountEdit(String id) => '/accounts/$id';
 
   static const settings = '/settings';
+  static const categories = '/settings/categories';
+  static const budgets = '/budgets';
 }
 
 /// Redirección pura (testeable). [onboarded] null = el perfil aún se está cargando.

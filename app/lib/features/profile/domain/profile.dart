@@ -10,6 +10,9 @@ class UserProfile {
     required this.timezone,
     required this.theme,
     required this.onboarded,
+    this.hasPin = false,
+    this.biometricsEnabled = false,
+    this.autoUpdate = true,
   });
 
   final String displayName;
@@ -17,6 +20,9 @@ class UserProfile {
   final String timezone;
   final ThemePreference theme;
   final bool onboarded;
+  final bool hasPin;
+  final bool biometricsEnabled;
+  final bool autoUpdate;
 }
 
 abstract interface class ProfileRepository {
@@ -28,6 +34,13 @@ abstract interface class ProfileRepository {
   });
   Future<Result<void>> rename(String displayName);
   Future<Result<void>> setTheme(ThemePreference theme);
+  Future<Result<void>> setAutoUpdate(bool enabled);
+
+  /// Bloqueo: el PIN se guarda solo como hash con sal.
+  Future<Result<void>> setPin(String pin);
+  Future<bool> verifyPin(String pin);
+  Future<Result<void>> removePin(String currentPin);
+  Future<Result<void>> setBiometrics(bool enabled);
 
   /// Borra todos los datos del dispositivo y vuelve a la configuración inicial.
   Future<Result<void>> eraseAll();

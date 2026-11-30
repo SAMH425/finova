@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design_system/design_system.dart';
 import '../features/profile/domain/profile.dart';
+import '../features/security/app_lock.dart';
+import '../features/update/update_ui.dart';
 import 'providers.dart';
 import 'router/app_router.dart';
 
@@ -27,6 +29,9 @@ class FinovaApp extends ConsumerWidget {
       locale: const Locale('es', 'CO'),
       supportedLocales: const [Locale('es', 'CO'), Locale('es'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => AppLockGate(
+        child: UpdateOnLaunch(navigatorKey: rootNavigatorKey, child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

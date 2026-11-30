@@ -1,39 +1,38 @@
 # PROJECT_STATUS — FINOVA
 
-Actualizado: 2026-11-30 · Versión 0.2.0
+Actualizado: 2026-11-30 · Versión 0.3.x (el último número = compilación de CI)
 
 ## Decisión vigente: local primero
-Todo se guarda en el celular (SQLite con Drift). No hay servidor, cuenta ni contraseña. Se entrega como APK.
-La pareja entre dos celulares y la IA necesitan servidor: llegan en una fase de sincronización posterior.
-El diseño de Supabase (`supabase/`, 44 pruebas de privacidad) se conserva como base de esa fase.
+Todo se guarda en el dispositivo (SQLite con Drift). Sin servidor, cuenta ni contraseña.
+La pareja entre dos dispositivos y la IA necesitan servidor: llegan en la fase de sincronización.
+El repositorio es público para que la app pueda descargar sus actualizaciones; los datos financieros nunca salen del dispositivo.
 
 ## Terminado y verificado
-- Configuración inicial (nombre, moneda, zona horaria), sin registro.
-- Cuentas: crear, editar, archivar; efectivo, banco, ahorros, billetera, inversión y **tarjetas de crédito** (cupo, deuda, cupo disponible, días de corte y pago).
-- Movimientos: registro rápido desde cualquier pestaña (+), gasto / ingreso / transferencia, editar, duplicar, eliminar con confirmación y deshacer, búsqueda y filtros, agrupados por día.
-- Inicio: patrimonio neto, dinero disponible (sin cupo de tarjetas), ingresos y gastos del mes, top de categorías, últimos movimientos.
-- Ajustes: nombre, tema claro/oscuro/sistema, borrar todos los datos.
-- Reglas iguales a las del diseño SQL: transferencias no cuentan como ingreso/gasto, moneda de la cuenta, categoría compatible, transferencias entre monedas exigen importe de destino.
-- Versión para PC (Windows) con barra lateral y contenido centrado en pantallas anchas.
-- Pruebas: 39/39 (`flutter test`), `flutter analyze` limpio. CI en GitHub Actions publica APK y ZIP de Windows en la release `latest`.
+- Configuración inicial, cuentas y tarjetas, movimientos (registro rápido, transferencias, edición, duplicado, borrado con deshacer, búsqueda, filtros).
+- Inicio: patrimonio, disponible, ingresos/gastos del mes, top de categorías, presupuestos y alertas.
+- **Presupuestos mensuales** general o por categoría; alertas al 50/75/90/100 % (en Inicio).
+- **Categorías propias** (crear, eliminar las propias; las del sistema se protegen) y **etiquetas** (con sugerencias y búsqueda).
+- **Copia de seguridad**: exportar/restaurar JSON (compartir en celular, guardar en PC); restauración atómica; el PIN nunca se exporta.
+- **Bloqueo con PIN** (PBKDF2 + sal, pausa creciente tras fallos) y **huella/rostro**; se vuelve a bloquear tras 1 min en segundo plano.
+- **Actualizaciones dentro de la app**: busca al abrir (configurable) y desde Ajustes; Android abre el instalador; Windows descarga, se cierra, reemplaza archivos y se reabre.
+- Migración de base de datos v1 → v2 verificada con el verificador oficial de Drift (los datos de la 0.2 se conservan).
+- Android, Windows y iPhone (IPA sin firmar) compilados por CI y publicados en Releases.
+- Pruebas: 61 (`flutter test`), `flutter analyze` limpio.
 
 ## Incompleto
-- Conversión de monedas: cuentas en otra moneda se muestran pero no suman al patrimonio (se avisa en pantalla).
-- Etiquetas, adjuntos, categorías personalizadas en la UI (la lógica de categorías ya existe), importación CSV.
-- Bloqueo de la app con PIN/huella.
-- Copia de seguridad: si se desinstala la app se pierden los datos (pendiente exportar/importar).
-- Celular y PC no comparten datos entre sí (cada uno tiene su propia base); llega con la sincronización.
-- Pestañas Pareja y Análisis: "Módulo en desarrollo".
+- iPhone: IPA sin firmar (AltStore/Sideloadly, se renueva cada 7 días con Apple ID gratis); no se actualiza solo (Apple no lo permite fuera de la App Store).
+- Conversión de monedas, adjuntos, importación CSV.
+- Notificaciones del sistema para presupuestos y recordatorios (Fase 4).
+- Celular y PC no se sincronizan solos (usar exportar/restaurar).
 
 ## Errores conocidos
 - Ninguno abierto.
 
 ## Decisiones técnicas
-- Dinero como entero en centavos en SQLite; `Decimal` en Dart; nunca `double`.
-- Saldos derivados de movimientos, no editables. Borrado lógico (se puede deshacer).
-- `FinanceRepository` es un contrato: la sincronización futura lo implementará sin tocar pantallas.
-- Sin permiso de Internet en Android: los datos no pueden salir del celular.
-- Material vía `package:material_ui` (Flutter 3.50).
+- Dinero en centavos (entero) en SQLite; `Decimal` en Dart.
+- Firma Android estable con clave guardada en el secreto `FINOVA_KEYSTORE_BASE64` (nunca en el repo). Sin el secreto, la CI no publica.
+- Versión 0.3.N, N = número de ejecución de CI; la app compara N con la última release.
+- Permiso de Internet en Android solo para actualizaciones (api.github.com / github.com).
 
 ## Próxima tarea
-Lote 3: copia de seguridad (exportar/importar archivo), bloqueo con PIN/huella, categorías personalizadas y etiquetas en la UI, presupuestos mensuales con alertas 50/75/90/100 %.
+Fase 4: recordatorios y calendario con notificaciones (pagos de tarjeta, servicios, suscripciones) y alertas de presupuesto como notificación.

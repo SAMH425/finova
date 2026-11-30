@@ -27,6 +27,13 @@ abstract interface class FinanceRepository {
 
   Stream<List<Category>> watchCategories();
   Future<Result<Category>> createCategory(CategoryKind kind, String name);
+  Future<Result<void>> archiveCategory(String id);
+
+  Stream<List<String>> watchTagNames();
+
+  Stream<List<Budget>> watchBudgets(DateTime month, String currency);
+  Future<Result<void>> saveBudget(BudgetDraft draft, {String? id});
+  Future<Result<void>> archiveBudget(String id);
 
   Stream<List<FinTransaction>> watchTransactions(TransactionFilter filter);
   Future<Result<String>> createTransaction(TransactionDraft draft);

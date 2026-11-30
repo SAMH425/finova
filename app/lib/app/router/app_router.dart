@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/finance/presentation/account_form_screen.dart';
+import '../../features/finance/presentation/budgets_screen.dart';
+import '../../features/finance/presentation/categories_screen.dart';
 import '../../features/finance/presentation/accounts_screen.dart';
 import '../../features/finance/presentation/home_screen.dart';
 import '../../features/finance/presentation/transactions_screen.dart';
@@ -12,6 +14,9 @@ import '../../features/shell/presentation/app_shell.dart';
 import '../providers.dart';
 import 'routes.dart';
 
+/// Navegador raíz: lo usan diálogos globales (actualizaciones).
+final rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   // Solo cambia la ruta cuando cambia el estado de configuración inicial, no en cada edición del perfil.
@@ -19,6 +24,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: Routes.splash,
     refreshListenable: refresh,
     redirect: (context, state) =>
@@ -27,6 +33,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: Routes.categories, builder: (_, _) => const CategoriesScreen()),
+      GoRoute(path: Routes.budgets, builder: (_, _) => const BudgetsScreen()),
       GoRoute(path: Routes.accountNew, builder: (_, _) => const AccountFormScreen()),
       GoRoute(
         path: '/accounts/:id',
