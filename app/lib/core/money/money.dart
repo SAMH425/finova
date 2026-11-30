@@ -11,8 +11,15 @@ class Money implements Comparable<Money> {
   /// Construye desde el valor NUMERIC que devuelve PostgREST (string o num).
   factory Money.fromDb(Object value, String currency) => Money(Decimal.parse(value.toString()), currency);
 
+  /// Construye desde unidades menores almacenadas (escala fija 2: centavos).
+  factory Money.fromMinor(int minor, String currency) =>
+      Money((Decimal.fromInt(minor) / Decimal.fromInt(100)).toDecimal(), currency);
+
   final Decimal amount;
   final String currency;
+
+  /// Unidades menores (centavos) para almacenar como entero exacto. Redondeo half-up a 2 decimales.
+  int get minor => (amount.round(scale: 2) * Decimal.fromInt(100)).toBigInt().toInt();
 
   bool get isNegative => amount < Decimal.zero;
   bool get isZero => amount == Decimal.zero;

@@ -1,10 +1,7 @@
-/// Rutas de la app. Los deep links usan el esquema `finova://` (ver docs/API_CONTRACTS.md).
+/// Rutas de la app. Los widgets nativos usarán deep links `finova://<ruta>` (Fase 7).
 abstract final class Routes {
   static const splash = '/splash';
-  static const signIn = '/sign-in';
-  static const signUp = '/sign-up';
-  static const forgotPassword = '/forgot-password';
-  static const updatePassword = '/update-password';
+  static const onboarding = '/onboarding';
 
   static const home = '/home';
   static const transactions = '/transactions';
@@ -12,20 +9,16 @@ abstract final class Routes {
   static const couple = '/couple';
   static const analytics = '/analytics';
 
-  static const settings = '/settings';
-  static const profile = '/settings/profile';
+  static const accountNew = '/accounts/new';
+  static String accountEdit(String id) => '/accounts/$id';
 
-  static const publicRoutes = {signIn, signUp, forgotPassword};
+  static const settings = '/settings';
 }
 
-/// Lógica de redirección pura (testeable sin Flutter).
-/// [signedIn] null = la sesión aún se está restaurando.
-String? resolveRedirect({required bool? signedIn, required bool passwordRecovery, required String location}) {
-  if (signedIn == null) return location == Routes.splash ? null : Routes.splash;
-  if (passwordRecovery) return location == Routes.updatePassword ? null : Routes.updatePassword;
-
-  final isPublic = Routes.publicRoutes.contains(location);
-  if (!signedIn) return isPublic ? null : Routes.signIn;
-  if (isPublic || location == Routes.splash || location == Routes.updatePassword) return Routes.home;
+/// Redirección pura (testeable). [onboarded] null = el perfil aún se está cargando.
+String? resolveRedirect({required bool? onboarded, required String location}) {
+  if (onboarded == null) return location == Routes.splash ? null : Routes.splash;
+  if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
+  if (location == Routes.splash || location == Routes.onboarding) return Routes.home;
   return null;
 }

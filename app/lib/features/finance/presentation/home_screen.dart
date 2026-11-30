@@ -1,0 +1,222 @@
+import 'package:decimal/decimal.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/providers.dart';
+import '../../../app/router/routes.dart';
+import '../../../core/money/money.dart';
+import '../../../design_system/design_system.dart';
+import 'finance_widgets.dart';
+import 'transaction_sheet.dart';
+
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  static String greetingFor(DateTime t) => switch (t.hour) {
+    < 12 => 'Buenos días',
+    < 19 => 'Buenas tardes',
+    _ => 'Buenas noches',
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(clockProvider)();
+    final name = ref.watch(profileProvider).value?.displayName ?? '';
+    final summary = ref.watch(monthSummaryProvider);
+    final accounts = ref.watch(accountsProvider).value ?? const [];
+    final recent = ref.watch(recentTransactionsProvider).value ?? const [];
+    final p = context.palette;
+    final month = toBeginningOfSentenceCase(DateFormat('MMMM', 'es_CO').format(now));
+
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 88,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(name.isEmpty ? greetingFor(now) : '${greetingFor(now)}, $name', style: context.text.headlineMedium),
+            const SizedBox(height: FinovaSpacing.xxs),
+            Text(
+              toBeginningOfSentenceCase(DateFormat("EEEE d 'de' MMMM", 'es_CO').format(now)),
+              style: context.text.bodySmall,
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Ajustes',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push(Routes.settings),
+          ),
+        ],
+      ),
+      body: summary.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => FinovaErrorView(
+          message: 'No pudimos calcular tu resumen.',
+          onRetry: () => ref.invalidate(monthSummaryProvider),
+        ),
+        data: (s) {
+          if (accounts.isEmpty) {
+            return FinovaEmptyState(
+              icon: Icons.account_balance_wallet_outlined,
+              title: 'Empieza con tu primera cuenta',
+              message: 'Agrega tu efectivo, cuenta bancaria o tarjeta para ver tu patrimonio y tus gastos.',
+              action: FilledButton(
+                onPressed: () => context.push(Routes.accountNew),
+                child: const Text('Agregar cuenta'),
+              ),
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(FinovaSpacing.md, 0, FinovaSpacing.md, 96),
+            children: [
+              FinovaCard(
+                padding: const EdgeInsets.all(FinovaSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    StatBlock(label: 'Patrimonio neto', value: s.netWorth, large: true),
+                    const SizedBox(height: FinovaSpacing.md),
+                    StatBlock(label: 'Dinero disponible', value: s.available),
+                    if (s.excludedCurrencies.isNotEmpty) ...[
+                      const SizedBox(height: FinovaSpacing.sm),
+                      Text(
+                        'No incluye cuentas en ${s.excludedCurrencies.join(', ')} (conversión de monedas pendiente).',
+                        style: context.text.bodySmall?.copyWith(color: p.warning),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: FinovaSpacing.sm),
+              Row(
+                children: [
+                  Expanded(
+                    child: FinovaCard(
+                      child: StatBlock(label: 'Ingresos de $month', value: s.income, color: p.positive),
+                    ),
+                  ),
+                  const SizedBox(width: FinovaSpacing.sm),
+                  Expanded(
+                    child: FinovaCard(
+                      child: StatBlock(label: 'Gastos de $month', value: s.expenses, color: p.negative),
+                    ),
+                  ),
+                ],
+              ),
+              if (s.topCategories.isNotEmpty) ...[
+                _SectionTitle('Dónde se va el dinero'),
+                FinovaCard(
+                  child: Column(
+                    children: [
+                      for (final (name, icon, amount) in s.topCategories)
+                        _CategoryBar(
+                          name: name,
+                          icon: icon,
+                          amount: amount,
+                          fraction: s.expenses.isZero
+                              ? 0
+                              : (amount.amount / s.expenses.amount).toDecimal(scaleOnInfinitePrecision: 4).toDouble(),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+              _SectionTitle(
+                'Últimos movimientos',
+                action: TextButton(onPressed: () => context.go(Routes.transactions), child: const Text('Ver todos')),
+              ),
+              if (recent.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: FinovaSpacing.lg),
+                  child: Text(
+                    'Aún no registras movimientos. Toca + para empezar.',
+                    style: context.text.bodyMedium?.copyWith(color: p.textSecondary),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              else
+                FinovaCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      for (final t in recent)
+                        TransactionTile(
+                          tx: t,
+                          onTap: () => openTransactionSheet(context, existing: t),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.title, {this.action});
+  final String title;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: FinovaSpacing.lg, bottom: FinovaSpacing.xs),
+    child: Row(
+      children: [
+        Expanded(child: Text(title, style: context.text.titleMedium)),
+        ?action,
+      ],
+    ),
+  );
+}
+
+class _CategoryBar extends StatelessWidget {
+  const _CategoryBar({required this.name, required this.icon, required this.amount, required this.fraction});
+  final String name;
+  final String icon;
+  final Money amount;
+  final double fraction;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: FinovaSpacing.xs),
+      child: Row(
+        children: [
+          IconBadge(icon: categoryIcon(icon), size: 32),
+          const SizedBox(width: FinovaSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Text(name, style: context.text.bodyMedium)),
+                    MoneyText(amount, style: context.text.bodyMedium),
+                  ],
+                ),
+                const SizedBox(height: FinovaSpacing.xxs),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(FinovaRadius.pill),
+                  child: LinearProgressIndicator(
+                    value: fraction.clamp(0, 1),
+                    minHeight: 6,
+                    backgroundColor: p.border,
+                    color: p.accent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

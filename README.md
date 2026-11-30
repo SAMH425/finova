@@ -1,31 +1,24 @@
 # FINOVA
 
-Finanzas personales y de pareja. Flutter + Supabase.
+Finanzas personales en Flutter. Los datos viven solo en el celular (SQLite).
 
 ```
-app/        Aplicación Flutter (iOS, Android, Web)
-supabase/   Migraciones SQL, pruebas de RLS
+app/        Aplicación Flutter (Android, iOS, Web)
+supabase/   Diseño SQL + pruebas de privacidad para la futura sincronización de pareja
 docs/       Especificación, arquitectura, BD, seguridad, design system
 ```
 
-## Poner en marcha
+## Instalar
+Descarga `app-release.apk` de la última ejecución de **Actions → CI → Artifacts** (o del enlace que te comparta Claude) e instálalo en Android.
 
-1. **Supabase**: crea un proyecto en supabase.com.
-   ```bash
-   npm i -g supabase
-   supabase login
-   supabase init            # crea supabase/config.toml (no toca las migraciones)
-   supabase link --project-ref TU_REF
-   supabase db push         # aplica supabase/migrations
-   ```
-   En *Authentication → URL Configuration* agrega `finova://auth-callback` a las URLs de redirección.
-2. **App**:
-   ```bash
-   cd app
-   cp env/dev.example.json env/dev.json   # pon tu URL y publishable key
-   flutter pub get
-   flutter run --dart-define-from-file=env/dev.json
-   ```
-3. **Pruebas**: `supabase/tests/run_local.sh` y `cd app && flutter test`.
+## Desarrollar
+```bash
+cd app
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # si cambias la BD
+flutter test
+flutter run
+flutter build apk --release
+```
 
-Estado actual: ver `PROJECT_STATUS.md`.
+Estado actual: `PROJECT_STATUS.md`.

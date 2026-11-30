@@ -103,7 +103,10 @@ class FinovaCard extends StatelessWidget {
     final radius = BorderRadius.circular(FinovaRadius.lg);
     return Material(
       color: p.card,
-      shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: p.border)),
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: p.border),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -115,13 +118,7 @@ class FinovaCard extends StatelessWidget {
 
 /// Estado vacío o de módulo no disponible. Nunca muestra datos ficticios.
 class FinovaEmptyState extends StatelessWidget {
-  const FinovaEmptyState({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.message,
-    this.action,
-  });
+  const FinovaEmptyState({super.key, required this.icon, required this.title, required this.message, this.action});
 
   final IconData icon;
   final String title;
@@ -177,4 +174,37 @@ class FinovaErrorView extends StatelessWidget {
       action: onRetry == null ? null : TextButton(onPressed: onRetry, child: const Text('Reintentar')),
     );
   }
+}
+
+/// Mensaje breve no bloqueante.
+void showFinovaMessage(BuildContext context, String message, {SnackBarAction? action}) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(message), action: action));
+}
+
+/// Confirmación para acciones destructivas (spec §21). Devuelve true si el usuario confirma.
+Future<bool> confirmDestructive(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String confirmLabel,
+}) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(title),
+      content: Text(message),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+        TextButton(
+          key: const Key('confirm.destructive'),
+          style: TextButton.styleFrom(foregroundColor: c.palette.negative),
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
+  );
+  return ok ?? false;
 }

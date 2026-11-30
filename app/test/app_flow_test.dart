@@ -1,118 +1,145 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:finova/app/finova_app.dart';
-import 'package:finova/core/config/app_config.dart';
-import 'package:finova/core/error/failure.dart';
-import 'package:finova/core/supabase/supabase_providers.dart';
-import 'package:finova/features/auth/domain/auth_repository.dart';
-import 'package:finova/features/auth/presentation/auth_providers.dart';
-import 'package:finova/features/profile/domain/profile.dart';
-import 'package:finova/features/profile/presentation/profile_providers.dart';
-import 'package:finova/features/shell/presentation/section_screens.dart';
+import 'package:finova/app/providers.dart';
+import 'package:finova/app/router/routes.dart';
+import 'package:finova/data/local/database.dart';
+import 'package:finova/features/finance/presentation/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'support/fakes.dart';
+/// Pruebas de flujo completo contra una base SQLite real en memoria (sin fakes).
+Future<FinovaDatabase> pumpApp(WidgetTester tester) async {
+  final db = FinovaDatabase(NativeDatabase.memory());
+  // No se cierra la BD en memoria: en el reloj falso de las pruebas de widgets, close() espera
+  // a temporizadores de Drift que nunca avanzan. Se libera al terminar el proceso de pruebas.
+  addTearDown(() async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5)); // vacía temporizadores de Drift y SnackBars
+  });
+  await tester.binding.setSurfaceSize(const Size(430, 1000));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 30, 9)),
+      ],
+      child: const FinovaApp(),
+    ),
+  );
+  await settle(tester);
+  return db;
+}
 
-const _config = AppConfig(
-  supabaseUrl: 'https://test.supabase.co',
-  supabasePublishableKey: 'sb_publishable_test',
-  demoMode: false,
-  authRedirectUrl: 'finova://auth-callback',
-);
+/// Las consultas de Drift resuelven fuera del reloj falso: se deja correr el tiempo real un instante.
+Future<void> settle(WidgetTester tester) async {
+  // Bombeos acotados: un indicador de carga infinito no debe colgar la prueba.
+  for (var i = 0; i < 10; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 
-Future<(FakeAuthRepository, FakeProfileRepository)> pumpApp(WidgetTester tester, {AuthUser? user}) async {
-  final auth = FakeAuthRepository(initialUser: user);
-  final profiles = FakeProfileRepository();
-  addTearDown(auth.dispose);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      appConfigProvider.overrideWithValue(_config),
-      authRepositoryProvider.overrideWithValue(auth),
-      profileRepositoryProvider.overrideWithValue(profiles),
-    ],
-    child: const FinovaApp(),
-  ));
-  await tester.pumpAndSettle();
-  return (auth, profiles);
+Future<void> onboard(WidgetTester tester) async {
+  await tester.enterText(find.byKey(const Key('onboarding.name')), 'Ana');
+  await tester.tap(find.byKey(const Key('onboarding.submit')));
+  await settle(tester);
+}
+
+Future<void> createAccount(WidgetTester tester, String name, String balance) async {
+  await tester.tap(find.text('Cuentas').last);
+  await settle(tester);
+  await tester.tap(find.byTooltip('Agregar cuenta'));
+  await settle(tester);
+  await tester.enterText(find.byKey(const Key('account.name')), name);
+  await tester.enterText(find.byKey(const Key('account.balance')), balance);
+  await tester.tap(find.byKey(const Key('account.save')));
+  await settle(tester);
 }
 
 void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(() => initializeDateFormatting('es_CO'));
 
-  testWidgets('sin sesión muestra inicio de sesión y valida campos', (tester) async {
-    final (auth, _) = await pumpApp(tester);
-    expect(find.text('Bienvenido'), findsOneWidget);
+  testWidgets('primera vez: configuración inicial sin cuenta ni contraseña', (tester) async {
+    await pumpApp(tester);
+    expect(find.text('Bienvenido a FINOVA'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('signIn.submit')));
-    await tester.pumpAndSettle();
-    expect(find.text('Escribe tu correo'), findsOneWidget);
-    expect(find.text('Escribe tu contraseña'), findsOneWidget);
-    expect(auth.calls, isEmpty, reason: 'no se llama al backend con datos inválidos');
-  });
+    await tester.tap(find.byKey(const Key('onboarding.submit')));
+    await settle(tester);
+    expect(find.text('Escribe tu nombre'), findsOneWidget);
 
-  testWidgets('credenciales incorrectas muestran el error y no entran', (tester) async {
-    final (auth, _) = await pumpApp(tester);
-    auth.nextFailure = const InvalidCredentialsFailure();
-    await tester.enterText(find.byKey(const Key('signIn.email')), 'a@test.finova');
-    await tester.enterText(find.byKey(const Key('signIn.password')), 'mala');
-    await tester.tap(find.byKey(const Key('signIn.submit')));
-    await tester.pumpAndSettle();
-    expect(find.text('Correo o contraseña incorrectos.'), findsOneWidget);
-    expect(find.text('Bienvenido'), findsOneWidget);
-  });
-
-  testWidgets('inicio de sesión correcto lleva al Inicio con 5 destinos', (tester) async {
-    final (auth, _) = await pumpApp(tester);
-    await tester.enterText(find.byKey(const Key('signIn.email')), 'a@test.finova');
-    await tester.enterText(find.byKey(const Key('signIn.password')), 'segura12345');
-    await tester.tap(find.byKey(const Key('signIn.submit')));
-    await tester.pumpAndSettle();
-
-    expect(auth.calls, ['signIn:a@test.finova']);
+    await onboard(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Buenos días, Ana'), findsOneWidget);
+    expect(find.text('Empieza con tu primera cuenta'), findsOneWidget);
     expect(find.byType(NavigationDestination), findsNWidgets(5));
-    expect(find.textContaining('Ana'), findsOneWidget);
   });
 
-  testWidgets('sesión restaurada entra directo y cerrar sesión pide confirmación', (tester) async {
-    final (auth, _) = await pumpApp(tester, user: FakeAuthRepository.userA);
-    expect(find.byType(HomeScreen), findsOneWidget);
+  testWidgets('crear cuenta y registrar un gasto actualiza saldos y el panel', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await createAccount(tester, 'Bancolombia', '1.000.000');
+    expect(find.text('Bancolombia'), findsOneWidget);
+    expect(find.text(r'$ 1.000.000'), findsOneWidget);
 
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('tx.amount')), '300.000');
+    await tester.tap(find.text('Alimentación'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tx.save')));
+    await settle(tester);
+
+    expect(find.text(r'$ 700.000'), findsOneWidget, reason: 'saldo de la cuenta');
+    await tester.tap(find.text('Inicio').last);
+    await settle(tester);
+    expect(find.text('Patrimonio neto'), findsOneWidget);
+    expect(find.text(r'$ 700.000'), findsNWidgets(2), reason: 'patrimonio y dinero disponible');
+    expect(find.text(r'−$ 300.000'), findsOneWidget, reason: 'último movimiento');
+    expect(find.text('Dónde se va el dinero'), findsOneWidget);
+  });
+
+  testWidgets('importe vacío no se registra', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await createAccount(tester, 'Efectivo', '50.000');
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('tx.save')));
+    await settle(tester);
+    expect(find.text('Escribe un importe mayor que cero'), findsOneWidget);
+  });
+
+  testWidgets('sin cuentas, el registro rápido pide crear una', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    expect(find.text('Primero crea una cuenta'), findsOneWidget);
+  });
+
+  testWidgets('borrar todos los datos exige confirmación y vuelve al inicio', (tester) async {
+    await pumpApp(tester);
+    await onboard(tester);
     await tester.tap(find.byTooltip('Ajustes'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cerrar sesión').first);
-    await tester.pumpAndSettle();
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text('Borrar todos los datos'), 200);
+    await tester.tap(find.text('Borrar todos los datos'));
+    await settle(tester);
     expect(find.byType(AlertDialog), findsOneWidget);
-    await tester.tap(find.byKey(const Key('signOut.confirm')));
-    await tester.pumpAndSettle();
-
-    expect(auth.calls, contains('signOut'));
-    expect(find.text('Bienvenido'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('confirm.destructive')));
+    await settle(tester);
+    expect(find.text('Bienvenido a FINOVA'), findsOneWidget);
   });
 
-  testWidgets('cambiar tema persiste y revierte si el servidor falla', (tester) async {
-    final (_, profiles) = await pumpApp(tester, user: FakeAuthRepository.userA);
-    await tester.tap(find.byTooltip('Ajustes'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Oscuro'));
-    await tester.pumpAndSettle();
-    expect(profiles.settings.theme, ThemePreference.dark);
-    expect(Theme.of(tester.element(find.text('Ajustes').first)).brightness, Brightness.dark);
-
-    profiles.failThemeUpdate = const NetworkFailure();
-    await tester.tap(find.text('Claro'));
-    await tester.pumpAndSettle();
-    expect(profiles.settings.theme, ThemePreference.dark);
-    expect(find.text(const NetworkFailure().message), findsOneWidget);
-  });
-
-  testWidgets('enlace de recuperación fuerza nueva contraseña', (tester) async {
-    final (auth, _) = await pumpApp(tester, user: FakeAuthRepository.userA);
-    auth.emit(const AuthSnapshot(user: FakeAuthRepository.userA, passwordRecovery: true));
-    await tester.pumpAndSettle();
-    expect(find.text('Nueva contraseña'), findsWidgets);
+  test('redirección', () {
+    expect(resolveRedirect(onboarded: null, location: Routes.home), Routes.splash);
+    expect(resolveRedirect(onboarded: false, location: Routes.home), Routes.onboarding);
+    expect(resolveRedirect(onboarded: true, location: Routes.onboarding), Routes.home);
+    expect(resolveRedirect(onboarded: true, location: Routes.accounts), isNull);
   });
 
   test('saludo según la hora', () {

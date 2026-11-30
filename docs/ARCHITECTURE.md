@@ -1,5 +1,11 @@
 # FINOVA — Arquitectura técnica
 
+> **Decisión 2026-11-30 — local primero.** La app guarda todo en SQLite (Drift) en el celular y no usa servidor.
+> Las pantallas dependen de contratos (`FinanceRepository`, `ProfileRepository`); hoy los implementa
+> `data/local/`. La fase de sincronización (pareja, varios dispositivos, IA) añadirá una implementación
+> remota basada en el diseño Supabase de `supabase/` sin cambiar la UI. Las secciones de backend de
+> este documento describen ese destino.
+
 ## 1. Vista general
 
 ```

@@ -1,0 +1,38 @@
+import '../../../core/error/failure.dart';
+import 'finance_models.dart';
+
+class TransactionFilter {
+  const TransactionFilter({this.query = '', this.type, this.accountId, this.from, this.to});
+  final String query;
+  final TxType? type;
+  final String? accountId;
+  final DateTime? from;
+  final DateTime? to;
+
+  TransactionFilter copyWith({String? query, TxType? type, bool clearType = false}) => TransactionFilter(
+    query: query ?? this.query,
+    type: clearType ? null : (type ?? this.type),
+    accountId: accountId,
+    from: from,
+    to: to,
+  );
+}
+
+/// Contrato del núcleo financiero. Hoy lo implementa SQLite local; mañana un repositorio con sincronización.
+abstract interface class FinanceRepository {
+  Stream<List<Account>> watchAccounts({bool includeArchived = false});
+  Future<Result<Account>> createAccount(AccountDraft draft);
+  Future<Result<void>> updateAccount(String id, AccountDraft draft);
+  Future<Result<void>> setAccountArchived(String id, bool archived);
+
+  Stream<List<Category>> watchCategories();
+  Future<Result<Category>> createCategory(CategoryKind kind, String name);
+
+  Stream<List<FinTransaction>> watchTransactions(TransactionFilter filter);
+  Future<Result<String>> createTransaction(TransactionDraft draft);
+  Future<Result<void>> updateTransaction(String id, TransactionDraft draft);
+  Future<Result<void>> deleteTransaction(String id);
+  Future<Result<void>> restoreTransaction(String id);
+
+  Stream<MonthSummary> watchMonthSummary(DateTime month, String baseCurrency);
+}

@@ -11,13 +11,13 @@ abstract final class FinovaTheme {
   static TextTheme _textTheme(FinovaPalette p) {
     // Tipografía del sistema (SF Pro / Roboto): respeta el escalado de texto del SO.
     TextStyle s(double size, FontWeight w, {Color? color, double? height, double ls = 0}) => TextStyle(
-          fontSize: size,
-          fontWeight: w,
-          color: color ?? p.textPrimary,
-          height: height,
-          letterSpacing: ls,
-          fontFeatures: const [FontFeature.tabularFigures()],
-        );
+      fontSize: size,
+      fontWeight: w,
+      color: color ?? p.textPrimary,
+      height: height,
+      letterSpacing: ls,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return TextTheme(
       displayLarge: s(40, FontWeight.w700, height: 1.1, ls: -0.8),
       displayMedium: s(32, FontWeight.w700, height: 1.15, ls: -0.6),
@@ -115,9 +115,7 @@ abstract final class FinovaTheme {
         surfaceTintColor: Colors.transparent,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => text.labelSmall?.copyWith(
-            color: s.contains(WidgetState.selected) ? p.textPrimary : p.textSecondary,
-          ),
+          (s) => text.labelSmall?.copyWith(color: s.contains(WidgetState.selected) ? p.textPrimary : p.textSecondary),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(color: s.contains(WidgetState.selected) ? p.accent : p.textSecondary),

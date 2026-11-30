@@ -10,7 +10,14 @@ supabase/tests/run_local.sh
 cd app && flutter analyze && flutter test
 ```
 
-## Cobertura actual (Fase 1)
+## Cobertura actual (0.2.0, local)
+
+### Dart — 38 pruebas
+- `test/data/local_finance_repository_test.dart` (12, SQLite real en memoria): categorías del sistema, saldos con ingreso/gasto/transferencia/tarjeta, resumen del mes (transferencias excluidas, cupo no disponible, límites de mes), reembolsos, validaciones, transferencias entre monedas, borrado y restauración, edición, búsqueda con comodines escapados, reglas de cuentas y archivado, categorías sin duplicados, configuración inicial y borrado total.
+- `test/app_flow_test.dart` (7): configuración inicial, crear cuenta + registrar gasto actualiza saldo y panel, importe vacío, registro sin cuentas, borrar datos con confirmación, redirección, saludo.
+- `test/core/money_test.dart` (19).
+
+## Cobertura del diseño de sincronización (referencia)
 
 ### SQL — `supabase/tests/10_rls_two_users.sql` (44 verificaciones, usuarios A, B, C y anónimo)
 - Alta: perfil, ajustes y espacio personal automáticos.

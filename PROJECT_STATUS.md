@@ -1,33 +1,37 @@
 # PROJECT_STATUS — FINOVA
 
-Actualizado: 2026-11-29 · Versión 0.1.0
+Actualizado: 2026-11-30 · Versión 0.2.0
+
+## Decisión vigente: local primero
+Todo se guarda en el celular (SQLite con Drift). No hay servidor, cuenta ni contraseña. Se entrega como APK.
+La pareja entre dos celulares y la IA necesitan servidor: llegan en una fase de sincronización posterior.
+El diseño de Supabase (`supabase/`, 44 pruebas de privacidad) se conserva como base de esa fase.
 
 ## Terminado y verificado
-- **Fase 0**: documentación completa en `/docs`.
-- **BD**: 3 migraciones + RLS. `supabase/tests/run_local.sh` → 44/44 OK en Postgres 16.
-- **App**: `flutter analyze` sin problemas · `flutter test` 41/41 · `flutter build web --release` compila.
-- Auth (registro, login, recuperación, cierre con confirmación), perfil, ajustes de tema, navegación de 5 destinos, design system.
+- Configuración inicial (nombre, moneda, zona horaria), sin registro.
+- Cuentas: crear, editar, archivar; efectivo, banco, ahorros, billetera, inversión y **tarjetas de crédito** (cupo, deuda, cupo disponible, días de corte y pago).
+- Movimientos: registro rápido desde cualquier pestaña (+), gasto / ingreso / transferencia, editar, duplicar, eliminar con confirmación y deshacer, búsqueda y filtros, agrupados por día.
+- Inicio: patrimonio neto, dinero disponible (sin cupo de tarjetas), ingresos y gastos del mes, top de categorías, últimos movimientos.
+- Ajustes: nombre, tema claro/oscuro/sistema, borrar todos los datos.
+- Reglas iguales a las del diseño SQL: transferencias no cuentan como ingreso/gasto, moneda de la cuenta, categoría compatible, transferencias entre monedas exigen importe de destino.
+- Pruebas: 38/38 (`flutter test`), `flutter analyze` limpio. CI en GitHub Actions genera el APK.
 
 ## Incompleto
-- **No conectado a Supabase real**: falta proyecto del usuario. La app muestra "Configuración incompleta" sin credenciales (no simula nada).
-- Builds Android/iOS no verificados aquí (sin Android SDK / Xcode en el entorno). Solo web compilada.
-- Sesión usa el almacenamiento por defecto de `supabase_flutter`; falta `flutter_secure_storage`.
-- Pestañas Movimientos, Cuentas, Pareja y Análisis muestran "Módulo en desarrollo" (honesto, sin datos falsos).
-
-## Pendiente
-Ver `docs/DEVELOPMENT_ROADMAP.md` (Fases 1.1 a 9).
+- Conversión de monedas: cuentas en otra moneda se muestran pero no suman al patrimonio (se avisa en pantalla).
+- Etiquetas, adjuntos, categorías personalizadas en la UI (la lógica de categorías ya existe), importación CSV.
+- Bloqueo de la app con PIN/huella.
+- Copia de seguridad: si se desinstala la app se pierden los datos (pendiente exportar/importar).
+- Pestañas Pareja y Análisis: "Módulo en desarrollo".
 
 ## Errores conocidos
 - Ninguno abierto.
 
 ## Decisiones técnicas
-- Todo dato financiero pertenece a un `financial_space`; privacidad = membresía.
-- Saldos derivados de movimientos (vista), no editables.
-- FK compuestas `(id, space_id)` impiden mezclar recursos de espacios distintos.
-- Códigos de error propios `FN0xx` (no `P000x`).
-- Flutter 3.50: Material vía `package:material_ui` (el import antiguo está deprecado).
-- Sin `freezed` todavía: modelos pequeños escritos a mano.
+- Dinero como entero en centavos en SQLite; `Decimal` en Dart; nunca `double`.
+- Saldos derivados de movimientos, no editables. Borrado lógico (se puede deshacer).
+- `FinanceRepository` es un contrato: la sincronización futura lo implementará sin tocar pantallas.
+- Sin permiso de Internet en Android: los datos no pueden salir del celular.
+- Material vía `package:material_ui` (Flutter 3.50).
 
 ## Próxima tarea
-1. Crear proyecto Supabase → `supabase link` → `supabase db push` → llenar `app/env/dev.json` → probar con dos cuentas reales.
-2. Fase 1.1: almacenamiento seguro de sesión, onboarding, CI.
+Lote 3: copia de seguridad (exportar/importar archivo), bloqueo con PIN/huella, categorías personalizadas y etiquetas en la UI, presupuestos mensuales con alertas 50/75/90/100 %.

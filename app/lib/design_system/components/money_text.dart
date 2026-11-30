@@ -20,7 +20,8 @@ class MoneyText extends StatelessWidget {
     return Text(
       text,
       style: (style ?? context.text.bodyLarge)?.copyWith(color: color),
-      semanticsLabel: '${money.isNegative ? 'menos ' : ''}${MoneyFormatter.format(Money(money.amount.abs(), money.currency))}',
+      semanticsLabel:
+          '${money.isNegative ? 'menos ' : ''}${MoneyFormatter.format(Money(money.amount.abs(), money.currency))}',
     );
   }
 }

@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.0] — 2026-11-30 — Local primero + núcleo financiero
+
+### Cambiado
+- La app ya no necesita servidor: base de datos SQLite local (Drift), sin registro ni contraseña.
+- Se quitó el permiso de Internet en Android.
+
+### Añadido
+- Configuración inicial (nombre, moneda, zona horaria).
+- Cuentas y tarjetas de crédito (cupo, deuda, cupo disponible, corte, pago), archivado.
+- Movimientos: registro rápido global, gasto/ingreso/transferencia, edición, duplicado, borrado con deshacer, búsqueda y filtros.
+- Inicio con patrimonio neto, dinero disponible, ingresos/gastos del mes y top de categorías.
+- Borrar todos los datos.
+- CI en GitHub Actions: analyze, pruebas, pruebas SQL y APK descargable.
+- 38 pruebas Dart (repositorio contra SQLite real y flujos completos de UI).
+
+### Quitado
+- Pantallas de registro, inicio de sesión y recuperación de contraseña (volverán con la sincronización).
+
 ## [0.1.0] — 2026-11-29 — Fase 0 + fundación Fase 1
 
 ### Añadido
