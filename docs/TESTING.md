@@ -12,7 +12,7 @@ cd app && flutter analyze && flutter test
 
 ## Cobertura actual (Fase 1)
 
-### SQL — `supabase/tests/10_rls_two_users.sql` (43 verificaciones, usuarios A, B, C y anónimo)
+### SQL — `supabase/tests/10_rls_two_users.sql` (44 verificaciones, usuarios A, B, C y anónimo)
 - Alta: perfil, ajustes y espacio personal automáticos.
 - Privacidad: B no ve espacios, cuentas, movimientos, saldos, perfil ni ajustes de A (antes y después de vincularse).
 - Escritura: B no escribe en el espacio de A, no se auto-agrega, no crea espacios, su UPDATE no afecta filas ajenas.

@@ -4,7 +4,7 @@ Actualizado: 2026-11-29 · Versión 0.1.0
 
 ## Terminado y verificado
 - **Fase 0**: documentación completa en `/docs`.
-- **BD**: 3 migraciones + RLS. `supabase/tests/run_local.sh` → 43/43 OK en Postgres 16.
+- **BD**: 3 migraciones + RLS. `supabase/tests/run_local.sh` → 44/44 OK en Postgres 16.
 - **App**: `flutter analyze` sin problemas · `flutter test` 41/41 · `flutter build web --release` compila.
 - Auth (registro, login, recuperación, cierre con confirmación), perfil, ajustes de tema, navegación de 5 destinos, design system.
 
